@@ -3789,7 +3789,7 @@ function TimelineIniciativasVP({
   const [selectedVP, setSelectedVP] = useState<string>('TODAS');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [filterAM, setFilterAM] = useState<string[]>([]);
-  const [soxFilter, setSoxFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
+  const [tipoIniciativaFilter, setTipoIniciativaFilter] = useState<string>('ALL');
   const [spoFilter, setSpoFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
   const [periodFilter, setPeriodFilter] = useState<'all' | 'focused' | 'current_year' | 'next_year'>('all');
   const [onlyWithDates, setOnlyWithDates] = useState<boolean>(false);
@@ -3864,6 +3864,25 @@ function TimelineIniciativasVP({
 
   const today = useMemo(() => new Date(), []);
   const todayMs = today.getTime();
+
+  // Opciones de Tipo de iniciativa para el filtro
+  const tipoIniciativaOptions = useMemo(() => {
+    const canonical = ['Regulatoria', 'Seguridad TI', 'ITSM', 'Otro'];
+    const seenLower = new Set(canonical.map(v => v.toLowerCase()));
+    const extras: string[] = [];
+    let hasEmpty = false;
+    iniciativas.forEach(i => {
+      const val = String(i.tipo_iniciativa || '').trim();
+      if (!val) {
+        hasEmpty = true;
+      } else if (!seenLower.has(val.toLowerCase())) {
+        seenLower.add(val.toLowerCase());
+        extras.push(val);
+      }
+    });
+    extras.sort((a, b) => a.localeCompare(b, 'es'));
+    return hasEmpty ? [...canonical, ...extras, '__EMPTY__'] : [...canonical, ...extras];
+  }, [iniciativas]);
 
   // Opciones de VP para el filtro
   const vpOptions = useMemo(() => {
@@ -3956,10 +3975,13 @@ function TimelineIniciativasVP({
       if (filterAM.length > 0 && !filterAM.includes(row.grupoAM)) {
         return false;
       }
-      if (soxFilter !== 'ALL') {
-        const isSox = String(row.iniciativa.impacto_sox || '').trim().toUpperCase() === 'SI';
-        if (soxFilter === 'SI' && !isSox) return false;
-        if (soxFilter === 'NO' && isSox) return false;
+      if (tipoIniciativaFilter !== 'ALL') {
+        const val = String(row.iniciativa.tipo_iniciativa || '').trim();
+        if (tipoIniciativaFilter === '__EMPTY__') {
+          if (val !== '') return false;
+        } else if (val.toLowerCase() !== tipoIniciativaFilter.toLowerCase()) {
+          return false;
+        }
       }
       if (spoFilter !== 'ALL') {
         const isSpo = String(row.iniciativa.proyecto_spo || '').trim().toUpperCase() === 'SI';
@@ -3979,7 +4001,7 @@ function TimelineIniciativasVP({
 
       return true;
     });
-  }, [allRows, effectivePhases, selectedVP, filterAM, soxFilter, spoFilter, onlyWithDates, searchTerm]);
+  }, [allRows, effectivePhases, selectedVP, filterAM, tipoIniciativaFilter, spoFilter, onlyWithDates, searchTerm]);
 
   // Ordenar iniciativas
   const sortedRows = useMemo(() => {
@@ -4494,26 +4516,29 @@ function TimelineIniciativasVP({
             totalCount={allRows.length}
           />
 
-          {/* Selector de Control SOX */}
+          {/* Selector de Tipo de iniciativa */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Control SOX:</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Tipo de iniciativa:</span>
             <select
-              value={soxFilter}
-              onChange={e => setSoxFilter(e.target.value as 'ALL' | 'SI' | 'NO')}
+              value={tipoIniciativaFilter}
+              onChange={e => setTipoIniciativaFilter(e.target.value)}
               style={{
                 padding: '4px 8px',
                 fontSize: 11,
                 borderRadius: 8,
-                border: soxFilter !== 'ALL' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                backgroundColor: soxFilter !== 'ALL' ? '#eff6ff' : '#ffffff',
-                color: soxFilter !== 'ALL' ? '#1d4ed8' : '#1e293b',
-                fontWeight: soxFilter !== 'ALL' ? 600 : 400,
+                border: tipoIniciativaFilter !== 'ALL' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
+                backgroundColor: tipoIniciativaFilter !== 'ALL' ? '#eff6ff' : '#ffffff',
+                color: tipoIniciativaFilter !== 'ALL' ? '#1d4ed8' : '#1e293b',
+                fontWeight: tipoIniciativaFilter !== 'ALL' ? 600 : 400,
                 cursor: 'pointer',
               }}
             >
               <option value="ALL">Todos</option>
-              <option value="SI">Sí</option>
-              <option value="NO">No</option>
+              {tipoIniciativaOptions.map(opt => (
+                <option key={opt} value={opt}>
+                  {opt === '__EMPTY__' ? 'Sin especificar' : opt}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -4715,7 +4740,7 @@ function TimelineIniciativasVP({
             No se encontraron iniciativas con los filtros seleccionados
           </p>
           <p style={{ margin: '4px 0 0 0', fontSize: 11, color: '#94a3b8' }}>
-            Prueba ajustando el filtro de Clasificación de la iniciativa, Control SOX, SPO, término de búsqueda, VP o desmarcando "Solo con fechas".
+            Prueba ajustando el filtro de Clasificación de la iniciativa, Tipo de iniciativa, SPO, término de búsqueda, VP o desmarcando "Solo con fechas".
           </p>
         </div>
       ) : (
@@ -7060,11 +7085,13 @@ function exportReportToHTML(
         <div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
           <div id="am-multiselect-wrap" class="am-ms-wrap"></div>
           <div style="display: inline-flex; align-items: center; gap: 5px;">
-            <span style="font-size: 11px; font-weight: 600; color: #64748b;">Control SOX:</span>
-            <select id="filter-sox" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
+            <span style="font-size: 11px; font-weight: 600; color: #64748b;">Tipo de iniciativa:</span>
+            <select id="filter-tipo-iniciativa" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
               <option value="ALL">Todos</option>
-              <option value="SI">Sí</option>
-              <option value="NO">No</option>
+              <option value="Regulatoria">Regulatoria</option>
+              <option value="Seguridad TI">Seguridad TI</option>
+              <option value="ITSM">ITSM</option>
+              <option value="Otro">Otro</option>
             </select>
           </div>
           <div style="display: inline-flex; align-items: center; gap: 5px;">
@@ -8656,15 +8683,40 @@ function exportReportToHTML(
     let selectedAMGroups = new Set();
     let amDropdownOpen = false;
     let amSearchQuery = '';
-    let selectedSoxFilter = 'ALL';
+    let selectedTipoIniciativaFilter = 'ALL';
     let selectedSpoFilter = 'ALL';
 
+    function populateTipoIniciativaSelect() {
+      const selEl = document.getElementById('filter-tipo-iniciativa');
+      if (!selEl) return;
+      const canonical = ['Regulatoria', 'Seguridad TI', 'ITSM', 'Otro'];
+      const seenLower = new Set(canonical.map(v => v.toLowerCase()));
+      const extras = [];
+      let hasEmpty = false;
+      RAW_DATA.forEach(i => {
+        const val = String(i.tipo_iniciativa || '').trim();
+        if (!val) {
+          hasEmpty = true;
+        } else if (!seenLower.has(val.toLowerCase())) {
+          seenLower.add(val.toLowerCase());
+          extras.push(val);
+        }
+      });
+      extras.sort((a, b) => a.localeCompare(b, 'es'));
+      const opts = hasEmpty ? [...canonical, ...extras, '__EMPTY__'] : [...canonical, ...extras];
+      selEl.innerHTML = '<option value="ALL">Todos</option>' + opts.map(opt => {
+        const label = opt === '__EMPTY__' ? 'Sin especificar' : opt;
+        return \`<option value="\${dmEsc(opt)}">\${dmEsc(label)}</option>\`;
+      }).join('');
+      selEl.value = selectedTipoIniciativaFilter;
+    }
+
     function onTimelineFlagFilterChange() {
-      const soxEl = document.getElementById('filter-sox');
+      const tipoEl = document.getElementById('filter-tipo-iniciativa');
       const spoEl = document.getElementById('filter-spo');
-      selectedSoxFilter = soxEl ? soxEl.value : 'ALL';
+      selectedTipoIniciativaFilter = tipoEl ? tipoEl.value : 'ALL';
       selectedSpoFilter = spoEl ? spoEl.value : 'ALL';
-      if (soxEl) soxEl.classList.toggle('active', selectedSoxFilter !== 'ALL');
+      if (tipoEl) tipoEl.classList.toggle('active', selectedTipoIniciativaFilter !== 'ALL');
       if (spoEl) spoEl.classList.toggle('active', selectedSpoFilter !== 'ALL');
       renderTimeline();
     }
@@ -9114,10 +9166,10 @@ function exportReportToHTML(
       selectedAMGroups.clear();
       amSearchQuery = '';
       amDropdownOpen = false;
-      selectedSoxFilter = 'ALL';
+      selectedTipoIniciativaFilter = 'ALL';
       selectedSpoFilter = 'ALL';
-      const soxEl = document.getElementById('filter-sox');
-      if (soxEl) { soxEl.value = 'ALL'; soxEl.classList.remove('active'); }
+      const tipoEl = document.getElementById('filter-tipo-iniciativa');
+      if (tipoEl) { tipoEl.value = 'ALL'; tipoEl.classList.remove('active'); }
       const spoEl = document.getElementById('filter-spo');
       if (spoEl) { spoEl.value = 'ALL'; spoEl.classList.remove('active'); }
 
@@ -9143,10 +9195,11 @@ function exportReportToHTML(
         filtered = filtered.filter(i => selectedAMGroups.has(classifyGroupAM(i)));
       }
 
-      if (selectedSoxFilter !== 'ALL') {
+      if (selectedTipoIniciativaFilter !== 'ALL') {
         filtered = filtered.filter(i => {
-          const isSox = String(i.impacto_sox || '').trim().toUpperCase() === 'SI';
-          return selectedSoxFilter === 'SI' ? isSox : !isSox;
+          const val = String(i.tipo_iniciativa || '').trim();
+          if (selectedTipoIniciativaFilter === '__EMPTY__') return val === '';
+          return val.toLowerCase() === selectedTipoIniciativaFilter.toLowerCase();
         });
       }
 
@@ -9173,7 +9226,7 @@ function exportReportToHTML(
       countBadge.innerText = \`\${filtered.length} iniciativa\${filtered.length === 1 ? '' : 's'}\`;
 
       const activePhases = getActivePhases();
-      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedSoxFilter !== 'ALL' || selectedSpoFilter !== 'ALL') {
+      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedTipoIniciativaFilter !== 'ALL' || selectedSpoFilter !== 'ALL') {
         banner.style.display = 'flex';
         clearBtn.style.display = 'inline-block';
         let txt = '';
@@ -9191,8 +9244,9 @@ function exportReportToHTML(
             : \`\${selectedAMGroups.size} cabeceras AM\`;
           txt += (txt ? ' • ' : '') + \`Clasificación de la iniciativa: \${amLabel}\`;
         }
-        if (selectedSoxFilter !== 'ALL') {
-          txt += (txt ? ' • ' : '') + \`Control SOX: \${selectedSoxFilter === 'SI' ? 'Sí' : 'No'}\`;
+        if (selectedTipoIniciativaFilter !== 'ALL') {
+          const tipoLabel = selectedTipoIniciativaFilter === '__EMPTY__' ? 'Sin especificar' : selectedTipoIniciativaFilter;
+          txt += (txt ? ' • ' : '') + \`Tipo de iniciativa: \${tipoLabel}\`;
         }
         if (selectedSpoFilter !== 'ALL') {
           txt += (txt ? ' • ' : '') + \`SPO: \${selectedSpoFilter === 'SI' ? 'Sí' : 'No'}\`;
@@ -9646,6 +9700,7 @@ function exportReportToHTML(
 
     // Inicialización completa
     initFilterOptions();
+    populateTipoIniciativaSelect();
     renderAMFilterUI();
     renderDateFilterRows();
     renderPhaseCards();

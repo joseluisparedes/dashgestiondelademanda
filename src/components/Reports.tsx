@@ -3789,6 +3789,8 @@ function TimelineIniciativasVP({
   const [selectedVP, setSelectedVP] = useState<string>('TODAS');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [filterAM, setFilterAM] = useState<string[]>([]);
+  const [soxFilter, setSoxFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
+  const [spoFilter, setSpoFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
   const [periodFilter, setPeriodFilter] = useState<'all' | 'focused' | 'current_year' | 'next_year'>('all');
   const [onlyWithDates, setOnlyWithDates] = useState<boolean>(false);
   const [sortOrder, setSortOrder] = useState<'recent' | 'oldest' | 'id' | 'title'>('recent');
@@ -3954,6 +3956,16 @@ function TimelineIniciativasVP({
       if (filterAM.length > 0 && !filterAM.includes(row.grupoAM)) {
         return false;
       }
+      if (soxFilter !== 'ALL') {
+        const isSox = String(row.iniciativa.impacto_sox || '').trim().toUpperCase() === 'SI';
+        if (soxFilter === 'SI' && !isSox) return false;
+        if (soxFilter === 'NO' && isSox) return false;
+      }
+      if (spoFilter !== 'ALL') {
+        const isSpo = String(row.iniciativa.proyecto_spo || '').trim().toUpperCase() === 'SI';
+        if (spoFilter === 'SI' && !isSpo) return false;
+        if (spoFilter === 'NO' && isSpo) return false;
+      }
       if (onlyWithDates && !row.hasDates) return false;
 
       if (searchTerm.trim()) {
@@ -3967,7 +3979,7 @@ function TimelineIniciativasVP({
 
       return true;
     });
-  }, [allRows, phaseFilter, selectedVP, filterAM, onlyWithDates, searchTerm]);
+  }, [allRows, effectivePhases, selectedVP, filterAM, soxFilter, spoFilter, onlyWithDates, searchTerm]);
 
   // Ordenar iniciativas
   const sortedRows = useMemo(() => {
@@ -4482,6 +4494,52 @@ function TimelineIniciativasVP({
             totalCount={allRows.length}
           />
 
+          {/* Selector de Control SOX */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Control SOX:</span>
+            <select
+              value={soxFilter}
+              onChange={e => setSoxFilter(e.target.value as 'ALL' | 'SI' | 'NO')}
+              style={{
+                padding: '4px 8px',
+                fontSize: 11,
+                borderRadius: 8,
+                border: soxFilter !== 'ALL' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
+                backgroundColor: soxFilter !== 'ALL' ? '#eff6ff' : '#ffffff',
+                color: soxFilter !== 'ALL' ? '#1d4ed8' : '#1e293b',
+                fontWeight: soxFilter !== 'ALL' ? 600 : 400,
+                cursor: 'pointer',
+              }}
+            >
+              <option value="ALL">Todos</option>
+              <option value="SI">Sí</option>
+              <option value="NO">No</option>
+            </select>
+          </div>
+
+          {/* Selector de Proyecto SPO */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>SPO:</span>
+            <select
+              value={spoFilter}
+              onChange={e => setSpoFilter(e.target.value as 'ALL' | 'SI' | 'NO')}
+              style={{
+                padding: '4px 8px',
+                fontSize: 11,
+                borderRadius: 8,
+                border: spoFilter !== 'ALL' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
+                backgroundColor: spoFilter !== 'ALL' ? '#eff6ff' : '#ffffff',
+                color: spoFilter !== 'ALL' ? '#1d4ed8' : '#1e293b',
+                fontWeight: spoFilter !== 'ALL' ? 600 : 400,
+                cursor: 'pointer',
+              }}
+            >
+              <option value="ALL">Todos</option>
+              <option value="SI">Sí</option>
+              <option value="NO">No</option>
+            </select>
+          </div>
+
           {/* Selector de VP */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>VP:</span>
@@ -4657,7 +4715,7 @@ function TimelineIniciativasVP({
             No se encontraron iniciativas con los filtros seleccionados
           </p>
           <p style={{ margin: '4px 0 0 0', fontSize: 11, color: '#94a3b8' }}>
-            Prueba ajustando el filtro de Clasificación de la iniciativa, término de búsqueda, VP o desmarcando "Solo con fechas".
+            Prueba ajustando el filtro de Clasificación de la iniciativa, Control SOX, SPO, término de búsqueda, VP o desmarcando "Solo con fechas".
           </p>
         </div>
       ) : (
@@ -6294,6 +6352,11 @@ function exportReportToHTML(
       cursor: pointer; font-family: inherit; text-align: left;
     }
     .am-ms-btn.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    .tl-select-filter {
+      padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #1e293b; font-weight: 400; cursor: pointer; font-family: inherit;
+    }
+    .tl-select-filter.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
     .am-ms-drop {
       position: absolute; top: calc(100% + 4px); right: 0; min-width: 270px; max-width: 340px;
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
@@ -6996,6 +7059,22 @@ function exportReportToHTML(
         </div>
         <div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
           <div id="am-multiselect-wrap" class="am-ms-wrap"></div>
+          <div style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="font-size: 11px; font-weight: 600; color: #64748b;">Control SOX:</span>
+            <select id="filter-sox" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
+              <option value="ALL">Todos</option>
+              <option value="SI">Sí</option>
+              <option value="NO">No</option>
+            </select>
+          </div>
+          <div style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="font-size: 11px; font-weight: 600; color: #64748b;">SPO:</span>
+            <select id="filter-spo" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
+              <option value="ALL">Todos</option>
+              <option value="SI">Sí</option>
+              <option value="NO">No</option>
+            </select>
+          </div>
           <input type="text" id="filter-search" placeholder="🔍 Buscar ID, título..." style="font-size: 11px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; width: 180px;">
           <button id="btn-clear-filters" style="display: none; background: #f1f5f9; border: 1px solid var(--border); color: #475569; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Restablecer</button>
         </div>
@@ -8577,6 +8656,18 @@ function exportReportToHTML(
     let selectedAMGroups = new Set();
     let amDropdownOpen = false;
     let amSearchQuery = '';
+    let selectedSoxFilter = 'ALL';
+    let selectedSpoFilter = 'ALL';
+
+    function onTimelineFlagFilterChange() {
+      const soxEl = document.getElementById('filter-sox');
+      const spoEl = document.getElementById('filter-spo');
+      selectedSoxFilter = soxEl ? soxEl.value : 'ALL';
+      selectedSpoFilter = spoEl ? spoEl.value : 'ALL';
+      if (soxEl) soxEl.classList.toggle('active', selectedSoxFilter !== 'ALL');
+      if (spoEl) spoEl.classList.toggle('active', selectedSpoFilter !== 'ALL');
+      renderTimeline();
+    }
 
     function formatAMOptLabel(grpName) {
       return grpName === 'Sin Clasificar' ? '⚠️ Sin Clasificar (Vacíos)' : grpName;
@@ -9023,6 +9114,12 @@ function exportReportToHTML(
       selectedAMGroups.clear();
       amSearchQuery = '';
       amDropdownOpen = false;
+      selectedSoxFilter = 'ALL';
+      selectedSpoFilter = 'ALL';
+      const soxEl = document.getElementById('filter-sox');
+      if (soxEl) { soxEl.value = 'ALL'; soxEl.classList.remove('active'); }
+      const spoEl = document.getElementById('filter-spo');
+      if (spoEl) { spoEl.value = 'ALL'; spoEl.classList.remove('active'); }
 
       // Re-seleccionar todos los checkboxes
       document.querySelectorAll('.ms-dropdown input[type="checkbox"]').forEach(i => { i.checked = true; });
@@ -9046,6 +9143,20 @@ function exportReportToHTML(
         filtered = filtered.filter(i => selectedAMGroups.has(classifyGroupAM(i)));
       }
 
+      if (selectedSoxFilter !== 'ALL') {
+        filtered = filtered.filter(i => {
+          const isSox = String(i.impacto_sox || '').trim().toUpperCase() === 'SI';
+          return selectedSoxFilter === 'SI' ? isSox : !isSox;
+        });
+      }
+
+      if (selectedSpoFilter !== 'ALL') {
+        filtered = filtered.filter(i => {
+          const isSpo = String(i.proyecto_spo || '').trim().toUpperCase() === 'SI';
+          return selectedSpoFilter === 'SI' ? isSpo : !isSpo;
+        });
+      }
+
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         filtered = filtered.filter(i =>
@@ -9062,7 +9173,7 @@ function exportReportToHTML(
       countBadge.innerText = \`\${filtered.length} iniciativa\${filtered.length === 1 ? '' : 's'}\`;
 
       const activePhases = getActivePhases();
-      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0) {
+      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedSoxFilter !== 'ALL' || selectedSpoFilter !== 'ALL') {
         banner.style.display = 'flex';
         clearBtn.style.display = 'inline-block';
         let txt = '';
@@ -9079,6 +9190,12 @@ function exportReportToHTML(
             ? formatAMOptLabel(Array.from(selectedAMGroups)[0])
             : \`\${selectedAMGroups.size} cabeceras AM\`;
           txt += (txt ? ' • ' : '') + \`Clasificación de la iniciativa: \${amLabel}\`;
+        }
+        if (selectedSoxFilter !== 'ALL') {
+          txt += (txt ? ' • ' : '') + \`Control SOX: \${selectedSoxFilter === 'SI' ? 'Sí' : 'No'}\`;
+        }
+        if (selectedSpoFilter !== 'ALL') {
+          txt += (txt ? ' • ' : '') + \`SPO: \${selectedSpoFilter === 'SI' ? 'Sí' : 'No'}\`;
         }
         if (searchQuery.trim()) txt += (txt ? ' • ' : '') + \`Búsqueda: "\${searchQuery}"\`;
         bannerText.innerText = \`Mostrando \${filtered.length} iniciativas: \${txt}\`;

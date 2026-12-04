@@ -1260,3 +1260,213 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
 
   downloadHtml(html, `Reporte_Business_Partners_${format(new Date(), 'yyyyMMdd_HHmm')}.html`);
 }
+
+// ---------------------------------------------------------------------------
+// 5. Reporte Ejecutivo KPI por VP (CEO & Directorio)
+// ---------------------------------------------------------------------------
+export function exportEjecutivoVPToHTML(input: SimpleReportExportInput) {
+  const byVP: Record<string, { vp: string; total: number; soles: number; sox: number; completadas: number }> = {};
+  let totalSoles = 0;
+  let totalSox = 0;
+  let totalCompletadas = 0;
+
+  input.iniciativas.forEach(i => {
+    const vp = normVal(i.vp_solicitante);
+    if (!byVP[vp]) byVP[vp] = { vp, total: 0, soles: 0, sox: 0, completadas: 0 };
+    byVP[vp].total++;
+    const s = i.costo_soles ?? 0;
+    byVP[vp].soles += s;
+    totalSoles += s;
+    if (i.impacto_sox === 'SI') {
+      byVP[vp].sox++;
+      totalSox++;
+    }
+    if (i.etapa_actual === 'implementadas' || i.etapa_actual === 'terminado') {
+      byVP[vp].completadas++;
+      totalCompletadas++;
+    }
+  });
+
+  const total = input.iniciativas.length || 1;
+  const vpRows = Object.values(byVP).sort((a, b) => b.total - a.total);
+
+  const summaryRowsHtml = vpRows.map(r => {
+    const pct = ((r.total / total) * 100).toFixed(1);
+    return `
+      <tr>
+        <td style="font-weight:700;color:#0f172a;">${escapeHtml(displayLabel(r.vp))}</td>
+        <td style="text-align:right;font-weight:800;color:#1d4ed8;">${r.total}</td>
+        <td style="text-align:right;"><span class="badge" style="background:#eff6ff;color:#1d4ed8;">${pct}%</span></td>
+        <td style="text-align:right;color:#059669;font-weight:700;">${r.completadas}</td>
+        <td style="text-align:right;color:#d97706;font-weight:700;">${r.sox}</td>
+        <td style="text-align:right;font-weight:700;">S/ ${Math.round(r.soles).toLocaleString('es-PE')}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const detailItems = input.iniciativas.map(i => {
+    const etapa = ETAPAS_BY_ID.get(i.etapa_actual);
+    return {
+      id: i.id,
+      titulo: i.titulo,
+      vpKey: normVal(i.vp_solicitante),
+      vp: displayLabel(i.vp_solicitante),
+      institucion: displayLabel(i.institucion),
+      pilar: displayLabel(i.pilar_estrategico),
+      it_bp: displayLabel(i.it_bp),
+      etapaLabel: etapa?.label ?? i.etapa_actual,
+      etapaColor: etapa?.color ?? '#64748b',
+      etapaBg: etapa?.bgColor ?? '#f1f5f9',
+      sox: i.impacto_sox === 'SI' ? 'SI' : 'NO',
+      costoSoles: i.costo_soles ?? 0,
+    };
+  });
+
+  const vpPillsHtml = vpRows.map(r =>
+    `<button class="pill" data-vp="${escapeHtml(r.vp)}">${escapeHtml(displayLabel(r.vp))} (${r.total})</button>`
+  ).join('');
+
+  const bodyHtml = `
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border-color:#bfdbfe;background:#eff6ff;">
+        <span class="kpi-label" style="color:#1e40af;">Total Iniciativas</span>
+        <span class="kpi-value" style="color:#1d4ed8;">${input.iniciativas.length}</span>
+      </div>
+      <div class="kpi-card" style="border-color:#cbd5e1;background:#f8fafc;">
+        <span class="kpi-label">Vicepresidencias</span>
+        <span class="kpi-value" style="color:#0f172a;">${vpRows.length}</span>
+      </div>
+      <div class="kpi-card" style="border-color:#a7f3d0;background:#ecfdf5;">
+        <span class="kpi-label" style="color:#047857;">Inversión Total (S/)</span>
+        <span class="kpi-value" style="color:#059669;">S/ ${Math.round(totalSoles).toLocaleString('es-PE')}</span>
+      </div>
+      <div class="kpi-card" style="border-color:#fde68a;background:#fffbeb;">
+        <span class="kpi-label" style="color:#b45309;">Impacto SOX</span>
+        <span class="kpi-value" style="color:#d97706;">${totalSox}</span>
+      </div>
+      <div class="kpi-card" style="border-color:#ddd6fe;background:#f5f3ff;">
+        <span class="kpi-label" style="color:#6d28d9;">Entregadas</span>
+        <span class="kpi-value" style="color:#7c3aed;">${totalCompletadas} (${Math.round((totalCompletadas / total) * 100)}%)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Resumen Ejecutivo por Vicepresidencia</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vicepresidencia</th>
+              <th style="text-align:right;">Total</th>
+              <th style="text-align:right;">% Part.</th>
+              <th style="text-align:right;">Entregadas</th>
+              <th style="text-align:right;">SOX</th>
+              <th style="text-align:right;">Inversión (S/)</th>
+            </tr>
+          </thead>
+          <tbody>${summaryRowsHtml}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>Detalle de Iniciativas (Filtrable y Ordenable)</span>
+        <span id="detailCount" style="font-size:11px;color:#64748b;font-weight:600;">${detailItems.length} registros</span>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="vpPills">
+          <button class="pill active" data-vp="all">Todas (${detailItems.length})</button>
+          ${vpPillsHtml}
+        </div>
+        <input id="searchBox" class="search-input" type="text" placeholder="Buscar por ID, título, institución, pilar o VP..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="cursor:pointer;" onclick="sortBy('id')">ID ↕</th>
+              <th style="cursor:pointer;" onclick="sortBy('titulo')">Título ↕</th>
+              <th style="cursor:pointer;" onclick="sortBy('vp')">VP Solicitante ↕</th>
+              <th style="cursor:pointer;" onclick="sortBy('institucion')">Institución ↕</th>
+              <th style="cursor:pointer;" onclick="sortBy('pilar')">Pilar Estratégico ↕</th>
+              <th style="cursor:pointer;" onclick="sortBy('etapaLabel')">Estado ↕</th>
+              <th style="cursor:pointer;text-align:right;" onclick="sortBy('costoSoles')">Inversión (S/) ↕</th>
+            </tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const scriptHtml = `<script>
+    const ITEMS = ${safeJson(detailItems)};
+    let activeVP = 'all';
+    let query = '';
+    let sortKey = 'id';
+    let sortDir = 1;
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    function sortBy(key) {
+      if (sortKey === key) sortDir *= -1;
+      else { sortKey = key; sortDir = 1; }
+      render();
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const rows = ITEMS.filter(r => {
+        if (activeVP !== 'all' && r.vpKey !== activeVP) return false;
+        if (!q) return true;
+        return String(r.id).includes(q) || r.titulo.toLowerCase().includes(q) || r.vp.toLowerCase().includes(q) || r.institucion.toLowerCase().includes(q) || r.pilar.toLowerCase().includes(q);
+      }).sort((a, b) => {
+        const va = a[sortKey], vb = b[sortKey];
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * sortDir;
+        return String(va).localeCompare(String(vb), 'es') * sortDir;
+      });
+      document.getElementById('detailCount').textContent = rows.length + ' registros';
+      const tbody = document.getElementById('detailBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px;">Sin registros para mostrar.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => \`
+        <tr>
+          <td style="font-weight:700;color:#1d4ed8;">#\${r.id}</td>
+          <td style="font-weight:600;color:#0f172a;max-width:300px;">\${esc(r.titulo)}</td>
+          <td>\${esc(r.vp)}</td>
+          <td>\${esc(r.institucion)}</td>
+          <td>\${esc(r.pilar)}</td>
+          <td><span class="badge" style="background:\${r.etapaBg};color:\${r.etapaColor};border:1px solid \${r.etapaColor}44;">\${esc(r.etapaLabel)}</span></td>
+          <td style="text-align:right;font-weight:700;">S/ \${Math.round(r.costoSoles).toLocaleString('es-PE')}</td>
+        </tr>
+      \`).join('');
+    }
+
+    document.getElementById('vpPills').addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      document.querySelectorAll('#vpPills .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeVP = btn.dataset.vp;
+      render();
+    });
+    document.getElementById('searchBox').addEventListener('input', e => {
+      query = e.target.value;
+      render();
+    });
+    render();
+  </script>`;
+
+  const html = buildHtmlShell({
+    title: 'Tablero Ejecutivo KPI por VP — CEO y Directorio',
+    subtitle: 'Consolidado gerencial de iniciativas, inversión, alineamiento estratégico y cumplimiento SOX por Vicepresidencia',
+    badge: 'CEO & Directorio',
+    filterSummary: input.filterSummary,
+    bodyHtml,
+    scriptHtml,
+  });
+
+  downloadHtml(html, `Reporte_Ejecutivo_KPI_VP_${format(new Date(), 'yyyyMMdd_HHmm')}.html`);
+}

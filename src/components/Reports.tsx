@@ -13,7 +13,9 @@ import {
   exportPendientesBPToHTML,
   exportEstadosToHTML,
   exportITBPToHTML,
+  exportEjecutivoVPToHTML,
 } from '../lib/reportHtmlExport';
+import { ReporteEjecutivoVP, EjecutivoDrilldownRequest } from './ReporteEjecutivoVP';
 import {
   ResponsiveContainer,
   BarChart,
@@ -60,6 +62,7 @@ import {
   Plus,
   Trash2,
   Zap,
+  Award,
 } from 'lucide-react';
 import { IniciativaDetailModal } from './DataTable';
 
@@ -13090,6 +13093,28 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
 
   // ---- Estado del popup de iniciativas standard ----
   const [popupFilters, setPopupFilters] = useState<Partial<FilterState> | null>(null);
+  const [popupDrilldown, setPopupDrilldown] = useState<EjecutivoDrilldownRequest | null>(null);
+  const [stdSearchQuery, setStdSearchQuery] = useState('');
+  const [stdFilterVP, setStdFilterVP] = useState<string>('all');
+  const [stdFilterEtapa, setStdFilterEtapa] = useState<string>('all');
+  const [stdFilterInst, setStdFilterInst] = useState<string>('all');
+  const [stdFilterITBP, setStdFilterITBP] = useState<string>('all');
+  const [stdFilterSox, setStdFilterSox] = useState<string>('all');
+  const [stdSortField, setStdSortField] = useState<
+    'id' | 'titulo' | 'institucion' | 'vp_solicitante' | 'it_bp' | 'usuario_negocio' | 'etapa_actual' | 'costo_soles' | 'fecha_1' | 'fecha_2'
+  >('id');
+  const [stdSortDir, setStdSortDir] = useState<'asc' | 'desc'>('desc');
+
+  useEffect(() => {
+    setStdSearchQuery('');
+    setStdFilterVP('all');
+    setStdFilterEtapa('all');
+    setStdFilterInst('all');
+    setStdFilterITBP('all');
+    setStdFilterSox('all');
+    setStdSortField('id');
+    setStdSortDir('desc');
+  }, [popupFilters, popupDrilldown]);
 
   // ---- Estado del popup de iniciativas custom (fechas) ----
   const [popupCustomData, setPopupCustomData] = useState<PopupCustomData | null>(null);
@@ -13440,7 +13465,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   const [detailModalIniciativa, setDetailModalIniciativa] = useState<Iniciativa | null>(null);
 
   // ---- Estado del reporte activo (null = Catálogo inicial de opciones) ----
-  type ReportId = 'fuera_fecha' | 'pendientes_bp' | 'vp' | 'estados' | 'it_bp';
+  type ReportId = 'ejecutivo_vp' | 'fuera_fecha' | 'pendientes_bp' | 'vp' | 'estados' | 'it_bp';
   const [selectedReport, setSelectedReport] = useState<ReportId | null>(null);
 
   // ---- Motivos únicos de auditoría de fechas ----
@@ -13463,7 +13488,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   }, [iniciativas]);
 
   const matchesDateFilters = (i: Iniciativa) => {
-    if (selectedReport !== 'vp' || dateFilters.length === 0) return true;
+    if ((selectedReport !== 'vp' && selectedReport !== 'ejecutivo_vp') || dateFilters.length === 0) return true;
     for (const df of dateFilters) {
       if (!df.desde && !df.hasta) continue;
       const rawVal = (i as any)[df.field];
@@ -13658,6 +13683,25 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
 
   // ---- Catálogo de opciones de reportes ----
   const reportCatalog = useMemo(() => [
+    {
+      id: 'ejecutivo_vp' as ReportId,
+      title: 'Tablero Ejecutivo KPI por VP (CEO y Directorio)',
+      subtitle: '6 gráficos estadísticos KPI, inversión, pilares estratégicos y cumplimiento SOX por VP',
+      category: 'Dirección Ejecutiva',
+      icon: <Award size={24} style={{ color: '#1d4ed8' }} />,
+      iconBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
+      borderColor: '#93c5fd',
+      hoverBorder: '#1d4ed8',
+      badgeBg: '#eff6ff',
+      badgeText: '#1d4ed8',
+      badgeBorder: '#93c5fd',
+      badgeLabel: 'CEO & Directorio',
+      metricValue: `${vpsCount} VPs · 6 Gráficos`,
+      metricLabel: `${filtered.length} iniciativas en portafolio`,
+      metricHighlight: false,
+      accentColor: '#1d4ed8',
+      description: 'Reporte gerencial con 6 gráficos estadísticos interactivos para medir KPIs institucionales por VP, inversión, pilares estratégicos, tendencia y riesgo SOX, con pop-ups filtrables y ordenables.',
+    },
     ...(mode === 'demanda' ? [{
       id: 'fuera_fecha' as ReportId,
       title: 'Control de Fechas por Líder de Dominio',
@@ -13769,6 +13813,103 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     });
   }, [iniciativas, popupFilters]);
 
+  const stdPopupBaseItems = useMemo(() => {
+    if (popupDrilldown) return popupDrilldown.items;
+    return popupIniciativas;
+  }, [popupDrilldown, popupIniciativas]);
+
+  const stdPopupOptions = useMemo(() => {
+    const vps = Array.from(new Set<string>(stdPopupBaseItems.map(i => normalize(i.vp_solicitante)))).sort((a, b) => a.localeCompare(b, 'es'));
+    const etapas = Array.from(new Set<string>(stdPopupBaseItems.map(i => i.etapa_actual).filter(Boolean)));
+    const insts = Array.from(new Set<string>(stdPopupBaseItems.map(i => normalize(i.institucion)))).sort((a, b) => a.localeCompare(b, 'es'));
+    const itbps = Array.from(new Set<string>(stdPopupBaseItems.map(i => normalize(i.it_bp)))).sort((a, b) => a.localeCompare(b, 'es'));
+    return { vps, etapas, insts, itbps };
+  }, [stdPopupBaseItems]);
+
+  const stdPopupFilteredItems = useMemo(() => {
+    const q = stdSearchQuery.trim().toLowerCase();
+    return stdPopupBaseItems.filter(i => {
+      if (stdFilterVP !== 'all' && normalize(i.vp_solicitante) !== stdFilterVP) return false;
+      if (stdFilterEtapa !== 'all' && i.etapa_actual !== stdFilterEtapa) return false;
+      if (stdFilterInst !== 'all' && normalize(i.institucion) !== stdFilterInst) return false;
+      if (stdFilterITBP !== 'all' && normalize(i.it_bp) !== stdFilterITBP) return false;
+      if (stdFilterSox !== 'all') {
+        const soxVal = i.impacto_sox === 'SI' ? 'SI' : 'NO';
+        if (soxVal !== stdFilterSox) return false;
+      }
+      if (q) {
+        const idStr = String(i.id).padStart(4, '0');
+        const hit =
+          idStr.includes(q) ||
+          String(i.id).includes(q) ||
+          (i.titulo || '').toLowerCase().includes(q) ||
+          (i.vp_solicitante || '').toLowerCase().includes(q) ||
+          (i.it_bp || '').toLowerCase().includes(q) ||
+          (i.usuario_negocio || '').toLowerCase().includes(q) ||
+          (i.institucion || '').toLowerCase().includes(q) ||
+          (i.lider_dominio || '').toLowerCase().includes(q) ||
+          (i.pilar_estrategico || '').toLowerCase().includes(q);
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }, [stdPopupBaseItems, stdSearchQuery, stdFilterVP, stdFilterEtapa, stdFilterInst, stdFilterITBP, stdFilterSox]);
+
+  const stdPopupSortedItems = useMemo(() => {
+    const isPlan = mode === 'planificadas';
+    return [...stdPopupFilteredItems].sort((a, b) => {
+      let cmp = 0;
+      switch (stdSortField) {
+        case 'id':
+          cmp = a.id - b.id;
+          break;
+        case 'titulo':
+          cmp = (a.titulo || '').localeCompare(b.titulo || '', 'es');
+          break;
+        case 'institucion':
+          cmp = (a.institucion || '').localeCompare(b.institucion || '', 'es');
+          break;
+        case 'vp_solicitante':
+          cmp = (a.vp_solicitante || '').localeCompare(b.vp_solicitante || '', 'es');
+          break;
+        case 'it_bp':
+          cmp = (a.it_bp || '').localeCompare(b.it_bp || '', 'es');
+          break;
+        case 'usuario_negocio':
+          cmp = (a.usuario_negocio || '').localeCompare(b.usuario_negocio || '', 'es');
+          break;
+        case 'etapa_actual':
+          cmp = (a.etapa_actual || '').localeCompare(b.etapa_actual || '', 'es');
+          break;
+        case 'costo_soles':
+          cmp = (a.costo_soles ?? 0) - (b.costo_soles ?? 0);
+          break;
+        case 'fecha_1': {
+          const da = isPlan ? (a.fecha_inicio_planificada || '') : (a.fecha_entrega_requerida || '');
+          const db = isPlan ? (b.fecha_inicio_planificada || '') : (b.fecha_entrega_requerida || '');
+          cmp = da.localeCompare(db);
+          break;
+        }
+        case 'fecha_2': {
+          const da = isPlan ? (a.fecha_fin_planificada || '') : (a.fecha_registro || '');
+          const db = isPlan ? (b.fecha_fin_planificada || '') : (b.fecha_registro || '');
+          cmp = da.localeCompare(db);
+          break;
+        }
+      }
+      return stdSortDir === 'asc' ? cmp : -cmp;
+    });
+  }, [stdPopupFilteredItems, stdSortField, stdSortDir, mode]);
+
+  const handleStdSort = (field: typeof stdSortField) => {
+    if (stdSortField === field) {
+      setStdSortDir(prev => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setStdSortField(field);
+      setStdSortDir(field === 'id' || field === 'costo_soles' ? 'desc' : 'asc');
+    }
+  };
+
   const macro: MacroFilters = {
     instituciones:   macroInstituciones,
     proyecto_spo:    macroSPO,
@@ -13784,7 +13925,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     macroITBPs.length + macroVPs.length +
     macroEtapas.length + macroLideres.length +
     macroMotivos.length +
-    (selectedReport === 'vp' ? activeDateFiltersCount : 0);
+    ((selectedReport === 'vp' || selectedReport === 'ejecutivo_vp') ? activeDateFiltersCount : 0);
 
   const clearAll = () => {
     setMacroInstituciones([]);
@@ -13848,6 +13989,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
         break;
       case 'it_bp':
         exportITBPToHTML({ iniciativas: filtered, filterSummary });
+        break;
+      case 'ejecutivo_vp':
+        exportEjecutivoVPToHTML({ iniciativas: filtered, filterSummary });
         break;
       case 'vp':
       default:
@@ -14182,8 +14326,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 <SpoToggle selected={macroSPO} onChange={setMacroSPO} />
               </div>
 
-              {/* Filtros de Fecha para el Reporte de VPs */}
-              {selectedReport === 'vp' && (
+              {/* Filtros de Fecha para el Reporte de VPs y Ejecutivo VP */}
+              {(selectedReport === 'vp' || selectedReport === 'ejecutivo_vp') && (
                 <div
                   style={{
                     borderTop: '1px solid #f1f5f9',
@@ -14754,6 +14898,16 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       {/* ================================================================
           RENDERIZADO CONDICIONAL DEL REPORTE SELECCIONADO
       ================================================================ */}
+
+      {/* REPORTE EJECUTIVO KPI POR VP (CEO Y DIRECTORIO) */}
+      {selectedReport === 'ejecutivo_vp' && (
+        <ReporteEjecutivoVP
+          iniciativas={filtered}
+          mode={mode}
+          onOpenDrilldown={setPopupDrilldown}
+          onOpenDetailModal={setDetailModalIniciativa}
+        />
+      )}
 
       {/* REPORTE 1: CONTROL DE FECHAS POR LÍDER DE DOMINIO */}
       {selectedReport === 'fuera_fecha' && mode === 'demanda' && (
@@ -15977,14 +16131,14 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       )}
 
       {/* ================================================================
-          MODAL POPUP ESTÁNDAR (POR VP / ESTADO / IT BP)
+          MODAL POPUP ESTÁNDAR Y EJECUTIVO (FILTRABLE Y ORDENABLE)
       ================================================================ */}
-      {popupFilters && (
+      {(popupFilters || popupDrilldown) && (
         <div
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.4)',
+            backgroundColor: 'rgba(15, 23, 42, 0.45)',
             backdropFilter: 'blur(8px)',
             zIndex: 9999,
             display: 'flex',
@@ -15992,13 +16146,16 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             justifyContent: 'center',
             padding: 16,
           }}
-          onClick={() => setPopupFilters(null)}
+          onClick={() => {
+            setPopupFilters(null);
+            setPopupDrilldown(null);
+          }}
         >
           <div
             style={{
               backgroundColor: '#ffffff',
               borderRadius: 16,
-              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.14), 0 10px 10px -5px rgba(0, 0, 0, 0.05)',
               width: '96vw',
               maxWidth: 1650,
               maxHeight: '90vh',
@@ -16012,74 +16169,236 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             {/* Header */}
             <div
               style={{
-                padding: '18px 24px',
+                padding: '16px 24px',
                 borderBottom: '1px solid #f1f5f9',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 background: 'linear-gradient(to right, #f8fafc, #ffffff)',
+                flexWrap: 'wrap',
+                gap: 12,
               }}
             >
               <div>
                 <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', margin: 0 }}>
-                  Detalle de Iniciativas
+                  {popupDrilldown ? popupDrilldown.title : 'Detalle de Iniciativas'}
                 </h3>
                 <p style={{ fontSize: 12, color: '#64748b', margin: '4px 0 0 0' }}>
-                  Mostrando {popupIniciativas.length} iniciativas que coinciden con la selección
+                  {popupDrilldown ? `${popupDrilldown.subtitle} · ` : ''}
+                  Mostrando <strong>{stdPopupSortedItems.length}</strong> de <strong>{stdPopupBaseItems.length}</strong> iniciativas
                 </p>
               </div>
-              <button
-                onClick={() => setPopupFilters(null)}
-                style={{
-                  background: '#f1f5f9',
-                  border: 'none',
-                  borderRadius: '50%',
-                  width: 32,
-                  height: 32,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  color: '#64748b',
-                  transition: 'background-color 0.15s',
-                }}
-                onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#e2e8f0')}
-                onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPopupFilters(null);
+                    setPopupDrilldown(null);
+                  }}
+                  style={{
+                    background: '#f1f5f9',
+                    border: 'none',
+                    borderRadius: '50%',
+                    width: 32,
+                    height: 32,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    color: '#64748b',
+                    transition: 'background-color 0.15s',
+                  }}
+                  onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#e2e8f0')}
+                  onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </div>
+
+            {/* Toolbar de Filtros dentro del Pop-up */}
+            <div
+              style={{
+                padding: '12px 24px',
+                background: '#f8fafc',
+                borderBottom: '1px solid #e2e8f0',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: 8,
+              }}
+            >
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                <Search size={13} style={{ position: 'absolute', left: 9, color: '#94a3b8', pointerEvents: 'none' }} />
+                <input
+                  type="text"
+                  placeholder="Buscar ID, título, VP, BP..."
+                  value={stdSearchQuery}
+                  onChange={e => setStdSearchQuery(e.target.value)}
+                  style={{
+                    padding: '6px 26px 6px 28px',
+                    fontSize: 11.5,
+                    borderRadius: 7,
+                    border: '1px solid #cbd5e1',
+                    outline: 'none',
+                    width: 210,
+                    color: '#0f172a',
+                    background: '#ffffff',
+                  }}
+                />
+                {stdSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setStdSearchQuery('')}
+                    style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', display: 'flex' }}
+                  >
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
+
+              <select
+                value={stdFilterVP}
+                onChange={e => setStdFilterVP(e.target.value)}
+                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 190 }}
               >
-                <X size={16} />
-              </button>
+                <option value="all">VP: Todas</option>
+                {stdPopupOptions.vps.map(v => (
+                  <option key={v} value={v}>{optLabel(v)}</option>
+                ))}
+              </select>
+
+              <select
+                value={stdFilterInst}
+                onChange={e => setStdFilterInst(e.target.value)}
+                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 170 }}
+              >
+                <option value="all">Institución: Todas</option>
+                {stdPopupOptions.insts.map(v => (
+                  <option key={v} value={v}>{optLabel(v)}</option>
+                ))}
+              </select>
+
+              <select
+                value={stdFilterEtapa}
+                onChange={e => setStdFilterEtapa(e.target.value)}
+                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 180 }}
+              >
+                <option value="all">Estado: Todos</option>
+                {stdPopupOptions.etapas.map(v => (
+                  <option key={v} value={v}>{etapaLabel(v)}</option>
+                ))}
+              </select>
+
+              <select
+                value={stdFilterITBP}
+                onChange={e => setStdFilterITBP(e.target.value)}
+                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 170 }}
+              >
+                <option value="all">IT BP: Todos</option>
+                {stdPopupOptions.itbps.map(v => (
+                  <option key={v} value={v}>{optLabel(v)}</option>
+                ))}
+              </select>
+
+              <select
+                value={stdFilterSox}
+                onChange={e => setStdFilterSox(e.target.value)}
+                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b' }}
+              >
+                <option value="all">SOX: Todos</option>
+                <option value="SI">SOX: Sí</option>
+                <option value="NO">SOX: No</option>
+              </select>
+
+              {(stdSearchQuery || stdFilterVP !== 'all' || stdFilterInst !== 'all' || stdFilterEtapa !== 'all' || stdFilterITBP !== 'all' || stdFilterSox !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStdSearchQuery('');
+                    setStdFilterVP('all');
+                    setStdFilterInst('all');
+                    setStdFilterEtapa('all');
+                    setStdFilterITBP('all');
+                    setStdFilterSox('all');
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    padding: '5px 10px',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    color: '#ef4444',
+                    background: '#fff1f2',
+                    border: '1px solid #fecaca',
+                    borderRadius: 7,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <X size={11} /> Limpiar filtros
+                </button>
+              )}
             </div>
 
             {/* Content list */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '18px 24px' }}>
-              {popupIniciativas.length === 0 ? (
+            <div style={{ flex: 1, overflowY: 'auto', padding: '14px 24px' }}>
+              {stdPopupSortedItems.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
-                  No se encontraron iniciativas.
+                  No se encontraron iniciativas con los filtros aplicados.
                 </div>
               ) : (
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #f1f5f9', textAlign: 'left', color: '#475569', background: '#f8fafc' }}>
+                      <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569', background: '#f8fafc' }}>
                         <th style={{ padding: '10px 8px', width: 36, textAlign: 'center' }} title="Ver detalle completo en modal">
                           <Eye size={13} style={{ color: '#94a3b8', margin: '0 auto' }} />
                         </th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600, whiteSpace: 'nowrap' }}>ID</th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600, minWidth: 260 }}>Título</th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600 }}>VP Área Solicitante</th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600 }}>IT BP</th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600 }}>Solicitante</th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600 }}>Estado</th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600 }}>
-                          {mode === 'planificadas' ? 'F. Inicio Planif.' : 'F. Entrega Req.'}
-                        </th>
-                        <th style={{ padding: '10px 12px', fontWeight: 600 }}>
-                          {mode === 'planificadas' ? 'F. Fin Planif.' : 'F. Registro'}
-                        </th>
+                        {[
+                          { key: 'id' as const, label: 'ID' },
+                          { key: 'titulo' as const, label: 'Título', minWidth: 240 },
+                          { key: 'institucion' as const, label: 'Institución' },
+                          { key: 'vp_solicitante' as const, label: 'VP Área Solicitante' },
+                          { key: 'it_bp' as const, label: 'IT BP' },
+                          { key: 'usuario_negocio' as const, label: 'Solicitante' },
+                          { key: 'etapa_actual' as const, label: 'Estado' },
+                          { key: 'costo_soles' as const, label: 'Costo (S/)', align: 'right' as const },
+                          { key: 'fecha_1' as const, label: mode === 'planificadas' ? 'F. Inicio Planif.' : 'F. Entrega Req.' },
+                          { key: 'fecha_2' as const, label: mode === 'planificadas' ? 'F. Fin Planif.' : 'F. Registro' },
+                        ].map(col => {
+                          const isActive = stdSortField === col.key;
+                          return (
+                            <th
+                              key={col.key}
+                              onClick={() => handleStdSort(col.key)}
+                              style={{
+                                padding: '10px 10px',
+                                fontWeight: 700,
+                                whiteSpace: 'nowrap',
+                                minWidth: col.minWidth,
+                                textAlign: col.align || 'left',
+                                cursor: 'pointer',
+                                userSelect: 'none',
+                                color: isActive ? '#1d4ed8' : '#475569',
+                              }}
+                              title={`Ordenar por ${col.label}`}
+                            >
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                                {col.label}
+                                {isActive ? (
+                                  stdSortDir === 'asc' ? <ChevronUp size={12} /> : <ChevronDown size={12} />
+                                ) : (
+                                  <ArrowUpDown size={11} style={{ opacity: 0.4 }} />
+                                )}
+                              </span>
+                            </th>
+                          );
+                        })}
                       </tr>
                     </thead>
                     <tbody>
-                      {popupIniciativas.map((t, idx) => {
+                      {stdPopupSortedItems.map((t, idx) => {
                         const idStr = String(t.id).padStart(4, '0');
                         const isPlan = mode === 'planificadas';
                         const config = isPlan
@@ -16094,7 +16413,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
                               transition: 'background-color 0.15s',
                             }}
-                            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#eff6ff')}
                             onMouseOut={(e) => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
                           >
                             <td style={{ padding: '10px 8px', textAlign: 'center' }}>
@@ -16127,22 +16446,25 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                 <Eye size={14} />
                               </button>
                             </td>
-                            <td style={{ padding: '12px 12px', fontWeight: 700, color: '#3b82f6', whiteSpace: 'nowrap' }}>
+                            <td style={{ padding: '10px 10px', fontWeight: 700, color: '#3b82f6', whiteSpace: 'nowrap' }}>
                               {idStr}
                             </td>
-                            <td style={{ padding: '12px 12px', fontWeight: 600, color: '#1e293b', minWidth: 260, lineHeight: 1.45, wordBreak: 'break-word' }}>
+                            <td style={{ padding: '10px 10px', fontWeight: 600, color: '#1e293b', minWidth: 240, lineHeight: 1.4, wordBreak: 'break-word' }}>
                               {t.titulo}
                             </td>
-                            <td style={{ padding: '12px 12px', color: '#475569' }}>
+                            <td style={{ padding: '10px 10px', color: '#475569' }}>
+                              {t.institucion || '—'}
+                            </td>
+                            <td style={{ padding: '10px 10px', color: '#475569', fontWeight: 600 }}>
                               {t.vp_solicitante || '—'}
                             </td>
-                            <td style={{ padding: '12px 12px', color: '#475569' }}>
+                            <td style={{ padding: '10px 10px', color: '#475569' }}>
                               {t.it_bp || '—'}
                             </td>
-                            <td style={{ padding: '12px 12px', color: '#475569' }}>
+                            <td style={{ padding: '10px 10px', color: '#475569' }}>
                               {t.usuario_negocio || '—'}
                             </td>
-                            <td style={{ padding: '12px 12px' }}>
+                            <td style={{ padding: '10px 10px' }}>
                               {config ? (
                                 <span
                                   style={{
@@ -16173,10 +16495,13 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                 </span>
                               )}
                             </td>
-                            <td style={{ padding: '12px 12px', color: '#64748b' }}>
+                            <td style={{ padding: '10px 10px', textAlign: 'right', fontWeight: 600, color: '#0f172a', whiteSpace: 'nowrap' }}>
+                              {t.costo_soles != null ? `S/ ${Math.round(t.costo_soles).toLocaleString('es-PE')}` : '—'}
+                            </td>
+                            <td style={{ padding: '10px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
                               {isPlan ? fmtDatePopup(t.fecha_inicio_planificada) : fmtDatePopup(t.fecha_entrega_requerida)}
                             </td>
-                            <td style={{ padding: '12px 12px', color: '#64748b' }}>
+                            <td style={{ padding: '10px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
                               {isPlan ? fmtDatePopup(t.fecha_fin_planificada) : fmtDatePopup(t.fecha_registro)}
                             </td>
                           </tr>
@@ -16191,15 +16516,22 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             {/* Footer */}
             <div
               style={{
-                padding: '16px 24px',
+                padding: '14px 24px',
                 borderTop: '1px solid #f1f5f9',
                 display: 'flex',
-                justifyContent: 'flex-end',
+                justifyContent: 'space-between',
+                alignItems: 'center',
                 backgroundColor: '#f8fafc',
               }}
             >
+              <span style={{ fontSize: 11.5, color: '#64748b' }}>
+                Haz clic en los encabezados de columna para ordenar ascendente/descendente.
+              </span>
               <button
-                onClick={() => setPopupFilters(null)}
+                onClick={() => {
+                  setPopupFilters(null);
+                  setPopupDrilldown(null);
+                }}
                 style={{
                   backgroundColor: '#3b82f6',
                   color: '#ffffff',

@@ -1,0 +1,1370 @@
+import React, { useMemo, useState } from 'react';
+import { Iniciativa, EtapaPipeline } from '../types';
+import {
+  ETAPAS_CONFIG,
+  ETAPAS_MAP,
+  ETAPAS_PLANIFICADAS_CONFIG,
+  ETAPAS_PLANIFICADAS_MAP,
+  EMPTY_SENTINEL,
+  EMPTY_LABEL,
+} from '../constants';
+import { formatSoles } from '../lib/utils';
+import { format, parseISO, startOfMonth } from 'date-fns';
+import { es } from 'date-fns/locale';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  LabelList,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+  AreaChart,
+  Area,
+  ComposedChart,
+  Line,
+} from 'recharts';
+import {
+  Award,
+  Building2,
+  Banknote,
+  ShieldAlert,
+  TrendingUp,
+  Layers,
+  Target,
+  Activity,
+  BarChart3,
+  PieChart as PieChartIcon,
+  Filter,
+  CheckCircle2,
+  Eye,
+  X,
+  Briefcase,
+} from 'lucide-react';
+
+export interface EjecutivoDrilldownRequest {
+  title: string;
+  subtitle: string;
+  items: Iniciativa[];
+}
+
+interface ReporteEjecutivoVPProps {
+  iniciativas: Iniciativa[];
+  mode?: 'demanda' | 'planificadas';
+  onOpenDrilldown: (req: EjecutivoDrilldownRequest) => void;
+  onOpenDetailModal?: (iniciativa: Iniciativa) => void;
+}
+
+const CHART_COLORS = [
+  '#1d4ed8',
+  '#0ea5e9',
+  '#10b981',
+  '#f59e0b',
+  '#8b5cf6',
+  '#ec4899',
+  '#14b8a6',
+  '#f97316',
+  '#6366f1',
+  '#64748b',
+];
+
+type MacroPhaseKey =
+  | 'definicion'
+  | 'aprobacion'
+  | 'ejecucion'
+  | 'completado'
+  | 'detenido';
+
+const MACRO_PHASES: {
+  key: MacroPhaseKey;
+  label: string;
+  color: string;
+}[] = [
+  { key: 'definicion', label: 'Definición / Estimación', color: '#f59e0b' },
+  { key: 'aprobacion', label: 'Aprobación / Presupuesto', color: '#8b5cf6' },
+  { key: 'ejecucion', label: 'Planificación / Ejecución', color: '#2563eb' },
+  { key: 'completado', label: 'Implementadas / Terminadas', color: '#10b981' },
+  { key: 'detenido', label: 'Eliminadas / Detenidas', color: '#ef4444' },
+];
+
+function getMacroPhase(etapa: EtapaPipeline | string): MacroPhaseKey {
+  switch (etapa) {
+    case 'registro_incompleto':
+    case 'por_estimar':
+    case 'por_reestimar':
+    case 'por_iniciar':
+      return 'definicion';
+    case 'por_aprobar_estimacion':
+    case 'por_habilitar_presupuesto':
+    case 'aprobar_planificacion':
+      return 'aprobacion';
+    case 'por_planificar':
+    case 'planificadas':
+    case 'en_ejecucion':
+      return 'ejecucion';
+    case 'implementadas':
+    case 'terminado':
+      return 'completado';
+    case 'eliminadas':
+    case 'detenido':
+    default:
+      return 'detenido';
+  }
+}
+
+function cleanLabel(v: string | null | undefined, fallback = 'Sin asignar'): string {
+  if (!v) return fallback;
+  const s = String(v).trim();
+  if (!s || s === EMPTY_SENTINEL || s === '0' || s === '-' || s === '—' || s.toLowerCase() === 'null') {
+    return fallback;
+  }
+  return s;
+}
+
+function formatCompactSoles(val: number): string {
+  if (val === 0) return 'S/ 0';
+  if (val >= 1_000_000) return `S/ ${(val / 1_000_000).toFixed(2)}M`;
+  if (val >= 1_000) return `S/ ${Math.round(val / 1_000)}k`;
+  return formatSoles(val);
+}
+
+function ExecTooltip({
+  active,
+  payload,
+  label,
+  valueSuffix = '',
+  isCurrency = false,
+}: {
+  active?: boolean;
+  payload?: { name: string; value: number; color?: string }[];
+  label?: string;
+  valueSuffix?: string;
+  isCurrency?: boolean;
+}) {
+  if (!active || !payload || payload.length === 0) return null;
+  const total = payload.reduce((s, p) => s + (Number(p.value) || 0), 0);
+  return (
+    <div
+      style={{
+        background: 'rgba(15, 23, 42, 0.96)',
+        color: '#f8fafc',
+        padding: '10px 14px',
+        borderRadius: 10,
+        boxShadow: '0 10px 25px rgba(0,0,0,0.25)',
+        fontSize: 11.5,
+        border: '1px solid rgba(148, 163, 184, 0.25)',
+        minWidth: 180,
+      }}
+    >
+      {label && (
+        <div style={{ fontWeight: 700, marginBottom: 6, color: '#ffffff', borderBottom: '1px solid rgba(255,255,255,0.12)', paddingBottom: 4 }}>
+          {label}
+        </div>
+      )}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+        {payload.map((entry, idx) => (
+          <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#cbd5e1' }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: entry.color || '#38bdf8' }} />
+              {entry.name}
+            </span>
+            <span style={{ fontWeight: 700, color: '#ffffff' }}>
+              {isCurrency ? formatCompactSoles(entry.value) : `${entry.value.toLocaleString('es-PE')}${valueSuffix}`}
+            </span>
+          </div>
+        ))}
+      </div>
+      {payload.length > 1 && (
+        <div
+          style={{
+            marginTop: 6,
+            paddingTop: 5,
+            borderTop: '1px solid rgba(255,255,255,0.15)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            fontWeight: 700,
+            color: '#93c5fd',
+          }}
+        >
+          <span>Total</span>
+          <span>{isCurrency ? formatCompactSoles(total) : `${total.toLocaleString('es-PE')}${valueSuffix}`}</span>
+        </div>
+      )}
+      <div style={{ marginTop: 6, fontSize: 10, color: '#94a3b8', fontStyle: 'italic' }}>
+        Clic para ver detalle filtrable
+      </div>
+    </div>
+  );
+}
+
+export function ReporteEjecutivoVP({
+  iniciativas,
+  mode = 'demanda',
+  onOpenDrilldown,
+  onOpenDetailModal,
+}: ReporteEjecutivoVPProps) {
+  // Filtros locales específicos para la vista ejecutiva (complementan los filtros macro superiores)
+  const [selectedPilar, setSelectedPilar] = useState<string>('all');
+  const [selectedComplejidad, setSelectedComplejidad] = useState<string>('all');
+  const [selectedSox, setSelectedSox] = useState<string>('all');
+  const [excludeEliminadas, setExcludeEliminadas] = useState<boolean>(false);
+  const [vpChartMetric, setVpChartMetric] = useState<'cantidad' | 'inversion'>('cantidad');
+
+  // Opciones únicas para los filtros ejecutivos locales
+  const filterOptions = useMemo(() => {
+    const pilares = new Set<string>();
+    const complejidades = new Set<string>();
+    iniciativas.forEach(i => {
+      const p = cleanLabel(i.pilar_estrategico, '');
+      if (p) pilares.add(p);
+      const c = cleanLabel(i.complejidad, '');
+      if (c) complejidades.add(c);
+    });
+    return {
+      pilares: Array.from(pilares).sort((a, b) => a.localeCompare(b, 'es')),
+      complejidades: Array.from(complejidades).sort((a, b) => a.localeCompare(b, 'es')),
+    };
+  }, [iniciativas]);
+
+  // Dataset filtrado con los filtros ejecutivos locales
+  const data = useMemo(() => {
+    return iniciativas.filter(i => {
+      if (excludeEliminadas && (i.etapa_actual === 'eliminadas' || i.etapa_actual === 'detenido')) {
+        return false;
+      }
+      if (selectedPilar !== 'all' && cleanLabel(i.pilar_estrategico, '') !== selectedPilar) {
+        return false;
+      }
+      if (selectedComplejidad !== 'all' && cleanLabel(i.complejidad, '') !== selectedComplejidad) {
+        return false;
+      }
+      if (selectedSox !== 'all') {
+        const sox = i.impacto_sox === 'SI' ? 'SI' : 'NO';
+        if (sox !== selectedSox) return false;
+      }
+      return true;
+    });
+  }, [iniciativas, excludeEliminadas, selectedPilar, selectedComplejidad, selectedSox]);
+
+  const hasLocalFilters =
+    selectedPilar !== 'all' ||
+    selectedComplejidad !== 'all' ||
+    selectedSox !== 'all' ||
+    excludeEliminadas;
+
+  const clearLocalFilters = () => {
+    setSelectedPilar('all');
+    setSelectedComplejidad('all');
+    setSelectedSox('all');
+    setExcludeEliminadas(false);
+  };
+
+  // ---------------------------------------------------------------------------
+  // KPIs Ejecutivos para CEO y Directorio
+  // ---------------------------------------------------------------------------
+  const kpis = useMemo(() => {
+    const total = data.length;
+    const activas = data.filter(i => i.etapa_actual !== 'eliminadas' && i.etapa_actual !== 'detenido');
+    const completadas = data.filter(i => i.etapa_actual === 'implementadas' || i.etapa_actual === 'terminado');
+    const enCurso = data.filter(i =>
+      ['planificadas', 'en_ejecucion', 'por_planificar', 'aprobar_planificacion'].includes(i.etapa_actual)
+    );
+    const vpsSet = new Set(data.map(i => cleanLabel(i.vp_solicitante)));
+    const instSet = new Set(data.map(i => cleanLabel(i.institucion)));
+    const inversionTotalSoles = data.reduce((s, i) => s + (i.costo_soles ?? 0), 0);
+    const inversionTotalUsd = data.reduce((s, i) => s + (i.costo_usd ?? 0), 0);
+    const soxItems = data.filter(i => i.impacto_sox === 'SI');
+    const spoItems = data.filter(i => String(i.proyecto_spo || '').trim().toUpperCase() === 'SI');
+    const tasaAvance = total > 0 ? Math.round(((completadas.length + enCurso.length) / total) * 100) : 0;
+    const tasaEntrega = total > 0 ? Math.round((completadas.length / total) * 100) : 0;
+
+    return {
+      total,
+      activas: activas.length,
+      completadas,
+      enCurso,
+      vpsCount: vpsSet.size,
+      instCount: instSet.size,
+      inversionTotalSoles,
+      inversionTotalUsd,
+      soxItems,
+      spoItems,
+      tasaAvance,
+      tasaEntrega,
+    };
+  }, [data]);
+
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 1: Cantidad / Inversión de Iniciativas por VP (Apilado por Macro-Fase)
+  // ---------------------------------------------------------------------------
+  const vpChartData = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        vp: string;
+        total: number;
+        inversionSoles: number;
+        definicion: number;
+        aprobacion: number;
+        ejecucion: number;
+        completado: number;
+        detenido: number;
+        definicionSoles: number;
+        aprobacionSoles: number;
+        ejecucionSoles: number;
+        completadoSoles: number;
+        detenidoSoles: number;
+        items: Iniciativa[];
+      }
+    >();
+
+    data.forEach(i => {
+      const vp = cleanLabel(i.vp_solicitante);
+      if (!map.has(vp)) {
+        map.set(vp, {
+          vp,
+          total: 0,
+          inversionSoles: 0,
+          definicion: 0,
+          aprobacion: 0,
+          ejecucion: 0,
+          completado: 0,
+          detenido: 0,
+          definicionSoles: 0,
+          aprobacionSoles: 0,
+          ejecucionSoles: 0,
+          completadoSoles: 0,
+          detenidoSoles: 0,
+          items: [],
+        });
+      }
+      const entry = map.get(vp)!;
+      const phase = getMacroPhase(i.etapa_actual);
+      const soles = i.costo_soles ?? 0;
+      entry.total += 1;
+      entry.inversionSoles += soles;
+      entry[phase] += 1;
+      entry[`${phase}Soles` as keyof typeof entry] = (entry[`${phase}Soles` as keyof typeof entry] as number) + soles as never;
+      entry.items.push(i);
+    });
+
+    return Array.from(map.values()).sort((a, b) =>
+      vpChartMetric === 'cantidad' ? b.total - a.total : b.inversionSoles - a.inversionSoles
+    );
+  }, [data, vpChartMetric]);
+
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 2: Distribución por Institución (Donut)
+  // ---------------------------------------------------------------------------
+  const institucionData = useMemo(() => {
+    const map = new Map<string, { name: string; value: number; soles: number; items: Iniciativa[] }>();
+    data.forEach(i => {
+      const inst = cleanLabel(i.institucion);
+      if (!map.has(inst)) map.set(inst, { name: inst, value: 0, soles: 0, items: [] });
+      const row = map.get(inst)!;
+      row.value += 1;
+      row.soles += i.costo_soles ?? 0;
+      row.items.push(i);
+    });
+    return Array.from(map.values()).sort((a, b) => b.value - a.value);
+  }, [data]);
+
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 3: Alineamiento a Pilares Estratégicos (Barras Horizontales)
+  // ---------------------------------------------------------------------------
+  const pilarData = useMemo(() => {
+    const map = new Map<string, { name: string; count: number; soles: number; items: Iniciativa[] }>();
+    data.forEach(i => {
+      const pilar = cleanLabel(i.pilar_estrategico, 'Sin Pilar Asignado');
+      if (!map.has(pilar)) map.set(pilar, { name: pilar, count: 0, soles: 0, items: [] });
+      const row = map.get(pilar)!;
+      row.count += 1;
+      row.soles += i.costo_soles ?? 0;
+      row.items.push(i);
+    });
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  }, [data]);
+
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 4: Salud del Pipeline por Etapa (Barras con Porcentaje)
+  // ---------------------------------------------------------------------------
+  const etapaData = useMemo(() => {
+    const configList = mode === 'planificadas' ? ETAPAS_PLANIFICADAS_CONFIG : ETAPAS_CONFIG;
+    const map = new Map<EtapaPipeline, Iniciativa[]>();
+    data.forEach(i => {
+      const list = map.get(i.etapa_actual) || [];
+      list.push(i);
+      map.set(i.etapa_actual, list);
+    });
+
+    const total = data.length || 1;
+    return configList
+      .map(cfg => {
+        const items = map.get(cfg.id) || [];
+        return {
+          id: cfg.id,
+          name: cfg.label,
+          count: items.length,
+          pct: Math.round((items.length / total) * 1000) / 10,
+          color: cfg.color,
+          items,
+        };
+      })
+      .filter(d => d.count > 0);
+  }, [data, mode]);
+
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 5: Tendencia Mensual de Demanda vs Entregas/Planificadas
+  // ---------------------------------------------------------------------------
+  const tendenciaData = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        monthKey: string;
+        label: string;
+        registradas: number;
+        avanzadas: number;
+        items: Iniciativa[];
+      }
+    >();
+
+    data.forEach(i => {
+      const rawDate = mode === 'planificadas' ? (i.fecha_inicio_planificada || i.fecha_registro) : i.fecha_registro;
+      if (!rawDate) return;
+      try {
+        const parsed = parseISO(String(rawDate).slice(0, 10));
+        if (isNaN(parsed.getTime())) return;
+        const mStart = startOfMonth(parsed);
+        const monthKey = format(mStart, 'yyyy-MM');
+        const label = format(mStart, 'MMM yy', { locale: es });
+        if (!map.has(monthKey)) {
+          map.set(monthKey, { monthKey, label, registradas: 0, avanzadas: 0, items: [] });
+        }
+        const entry = map.get(monthKey)!;
+        entry.registradas += 1;
+        if (
+          ['planificadas', 'implementadas', 'en_ejecucion', 'terminado'].includes(i.etapa_actual)
+        ) {
+          entry.avanzadas += 1;
+        }
+        entry.items.push(i);
+      } catch {
+        // ignorar fechas inválidas
+      }
+    });
+
+    return Array.from(map.values()).sort((a, b) => a.monthKey.localeCompare(b.monthKey));
+  }, [data, mode]);
+
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 6: Complejidad e Impacto SOX / Riesgo por VP (Top 8 VPs)
+  // ---------------------------------------------------------------------------
+  const complejidadSoxData = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        vp: string;
+        soxSi: number;
+        soxNo: number;
+        altaComplejidad: number;
+        total: number;
+        items: Iniciativa[];
+      }
+    >();
+    data.forEach(i => {
+      const vp = cleanLabel(i.vp_solicitante);
+      if (!map.has(vp)) {
+        map.set(vp, { vp, soxSi: 0, soxNo: 0, altaComplejidad: 0, total: 0, items: [] });
+      }
+      const row = map.get(vp)!;
+      row.total += 1;
+      if (i.impacto_sox === 'SI') row.soxSi += 1;
+      else row.soxNo += 1;
+      if (String(i.complejidad || '').toLowerCase().includes('alt')) row.altaComplejidad += 1;
+      row.items.push(i);
+    });
+    return Array.from(map.values())
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 10);
+  }, [data]);
+
+  const cardStyle: React.CSSProperties = {
+    backgroundColor: '#ffffff',
+    borderRadius: 14,
+    border: '1px solid #e2e8f0',
+    padding: '18px 20px',
+    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
+    display: 'flex',
+    flexDirection: 'column',
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {/* =================================================================== */}
+      {/* CABECERA EJECUTIVA + FILTROS PROPIOS DEL REPORTE                    */}
+      {/* =================================================================== */}
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%)',
+          borderRadius: 16,
+          padding: '20px 24px',
+          color: '#ffffff',
+          boxShadow: '0 8px 24px rgba(30, 58, 138, 0.22)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 16,
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  background: 'rgba(251, 191, 36, 0.2)',
+                  color: '#fde68a',
+                  border: '1px solid rgba(251, 191, 36, 0.4)',
+                  padding: '2px 9px',
+                  borderRadius: 20,
+                }}
+              >
+                Presentación CEO & Directorio
+              </span>
+              <span style={{ fontSize: 11, color: '#bfdbfe', fontWeight: 600 }}>
+                6 Gráficos Estadísticos KPI · Clic en cualquier barra/segmento para ver detalle
+              </span>
+            </div>
+            <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, letterSpacing: '-0.01em' }}>
+              Tablero Ejecutivo de Iniciativas y KPIs por Vicepresidencia
+            </h2>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() =>
+                onOpenDrilldown({
+                  title: 'Portafolio Completo Filtrado',
+                  subtitle: 'Listado ejecutivo de todas las iniciativas activas según filtros aplicados',
+                  items: data,
+                })
+              }
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '7px 14px',
+                borderRadius: 8,
+                border: '1px solid rgba(255,255,255,0.28)',
+                background: 'rgba(255,255,255,0.12)',
+                color: '#ffffff',
+                fontSize: 11.5,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              <Eye size={13} />
+              Ver tabla completa ({data.length})
+            </button>
+          </div>
+        </div>
+
+        {/* Barra de Filtros Ejecutivos */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 10,
+            background: 'rgba(15, 23, 42, 0.35)',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+            borderRadius: 10,
+            padding: '10px 14px',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 700, color: '#93c5fd' }}>
+            <Filter size={12} /> Filtros KPI:
+          </span>
+
+          {/* Pilar Estratégico */}
+          <select
+            value={selectedPilar}
+            onChange={e => setSelectedPilar(e.target.value)}
+            style={{
+              background: '#ffffff',
+              color: '#0f172a',
+              border: 'none',
+              borderRadius: 6,
+              padding: '5px 10px',
+              fontSize: 11,
+              fontWeight: 600,
+              cursor: 'pointer',
+              maxWidth: 210,
+            }}
+          >
+            <option value="all">Pilar Estratégico: Todos</option>
+            {filterOptions.pilares.map(p => (
+              <option key={p} value={p}>{p}</option>
+            ))}
+          </select>
+
+          {/* Complejidad */}
+          <select
+            value={selectedComplejidad}
+            onChange={e => setSelectedComplejidad(e.target.value)}
+            style={{
+              background: '#ffffff',
+              color: '#0f172a',
+              border: 'none',
+              borderRadius: 6,
+              padding: '5px 10px',
+              fontSize: 11,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <option value="all">Complejidad: Todas</option>
+            {filterOptions.complejidades.map(c => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+
+          {/* Impacto SOX */}
+          <select
+            value={selectedSox}
+            onChange={e => setSelectedSox(e.target.value)}
+            style={{
+              background: '#ffffff',
+              color: '#0f172a',
+              border: 'none',
+              borderRadius: 6,
+              padding: '5px 10px',
+              fontSize: 11,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <option value="all">Impacto SOX: Todos</option>
+            <option value="SI">SOX: Sí</option>
+            <option value="NO">SOX: No</option>
+          </select>
+
+          {/* Toggle excluir eliminadas/detenidas */}
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 11,
+              fontWeight: 600,
+              color: '#e2e8f0',
+              cursor: 'pointer',
+              padding: '4px 10px',
+              borderRadius: 6,
+              background: excludeEliminadas ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255,255,255,0.08)',
+              border: excludeEliminadas ? '1px solid rgba(16, 185, 129, 0.5)' : '1px solid transparent',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={excludeEliminadas}
+              onChange={e => setExcludeEliminadas(e.target.checked)}
+              style={{ accentColor: '#10b981' }}
+            />
+            Solo Portafolio Activo (sin Eliminadas/Detenidas)
+          </label>
+
+          {hasLocalFilters && (
+            <button
+              type="button"
+              onClick={clearLocalFilters}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                padding: '4px 10px',
+                borderRadius: 6,
+                border: '1px solid rgba(248, 113, 113, 0.5)',
+                background: 'rgba(239, 68, 68, 0.2)',
+                color: '#fecaca',
+                fontSize: 11,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              <X size={11} /> Limpiar KPI
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* FILA DE 5 TARJETAS KPI EJECUTIVAS (CLICKEABLES)                     */}
+      {/* =================================================================== */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gap: 14,
+        }}
+      >
+        {/* KPI 1 */}
+        <div
+          onClick={() =>
+            onOpenDrilldown({
+              title: 'Total de Iniciativas en Portafolio',
+              subtitle: `${kpis.activas} activas de ${kpis.total} totales`,
+              items: data,
+            })
+          }
+          style={{
+            ...cardStyle,
+            cursor: 'pointer',
+            borderLeft: '4px solid #2563eb',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+              Total Iniciativas
+            </span>
+            <Briefcase size={16} style={{ color: '#2563eb' }} />
+          </div>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.total}</div>
+          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+            <strong style={{ color: '#16a34a' }}>{kpis.activas}</strong> activas en curso ·{' '}
+            <strong>{kpis.spoItems.length}</strong> proyectos SPO
+          </div>
+        </div>
+
+        {/* KPI 2 */}
+        <div
+          onClick={() =>
+            onOpenDrilldown({
+              title: 'Cobertura Organizacional (VPs e Instituciones)',
+              subtitle: `${kpis.vpsCount} Vicepresidencias en ${kpis.instCount} instituciones`,
+              items: data,
+            })
+          }
+          style={{
+            ...cardStyle,
+            cursor: 'pointer',
+            borderLeft: '4px solid #0ea5e9',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+              Cobertura VPs
+            </span>
+            <Building2 size={16} style={{ color: '#0ea5e9' }} />
+          </div>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.vpsCount} VPs</div>
+          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+            Distribuidas en <strong>{kpis.instCount}</strong> instituciones
+          </div>
+        </div>
+
+        {/* KPI 3 */}
+        <div
+          onClick={() =>
+            onOpenDrilldown({
+              title: 'Iniciativas con Presupuesto / Costo Asignado',
+              subtitle: `Inversión total: ${formatSoles(kpis.inversionTotalSoles)}`,
+              items: data.filter(i => (i.costo_soles ?? 0) > 0),
+            })
+          }
+          style={{
+            ...cardStyle,
+            cursor: 'pointer',
+            borderLeft: '4px solid #10b981',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+              Inversión Portafolio
+            </span>
+            <Banknote size={16} style={{ color: '#10b981' }} />
+          </div>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>
+            {formatCompactSoles(kpis.inversionTotalSoles)}
+          </div>
+          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+            Equivalente USD ${Math.round(kpis.inversionTotalUsd).toLocaleString('es-PE')}
+          </div>
+        </div>
+
+        {/* KPI 4 */}
+        <div
+          onClick={() =>
+            onOpenDrilldown({
+              title: 'Iniciativas Implementadas / Terminadas',
+              subtitle: `Tasa de entrega completada: ${kpis.tasaEntrega}%`,
+              items: kpis.completadas,
+            })
+          }
+          style={{
+            ...cardStyle,
+            cursor: 'pointer',
+            borderLeft: '4px solid #8b5cf6',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+              Avance / Entrega KPI
+            </span>
+            <Award size={16} style={{ color: '#8b5cf6' }} />
+          </div>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.tasaAvance}%</div>
+          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+            <strong>{kpis.completadas.length}</strong> entregadas ({kpis.tasaEntrega}%) ·{' '}
+            <strong>{kpis.enCurso.length}</strong> en ejecución/plan
+          </div>
+        </div>
+
+        {/* KPI 5 */}
+        <div
+          onClick={() =>
+            onOpenDrilldown({
+              title: 'Iniciativas con Impacto Regulatorio SOX',
+              subtitle: 'Iniciativas críticas con cumplimiento SOX requerido',
+              items: kpis.soxItems,
+            })
+          }
+          style={{
+            ...cardStyle,
+            cursor: 'pointer',
+            borderLeft: '4px solid #f59e0b',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+              Impacto SOX
+            </span>
+            <ShieldAlert size={16} style={{ color: '#f59e0b' }} />
+          </div>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.soxItems.length}</div>
+          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+            {kpis.total > 0 ? Math.round((kpis.soxItems.length / kpis.total) * 100) : 0}% del portafolio filtrado
+          </div>
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* GRÁFICO 1 (PRINCIPAL): CANTIDAD / INVERSIÓN DE INICIATIVAS POR VP   */}
+      {/* =================================================================== */}
+      <div style={cardStyle}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <BarChart3 size={18} style={{ color: '#1d4ed8' }} />
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
+                1. Cantidad e Inversión de Iniciativas por VP (Desglosado por Macro-Fase)
+              </h3>
+            </div>
+            <p style={{ margin: '3px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
+              Haz clic sobre cualquier barra o segmento de color para abrir el detalle filtrable y ordenable de esa Vicepresidencia.
+            </p>
+          </div>
+
+          <div style={{ display: 'inline-flex', background: '#f1f5f9', padding: 3, borderRadius: 8, gap: 4 }}>
+            <button
+              type="button"
+              onClick={() => setVpChartMetric('cantidad')}
+              style={{
+                padding: '5px 12px',
+                borderRadius: 6,
+                border: 'none',
+                fontSize: 11,
+                fontWeight: 700,
+                cursor: 'pointer',
+                background: vpChartMetric === 'cantidad' ? '#ffffff' : 'transparent',
+                color: vpChartMetric === 'cantidad' ? '#1d4ed8' : '#64748b',
+                boxShadow: vpChartMetric === 'cantidad' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+              }}
+            >
+              Por Cantidad
+            </button>
+            <button
+              type="button"
+              onClick={() => setVpChartMetric('inversion')}
+              style={{
+                padding: '5px 12px',
+                borderRadius: 6,
+                border: 'none',
+                fontSize: 11,
+                fontWeight: 700,
+                cursor: 'pointer',
+                background: vpChartMetric === 'inversion' ? '#ffffff' : 'transparent',
+                color: vpChartMetric === 'inversion' ? '#1d4ed8' : '#64748b',
+                boxShadow: vpChartMetric === 'inversion' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+              }}
+            >
+              Por Inversión (S/)
+            </button>
+          </div>
+        </div>
+
+        <div style={{ width: '100%', height: Math.max(340, vpChartData.length * 34 + 60) }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={vpChartData}
+              layout="vertical"
+              margin={{ top: 10, right: 55, left: 20, bottom: 10 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
+              <XAxis
+                type="number"
+                tick={{ fontSize: 11, fill: '#64748b' }}
+                tickFormatter={v => (vpChartMetric === 'inversion' ? formatCompactSoles(v) : String(v))}
+              />
+              <YAxis
+                type="category"
+                dataKey="vp"
+                width={200}
+                tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
+              />
+              <Tooltip
+                content={
+                  <ExecTooltip
+                    isCurrency={vpChartMetric === 'inversion'}
+                    valueSuffix=" inic."
+                  />
+                }
+              />
+              <Legend wrapperStyle={{ fontSize: 11, paddingTop: 8 }} />
+              {MACRO_PHASES.map((phase, idx) => {
+                const dataKey = vpChartMetric === 'cantidad' ? phase.key : `${phase.key}Soles`;
+                const isLast = idx === MACRO_PHASES.length - 1;
+                return (
+                  <Bar
+                    key={phase.key}
+                    dataKey={dataKey}
+                    name={phase.label}
+                    stackId="a"
+                    fill={phase.color}
+                    radius={isLast ? [0, 4, 4, 0] : [0, 0, 0, 0]}
+                    cursor="pointer"
+                    onClick={(barData: any) => {
+                      const row = barData?.payload || barData;
+                      if (!row?.items) return;
+                      const phaseItems = (row.items as Iniciativa[]).filter(
+                        i => getMacroPhase(i.etapa_actual) === phase.key
+                      );
+                      onOpenDrilldown({
+                        title: `VP: ${row.vp} — ${phase.label}`,
+                        subtitle: `Detalle de iniciativas en fase "${phase.label}" para la Vicepresidencia ${row.vp}`,
+                        items: phaseItems.length > 0 ? phaseItems : row.items,
+                      });
+                    }}
+                  >
+                    {isLast && (
+                      <LabelList
+                        dataKey={vpChartMetric === 'cantidad' ? 'total' : 'inversionSoles'}
+                        position="right"
+                        formatter={(val: any) =>
+                          vpChartMetric === 'inversion' ? formatCompactSoles(Number(val) || 0) : val
+                        }
+                        style={{ fontSize: 11, fontWeight: 800, fill: '#0f172a' }}
+                      />
+                    )}
+                  </Bar>
+                );
+              })}
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* FILA DE GRÁFICOS 2 Y 3: INSTITUCIÓN (DONUT) + PILARES ESTRATÉGICOS  */}
+      {/* =================================================================== */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
+          gap: 16,
+        }}
+      >
+        {/* GRÁFICO 2: Distribución por Institución */}
+        <div style={cardStyle}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <PieChartIcon size={17} style={{ color: '#0ea5e9' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+              2. Participación por Institución (KPI Institucional)
+            </h3>
+          </div>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+            Distribución porcentual de la demanda por institución. Clic en un segmento para auditar.
+          </p>
+          <div style={{ width: '100%', height: 300 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={institucionData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={62}
+                  outerRadius={105}
+                  paddingAngle={3}
+                  cursor="pointer"
+                  label={({ name, percent }) => `${name} (${((percent ?? 0) * 100).toFixed(0)}%)`}
+                  onClick={(slice: any) => {
+                    const row = slice?.payload || slice;
+                    if (!row?.items) return;
+                    onOpenDrilldown({
+                      title: `Institución: ${row.name}`,
+                      subtitle: `Iniciativas pertenecientes a la institución ${row.name}`,
+                      items: row.items,
+                    });
+                  }}
+                >
+                  {institucionData.map((_, idx) => (
+                    <Cell key={idx} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* GRÁFICO 3: Alineamiento a Pilares Estratégicos */}
+        <div style={cardStyle}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <Target size={17} style={{ color: '#8b5cf6' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+              3. Alineamiento a Pilares Estratégicos
+            </h3>
+          </div>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+            Mide dónde se concentra el esfuerzo TI respecto a los objetivos estratégicos del Directorio.
+          </p>
+          <div style={{ width: '100%', height: 300 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={pilarData}
+                layout="vertical"
+                margin={{ top: 5, right: 40, left: 10, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
+                <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
+                <YAxis
+                  type="category"
+                  dataKey="name"
+                  width={170}
+                  tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
+                />
+                <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
+                <Bar
+                  dataKey="count"
+                  name="Iniciativas"
+                  radius={[0, 6, 6, 0]}
+                  cursor="pointer"
+                  onClick={(barData: any) => {
+                    const row = barData?.payload || barData;
+                    if (!row?.items) return;
+                    onOpenDrilldown({
+                      title: `Pilar Estratégico: ${row.name}`,
+                      subtitle: `Iniciativas alineadas al pilar "${row.name}"`,
+                      items: row.items,
+                    });
+                  }}
+                >
+                  {pilarData.map((_, idx) => (
+                    <Cell key={idx} fill={CHART_COLORS[(idx + 2) % CHART_COLORS.length]} />
+                  ))}
+                  <LabelList dataKey="count" position="right" style={{ fontSize: 11, fontWeight: 700, fill: '#0f172a' }} />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* FILA DE GRÁFICOS 4 Y 5: PIPELINE POR ETAPA + TENDENCIA MENSUAL      */}
+      {/* =================================================================== */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
+          gap: 16,
+        }}
+      >
+        {/* GRÁFICO 4: Salud del Pipeline por Etapa */}
+        <div style={cardStyle}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <Layers size={17} style={{ color: '#10b981' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+              4. Embudo y Salud del Pipeline por Etapa
+            </h3>
+          </div>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+            Concentración de iniciativas en cada etapa del flujo para detectar cuellos de botella.
+          </p>
+          <div style={{ width: '100%', height: 310 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={etapaData} margin={{ top: 18, right: 16, left: 0, bottom: 55 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                <XAxis
+                  dataKey="name"
+                  interval={0}
+                  angle={-30}
+                  textAnchor="end"
+                  height={65}
+                  tick={{ fontSize: 10.5, fill: '#334155', fontWeight: 600 }}
+                />
+                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
+                <Bar
+                  dataKey="count"
+                  name="Iniciativas"
+                  radius={[6, 6, 0, 0]}
+                  cursor="pointer"
+                  onClick={(barData: any) => {
+                    const row = barData?.payload || barData;
+                    if (!row?.items) return;
+                    onOpenDrilldown({
+                      title: `Etapa: ${row.name}`,
+                      subtitle: `Iniciativas actualmente en la etapa "${row.name}" (${row.pct}% del total)`,
+                      items: row.items,
+                    });
+                  }}
+                >
+                  {etapaData.map((entry, idx) => (
+                    <Cell key={idx} fill={entry.color} />
+                  ))}
+                  <LabelList dataKey="count" position="top" style={{ fontSize: 11, fontWeight: 700, fill: '#0f172a' }} />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* GRÁFICO 5: Tendencia Mensual de Demanda vs Avance */}
+        <div style={cardStyle}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <TrendingUp size={17} style={{ color: '#2563eb' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+              5. Evolución Mensual: Ingreso de Demanda vs Avanzadas
+            </h3>
+          </div>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+            Comportamiento mensual del portafolio (iniciativas registradas vs planificadas/implementadas).
+          </p>
+          <div style={{ width: '100%', height: 310 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart
+                data={tendenciaData}
+                margin={{ top: 16, right: 16, left: 0, bottom: 16 }}
+                onClick={(state: any) => {
+                  const row = state?.activePayload?.[0]?.payload;
+                  if (!row?.items) return;
+                  onOpenDrilldown({
+                    title: `Mes: ${row.label} (${row.monthKey})`,
+                    subtitle: `Iniciativas registradas o planificadas en ${row.label}`,
+                    items: row.items,
+                  });
+                }}
+              >
+                <defs>
+                  <linearGradient id="execAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Area
+                  type="monotone"
+                  dataKey="registradas"
+                  name="Total Registradas"
+                  stroke="#2563eb"
+                  strokeWidth={2.5}
+                  fill="url(#execAreaGrad)"
+                  cursor="pointer"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="avanzadas"
+                  name="Planificadas / Implementadas"
+                  stroke="#10b981"
+                  strokeWidth={2.5}
+                  dot={{ r: 4, fill: '#10b981' }}
+                  cursor="pointer"
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* GRÁFICO 6: MATRIZ DE COMPLEJIDAD Y CUMPLIMIENTO SOX POR VP (TOP 10) */}
+      {/* =================================================================== */}
+      <div style={cardStyle}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+          <Activity size={17} style={{ color: '#f59e0b' }} />
+          <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+            6. Riesgo y Gobernanza por VP: Impacto SOX y Alta Complejidad (Top 10 VPs)
+          </h3>
+        </div>
+        <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+          Visibilidad de cumplimiento regulatorio (SOX) y carga técnica de alta complejidad por Vicepresidencia.
+        </p>
+        <div style={{ width: '100%', height: 320 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={complejidadSoxData} margin={{ top: 16, right: 20, left: 0, bottom: 55 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+              <XAxis
+                dataKey="vp"
+                interval={0}
+                angle={-25}
+                textAnchor="end"
+                height={68}
+                tick={{ fontSize: 10.5, fill: '#334155', fontWeight: 600 }}
+              />
+              <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+              <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Bar
+                dataKey="soxSi"
+                name="Impacto SOX: SÍ"
+                fill="#f59e0b"
+                radius={[4, 4, 0, 0]}
+                cursor="pointer"
+                onClick={(barData: any) => {
+                  const row = barData?.payload || barData;
+                  if (!row?.items) return;
+                  onOpenDrilldown({
+                    title: `VP: ${row.vp} — Impacto SOX`,
+                    subtitle: `Iniciativas con impacto regulatorio SOX en ${row.vp}`,
+                    items: (row.items as Iniciativa[]).filter(i => i.impacto_sox === 'SI'),
+                  });
+                }}
+              />
+              <Bar
+                dataKey="altaComplejidad"
+                name="Complejidad Alta"
+                fill="#ef4444"
+                radius={[4, 4, 0, 0]}
+                cursor="pointer"
+                onClick={(barData: any) => {
+                  const row = barData?.payload || barData;
+                  if (!row?.items) return;
+                  onOpenDrilldown({
+                    title: `VP: ${row.vp} — Alta Complejidad`,
+                    subtitle: `Iniciativas de complejidad alta en ${row.vp}`,
+                    items: (row.items as Iniciativa[]).filter(i =>
+                      String(i.complejidad || '').toLowerCase().includes('alt')
+                    ),
+                  });
+                }}
+              />
+              <Bar
+                dataKey="soxNo"
+                name="Estándar (No SOX)"
+                fill="#0ea5e9"
+                radius={[4, 4, 0, 0]}
+                cursor="pointer"
+                onClick={(barData: any) => {
+                  const row = barData?.payload || barData;
+                  if (!row?.items) return;
+                  onOpenDrilldown({
+                    title: `VP: ${row.vp} — Estándar (No SOX)`,
+                    subtitle: `Iniciativas sin impacto SOX en ${row.vp}`,
+                    items: (row.items as Iniciativa[]).filter(i => i.impacto_sox !== 'SI'),
+                  });
+                }}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* =================================================================== */}
+      {/* TABLA RESUMEN EJECUTIVA POR VP (PARA DIRECTORIO)                    */}
+      {/* =================================================================== */}
+      <div style={cardStyle}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+          <div>
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+              Resumen Ejecutivo Consolidado por Vicepresidencia
+            </h3>
+            <p style={{ margin: '2px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
+              Haz clic en cualquier fila para abrir el pop-up interactivo con filtros y ordenamiento.
+            </p>
+          </div>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', padding: '4px 10px', borderRadius: 20 }}>
+            {vpChartData.length} Vicepresidencias
+          </span>
+        </div>
+
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+            <thead>
+              <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                <th style={{ padding: '10px 12px', fontWeight: 700 }}>Vicepresidencia Solicitante</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Total</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>% Part.</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Definición</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Aprobación</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Ejecución</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Entregadas</th>
+                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Inversión (S/)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {vpChartData.map((row, idx) => {
+                const share = data.length > 0 ? ((row.total / data.length) * 100).toFixed(1) : '0.0';
+                return (
+                  <tr
+                    key={row.vp}
+                    onClick={() =>
+                      onOpenDrilldown({
+                        title: `Detalle VP: ${row.vp}`,
+                        subtitle: `${row.total} iniciativas registradas para ${row.vp}`,
+                        items: row.items,
+                      })
+                    }
+                    style={{
+                      borderBottom: '1px solid #f1f5f9',
+                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                      cursor: 'pointer',
+                    }}
+                    onMouseOver={e => (e.currentTarget.style.backgroundColor = '#eff6ff')}
+                    onMouseOut={e => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
+                  >
+                    <td style={{ padding: '10px 12px', fontWeight: 700, color: '#0f172a' }}>{row.vp}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#1d4ed8' }}>{row.total}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#475569' }}>{share}%</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#b45309' }}>{row.definicion}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#6d28d9' }}>{row.aprobacion}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#1d4ed8' }}>{row.ejecucion}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#047857', fontWeight: 700 }}>{row.completado}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 600, color: '#0f172a' }}>
+                      {formatSoles(row.inversionSoles)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

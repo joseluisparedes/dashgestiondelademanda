@@ -16,6 +16,7 @@ import {
   exportEjecutivoVPToHTML,
 } from '../lib/reportHtmlExport';
 import { ReporteEjecutivoVP, EjecutivoDrilldownRequest } from './ReporteEjecutivoVP';
+import { MultiSelectFilter } from './MultiSelectFilter';
 import {
   ResponsiveContainer,
   BarChart,
@@ -13095,11 +13096,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   const [popupFilters, setPopupFilters] = useState<Partial<FilterState> | null>(null);
   const [popupDrilldown, setPopupDrilldown] = useState<EjecutivoDrilldownRequest | null>(null);
   const [stdSearchQuery, setStdSearchQuery] = useState('');
-  const [stdFilterVP, setStdFilterVP] = useState<string>('all');
-  const [stdFilterEtapa, setStdFilterEtapa] = useState<string>('all');
-  const [stdFilterInst, setStdFilterInst] = useState<string>('all');
-  const [stdFilterITBP, setStdFilterITBP] = useState<string>('all');
-  const [stdFilterSox, setStdFilterSox] = useState<string>('all');
+  const [stdFilterVP, setStdFilterVP] = useState<string[]>([]);
+  const [stdFilterEtapa, setStdFilterEtapa] = useState<string[]>([]);
+  const [stdFilterInst, setStdFilterInst] = useState<string[]>([]);
+  const [stdFilterITBP, setStdFilterITBP] = useState<string[]>([]);
+  const [stdFilterSox, setStdFilterSox] = useState<string[]>([]);
+  const [collapsedPopupEstados, setCollapsedPopupEstados] = useState<Set<string>>(new Set());
   const [stdSortField, setStdSortField] = useState<
     'id' | 'titulo' | 'institucion' | 'vp_solicitante' | 'it_bp' | 'usuario_negocio' | 'etapa_actual' | 'costo_soles' | 'fecha_1' | 'fecha_2'
   >('id');
@@ -13107,11 +13109,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
 
   useEffect(() => {
     setStdSearchQuery('');
-    setStdFilterVP('all');
-    setStdFilterEtapa('all');
-    setStdFilterInst('all');
-    setStdFilterITBP('all');
-    setStdFilterSox('all');
+    setStdFilterVP([]);
+    setStdFilterEtapa([]);
+    setStdFilterInst([]);
+    setStdFilterITBP([]);
+    setStdFilterSox([]);
+    setCollapsedPopupEstados(new Set());
     setStdSortField('id');
     setStdSortDir('desc');
   }, [popupFilters, popupDrilldown]);
@@ -13823,19 +13826,20 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     const etapas = Array.from(new Set<string>(stdPopupBaseItems.map(i => i.etapa_actual).filter(Boolean)));
     const insts = Array.from(new Set<string>(stdPopupBaseItems.map(i => normalize(i.institucion)))).sort((a, b) => a.localeCompare(b, 'es'));
     const itbps = Array.from(new Set<string>(stdPopupBaseItems.map(i => normalize(i.it_bp)))).sort((a, b) => a.localeCompare(b, 'es'));
-    return { vps, etapas, insts, itbps };
+    const sox = Array.from(new Set<string>(stdPopupBaseItems.map(i => (i.impacto_sox === 'SI' ? 'SI' : 'NO')))).sort();
+    return { vps, etapas, insts, itbps, sox };
   }, [stdPopupBaseItems]);
 
   const stdPopupFilteredItems = useMemo(() => {
     const q = stdSearchQuery.trim().toLowerCase();
     return stdPopupBaseItems.filter(i => {
-      if (stdFilterVP !== 'all' && normalize(i.vp_solicitante) !== stdFilterVP) return false;
-      if (stdFilterEtapa !== 'all' && i.etapa_actual !== stdFilterEtapa) return false;
-      if (stdFilterInst !== 'all' && normalize(i.institucion) !== stdFilterInst) return false;
-      if (stdFilterITBP !== 'all' && normalize(i.it_bp) !== stdFilterITBP) return false;
-      if (stdFilterSox !== 'all') {
+      if (stdFilterVP.length > 0 && !stdFilterVP.includes(normalize(i.vp_solicitante))) return false;
+      if (stdFilterEtapa.length > 0 && !stdFilterEtapa.includes(i.etapa_actual)) return false;
+      if (stdFilterInst.length > 0 && !stdFilterInst.includes(normalize(i.institucion))) return false;
+      if (stdFilterITBP.length > 0 && !stdFilterITBP.includes(normalize(i.it_bp))) return false;
+      if (stdFilterSox.length > 0) {
         const soxVal = i.impacto_sox === 'SI' ? 'SI' : 'NO';
-        if (soxVal !== stdFilterSox) return false;
+        if (!stdFilterSox.includes(soxVal)) return false;
       }
       if (q) {
         const idStr = String(i.id).padStart(4, '0');
@@ -13909,6 +13913,25 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       setStdSortDir(field === 'id' || field === 'costo_soles' ? 'desc' : 'asc');
     }
   };
+
+  const stdPopupGroupedByEstado = useMemo(() => {
+    const orderList = (mode === 'planificadas' ? ETAPAS_PLANIFICADAS_CONFIG : ETAPAS_CONFIG).map(e => e.id);
+    const map = new Map<string, Iniciativa[]>();
+    stdPopupSortedItems.forEach(item => {
+      const key = item.etapa_actual || 'sin_estado';
+      const arr = map.get(key) || [];
+      arr.push(item);
+      map.set(key, arr);
+    });
+    return Array.from(map.entries()).sort((a, b) => {
+      const idxA = orderList.indexOf(a[0] as EtapaPipeline);
+      const idxB = orderList.indexOf(b[0] as EtapaPipeline);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a[0].localeCompare(b[0], 'es');
+    });
+  }, [stdPopupSortedItems, mode]);
 
   const macro: MacroFilters = {
     instituciones:   macroInstituciones,
@@ -16257,70 +16280,56 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 )}
               </div>
 
-              <select
-                value={stdFilterVP}
-                onChange={e => setStdFilterVP(e.target.value)}
-                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 190 }}
-              >
-                <option value="all">VP: Todas</option>
-                {stdPopupOptions.vps.map(v => (
-                  <option key={v} value={v}>{optLabel(v)}</option>
-                ))}
-              </select>
+              <MultiSelectFilter
+                label="VP"
+                options={stdPopupOptions.vps}
+                selected={stdFilterVP}
+                onChange={setStdFilterVP}
+                labelFn={v => optLabel(v)}
+              />
 
-              <select
-                value={stdFilterInst}
-                onChange={e => setStdFilterInst(e.target.value)}
-                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 170 }}
-              >
-                <option value="all">Institución: Todas</option>
-                {stdPopupOptions.insts.map(v => (
-                  <option key={v} value={v}>{optLabel(v)}</option>
-                ))}
-              </select>
+              <MultiSelectFilter
+                label="Institución"
+                options={stdPopupOptions.insts}
+                selected={stdFilterInst}
+                onChange={setStdFilterInst}
+                labelFn={v => optLabel(v)}
+              />
 
-              <select
-                value={stdFilterEtapa}
-                onChange={e => setStdFilterEtapa(e.target.value)}
-                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 180 }}
-              >
-                <option value="all">Estado: Todos</option>
-                {stdPopupOptions.etapas.map(v => (
-                  <option key={v} value={v}>{etapaLabel(v)}</option>
-                ))}
-              </select>
+              <MultiSelectFilter
+                label="Estado"
+                options={stdPopupOptions.etapas}
+                selected={stdFilterEtapa}
+                onChange={setStdFilterEtapa}
+                labelFn={etapaLabel}
+              />
 
-              <select
-                value={stdFilterITBP}
-                onChange={e => setStdFilterITBP(e.target.value)}
-                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b', maxWidth: 170 }}
-              >
-                <option value="all">IT BP: Todos</option>
-                {stdPopupOptions.itbps.map(v => (
-                  <option key={v} value={v}>{optLabel(v)}</option>
-                ))}
-              </select>
+              <MultiSelectFilter
+                label="IT BP"
+                options={stdPopupOptions.itbps}
+                selected={stdFilterITBP}
+                onChange={setStdFilterITBP}
+                labelFn={v => optLabel(v)}
+              />
 
-              <select
-                value={stdFilterSox}
-                onChange={e => setStdFilterSox(e.target.value)}
-                style={{ padding: '6px 10px', fontSize: 11.5, borderRadius: 7, border: '1px solid #cbd5e1', background: '#ffffff', color: '#1e293b' }}
-              >
-                <option value="all">SOX: Todos</option>
-                <option value="SI">SOX: Sí</option>
-                <option value="NO">SOX: No</option>
-              </select>
+              <MultiSelectFilter
+                label="SOX"
+                options={stdPopupOptions.sox}
+                selected={stdFilterSox}
+                onChange={setStdFilterSox}
+                labelFn={v => (v === 'SI' ? 'Sí' : 'No')}
+              />
 
-              {(stdSearchQuery || stdFilterVP !== 'all' || stdFilterInst !== 'all' || stdFilterEtapa !== 'all' || stdFilterITBP !== 'all' || stdFilterSox !== 'all') && (
+              {(stdSearchQuery || stdFilterVP.length > 0 || stdFilterInst.length > 0 || stdFilterEtapa.length > 0 || stdFilterITBP.length > 0 || stdFilterSox.length > 0) && (
                 <button
                   type="button"
                   onClick={() => {
                     setStdSearchQuery('');
-                    setStdFilterVP('all');
-                    setStdFilterInst('all');
-                    setStdFilterEtapa('all');
-                    setStdFilterITBP('all');
-                    setStdFilterSox('all');
+                    setStdFilterVP([]);
+                    setStdFilterInst([]);
+                    setStdFilterEtapa([]);
+                    setStdFilterITBP([]);
+                    setStdFilterSox([]);
                   }}
                   style={{
                     display: 'inline-flex',
@@ -16341,175 +16350,220 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               )}
             </div>
 
-            {/* Content list */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '14px 24px' }}>
+            {/* Content list: separado en bloques por Estado */}
+            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
               {stdPopupSortedItems.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
                   No se encontraron iniciativas con los filtros aplicados.
                 </div>
               ) : (
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-                    <thead>
-                      <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569', background: '#f8fafc' }}>
-                        <th style={{ padding: '10px 8px', width: 36, textAlign: 'center' }} title="Ver detalle completo en modal">
-                          <Eye size={13} style={{ color: '#94a3b8', margin: '0 auto' }} />
-                        </th>
-                        {[
-                          { key: 'id' as const, label: 'ID' },
-                          { key: 'titulo' as const, label: 'Título', minWidth: 240 },
-                          { key: 'institucion' as const, label: 'Institución' },
-                          { key: 'vp_solicitante' as const, label: 'VP Área Solicitante' },
-                          { key: 'it_bp' as const, label: 'IT BP' },
-                          { key: 'usuario_negocio' as const, label: 'Solicitante' },
-                          { key: 'etapa_actual' as const, label: 'Estado' },
-                          { key: 'costo_soles' as const, label: 'Costo (S/)', align: 'right' as const },
-                          { key: 'fecha_1' as const, label: mode === 'planificadas' ? 'F. Inicio Planif.' : 'F. Entrega Req.' },
-                          { key: 'fecha_2' as const, label: mode === 'planificadas' ? 'F. Fin Planif.' : 'F. Registro' },
-                        ].map(col => {
-                          const isActive = stdSortField === col.key;
-                          return (
-                            <th
-                              key={col.key}
-                              onClick={() => handleStdSort(col.key)}
-                              style={{
-                                padding: '10px 10px',
-                                fontWeight: 700,
-                                whiteSpace: 'nowrap',
-                                minWidth: col.minWidth,
-                                textAlign: col.align || 'left',
-                                cursor: 'pointer',
-                                userSelect: 'none',
-                                color: isActive ? '#1d4ed8' : '#475569',
-                              }}
-                              title={`Ordenar por ${col.label}`}
-                            >
-                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                                {col.label}
-                                {isActive ? (
-                                  stdSortDir === 'asc' ? <ChevronUp size={12} /> : <ChevronDown size={12} />
-                                ) : (
-                                  <ArrowUpDown size={11} style={{ opacity: 0.4 }} />
-                                )}
-                              </span>
-                            </th>
-                          );
-                        })}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {stdPopupSortedItems.map((t, idx) => {
-                        const idStr = String(t.id).padStart(4, '0');
-                        const isPlan = mode === 'planificadas';
-                        const config = isPlan
-                          ? ETAPAS_PLANIFICADAS_MAP.get(t.etapa_actual)
-                          : ETAPAS_MAP.get(t.etapa_actual);
+                stdPopupGroupedByEstado.map(([etapaKey, blockItems]) => {
+                  const isPlan = mode === 'planificadas';
+                  const config = isPlan
+                    ? ETAPAS_PLANIFICADAS_MAP.get(etapaKey as EtapaPipeline)
+                    : ETAPAS_MAP.get(etapaKey as EtapaPipeline);
+                  const isCollapsed = collapsedPopupEstados.has(etapaKey);
+                  const blockSoles = blockItems.reduce((sum, item) => sum + (item.costo_soles ?? 0), 0);
 
-                        return (
-                          <tr
-                            key={t.id}
+                  return (
+                    <div
+                      key={etapaKey}
+                      style={{
+                        border: `1px solid ${config ? `${config.color}44` : '#e2e8f0'}`,
+                        borderRadius: 12,
+                        overflow: 'hidden',
+                        backgroundColor: '#ffffff',
+                        boxShadow: '0 1px 4px rgba(15, 23, 42, 0.04)',
+                      }}
+                    >
+                      {/* Cabecera del Bloque por Estado */}
+                      <div
+                        onClick={() => {
+                          setCollapsedPopupEstados(prev => {
+                            const next = new Set(prev);
+                            if (next.has(etapaKey)) next.delete(etapaKey);
+                            else next.add(etapaKey);
+                            return next;
+                          });
+                        }}
+                        style={{
+                          padding: '10px 16px',
+                          backgroundColor: config ? config.bgColor : '#f8fafc',
+                          borderBottom: isCollapsed ? 'none' : `1px solid ${config ? `${config.color}33` : '#e2e8f0'}`,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          cursor: 'pointer',
+                          userSelect: 'none',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          {isCollapsed ? (
+                            <ChevronRight size={15} style={{ color: config?.textColor || '#475569' }} />
+                          ) : (
+                            <ChevronDown size={15} style={{ color: config?.textColor || '#475569' }} />
+                          )}
+                          <span
                             style={{
-                              borderBottom: '1px solid #f1f5f9',
-                              backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
-                              transition: 'background-color 0.15s',
+                              fontSize: 12.5,
+                              fontWeight: 800,
+                              color: config?.textColor || '#0f172a',
                             }}
-                            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#eff6ff')}
-                            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
                           >
-                            <td style={{ padding: '10px 8px', textAlign: 'center' }}>
-                              <button
-                                type="button"
-                                onClick={() => setDetailModalIniciativa(t)}
-                                style={{
-                                  background: '#eff6ff',
-                                  border: '1px solid #bfdbfe',
-                                  borderRadius: 6,
-                                  width: 28,
-                                  height: 28,
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  cursor: 'pointer',
-                                  color: '#2563eb',
-                                  transition: 'all 0.15s',
-                                }}
-                                onMouseOver={e => {
-                                  e.currentTarget.style.backgroundColor = '#dbeafe';
-                                  e.currentTarget.style.borderColor = '#93c5fd';
-                                }}
-                                onMouseOut={e => {
-                                  e.currentTarget.style.backgroundColor = '#eff6ff';
-                                  e.currentTarget.style.borderColor = '#bfdbfe';
-                                }}
-                                title="Abrir detalle completo de la iniciativa"
-                              >
-                                <Eye size={14} />
-                              </button>
-                            </td>
-                            <td style={{ padding: '10px 10px', fontWeight: 700, color: '#3b82f6', whiteSpace: 'nowrap' }}>
-                              {idStr}
-                            </td>
-                            <td style={{ padding: '10px 10px', fontWeight: 600, color: '#1e293b', minWidth: 240, lineHeight: 1.4, wordBreak: 'break-word' }}>
-                              {t.titulo}
-                            </td>
-                            <td style={{ padding: '10px 10px', color: '#475569' }}>
-                              {t.institucion || '—'}
-                            </td>
-                            <td style={{ padding: '10px 10px', color: '#475569', fontWeight: 600 }}>
-                              {t.vp_solicitante || '—'}
-                            </td>
-                            <td style={{ padding: '10px 10px', color: '#475569' }}>
-                              {t.it_bp || '—'}
-                            </td>
-                            <td style={{ padding: '10px 10px', color: '#475569' }}>
-                              {t.usuario_negocio || '—'}
-                            </td>
-                            <td style={{ padding: '10px 10px' }}>
-                              {config ? (
-                                <span
-                                  style={{
-                                    fontSize: 10,
-                                    padding: '2px 8px',
-                                    borderRadius: 20,
-                                    backgroundColor: config.bgColor,
-                                    color: config.textColor,
-                                    fontWeight: 600,
-                                    whiteSpace: 'nowrap',
-                                  }}
-                                >
-                                  {config.label}
-                                </span>
-                              ) : (
-                                <span
-                                  style={{
-                                    fontSize: 10,
-                                    padding: '2px 8px',
-                                    borderRadius: 20,
-                                    backgroundColor: '#f1f5f9',
-                                    color: '#475569',
-                                    fontWeight: 600,
-                                    whiteSpace: 'nowrap',
-                                  }}
-                                >
-                                  {t.etapa_actual.replace(/_/g, ' ')}
-                                </span>
-                              )}
-                            </td>
-                            <td style={{ padding: '10px 10px', textAlign: 'right', fontWeight: 600, color: '#0f172a', whiteSpace: 'nowrap' }}>
-                              {t.costo_soles != null ? `S/ ${Math.round(t.costo_soles).toLocaleString('es-PE')}` : '—'}
-                            </td>
-                            <td style={{ padding: '10px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
-                              {isPlan ? fmtDatePopup(t.fecha_inicio_planificada) : fmtDatePopup(t.fecha_entrega_requerida)}
-                            </td>
-                            <td style={{ padding: '10px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
-                              {isPlan ? fmtDatePopup(t.fecha_fin_planificada) : fmtDatePopup(t.fecha_registro)}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                            {config ? config.label : etapaKey.replace(/_/g, ' ')}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 11,
+                              fontWeight: 700,
+                              padding: '2px 9px',
+                              borderRadius: 20,
+                              backgroundColor: '#ffffff',
+                              color: config?.textColor || '#334155',
+                              border: `1px solid ${config ? `${config.color}44` : '#cbd5e1'}`,
+                            }}
+                          >
+                            {blockItems.length} iniciativa{blockItems.length === 1 ? '' : 's'}
+                          </span>
+                        </div>
+                        {blockSoles > 0 && (
+                          <span style={{ fontSize: 11.5, fontWeight: 700, color: config?.textColor || '#334155' }}>
+                            Inversión: S/ {Math.round(blockSoles).toLocaleString('es-PE')}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Tabla del Bloque */}
+                      {!isCollapsed && (
+                        <div style={{ overflowX: 'auto' }}>
+                          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                            <thead>
+                              <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569', background: '#f8fafc' }}>
+                                <th style={{ padding: '9px 8px', width: 36, textAlign: 'center' }} title="Ver detalle completo en modal">
+                                  <Eye size={13} style={{ color: '#94a3b8', margin: '0 auto' }} />
+                                </th>
+                                {[
+                                  { key: 'id' as const, label: 'ID' },
+                                  { key: 'titulo' as const, label: 'Título', minWidth: 240 },
+                                  { key: 'institucion' as const, label: 'Institución' },
+                                  { key: 'vp_solicitante' as const, label: 'VP Área Solicitante' },
+                                  { key: 'it_bp' as const, label: 'IT BP' },
+                                  { key: 'usuario_negocio' as const, label: 'Solicitante' },
+                                  { key: 'costo_soles' as const, label: 'Costo (S/)', align: 'right' as const },
+                                  { key: 'fecha_1' as const, label: isPlan ? 'F. Inicio Planif.' : 'F. Entrega Req.' },
+                                  { key: 'fecha_2' as const, label: isPlan ? 'F. Fin Planif.' : 'F. Registro' },
+                                ].map(col => {
+                                  const isActive = stdSortField === col.key;
+                                  return (
+                                    <th
+                                      key={col.key}
+                                      onClick={() => handleStdSort(col.key)}
+                                      style={{
+                                        padding: '9px 10px',
+                                        fontWeight: 700,
+                                        whiteSpace: 'nowrap',
+                                        minWidth: col.minWidth,
+                                        textAlign: col.align || 'left',
+                                        cursor: 'pointer',
+                                        userSelect: 'none',
+                                        color: isActive ? '#1d4ed8' : '#475569',
+                                      }}
+                                      title={`Ordenar por ${col.label}`}
+                                    >
+                                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                                        {col.label}
+                                        {isActive ? (
+                                          stdSortDir === 'asc' ? <ChevronUp size={12} /> : <ChevronDown size={12} />
+                                        ) : (
+                                          <ArrowUpDown size={11} style={{ opacity: 0.4 }} />
+                                        )}
+                                      </span>
+                                    </th>
+                                  );
+                                })}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {blockItems.map((t, idx) => {
+                                const idStr = String(t.id).padStart(4, '0');
+                                return (
+                                  <tr
+                                    key={t.id}
+                                    style={{
+                                      borderBottom: '1px solid #f1f5f9',
+                                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                                      transition: 'background-color 0.15s',
+                                    }}
+                                    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#eff6ff')}
+                                    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
+                                  >
+                                    <td style={{ padding: '9px 8px', textAlign: 'center' }}>
+                                      <button
+                                        type="button"
+                                        onClick={() => setDetailModalIniciativa(t)}
+                                        style={{
+                                          background: '#eff6ff',
+                                          border: '1px solid #bfdbfe',
+                                          borderRadius: 6,
+                                          width: 28,
+                                          height: 28,
+                                          display: 'inline-flex',
+                                          alignItems: 'center',
+                                          justifyContent: 'center',
+                                          cursor: 'pointer',
+                                          color: '#2563eb',
+                                          transition: 'all 0.15s',
+                                        }}
+                                        onMouseOver={e => {
+                                          e.currentTarget.style.backgroundColor = '#dbeafe';
+                                          e.currentTarget.style.borderColor = '#93c5fd';
+                                        }}
+                                        onMouseOut={e => {
+                                          e.currentTarget.style.backgroundColor = '#eff6ff';
+                                          e.currentTarget.style.borderColor = '#bfdbfe';
+                                        }}
+                                        title="Abrir detalle completo de la iniciativa"
+                                      >
+                                        <Eye size={14} />
+                                      </button>
+                                    </td>
+                                    <td style={{ padding: '9px 10px', fontWeight: 700, color: '#3b82f6', whiteSpace: 'nowrap' }}>
+                                      {idStr}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', fontWeight: 600, color: '#1e293b', minWidth: 240, lineHeight: 1.4, wordBreak: 'break-word' }}>
+                                      {t.titulo}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', color: '#475569' }}>
+                                      {t.institucion || '—'}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', color: '#475569', fontWeight: 600 }}>
+                                      {t.vp_solicitante || '—'}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', color: '#475569' }}>
+                                      {t.it_bp || '—'}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', color: '#475569' }}>
+                                      {t.usuario_negocio || '—'}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: 600, color: '#0f172a', whiteSpace: 'nowrap' }}>
+                                      {t.costo_soles != null ? `S/ ${Math.round(t.costo_soles).toLocaleString('es-PE')}` : '—'}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
+                                      {isPlan ? fmtDatePopup(t.fecha_inicio_planificada) : fmtDatePopup(t.fecha_entrega_requerida)}
+                                    </td>
+                                    <td style={{ padding: '9px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
+                                      {isPlan ? fmtDatePopup(t.fecha_fin_planificada) : fmtDatePopup(t.fecha_registro)}
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
               )}
             </div>
 

@@ -9,6 +9,7 @@ import {
   EMPTY_LABEL,
 } from '../constants';
 import { formatSoles } from '../lib/utils';
+import { MultiSelectFilter } from './MultiSelectFilter';
 import { format, parseISO, startOfMonth } from 'date-fns';
 import { es } from 'date-fns/locale';
 import {
@@ -208,59 +209,74 @@ export function ReporteEjecutivoVP({
   onOpenDrilldown,
   onOpenDetailModal,
 }: ReporteEjecutivoVPProps) {
-  // Filtros locales específicos para la vista ejecutiva (complementan los filtros macro superiores)
-  const [selectedPilar, setSelectedPilar] = useState<string>('all');
-  const [selectedComplejidad, setSelectedComplejidad] = useState<string>('all');
-  const [selectedSox, setSelectedSox] = useState<string>('all');
+  // Filtros locales específicos para la vista ejecutiva (multiselector, se ocultan si no tienen opciones)
+  const [selectedPilares, setSelectedPilares] = useState<string[]>([]);
+  const [selectedComplejidades, setSelectedComplejidades] = useState<string[]>([]);
+  const [selectedSox, setSelectedSox] = useState<string[]>([]);
   const [excludeEliminadas, setExcludeEliminadas] = useState<boolean>(false);
   const [vpChartMetric, setVpChartMetric] = useState<'cantidad' | 'inversion'>('cantidad');
 
   // Opciones únicas para los filtros ejecutivos locales
   const filterOptions = useMemo(() => {
-    const pilares = new Set<string>();
+    const pilaresMap = new Map<string, string>();
     const complejidades = new Set<string>();
+    const soxSet = new Set<string>();
     iniciativas.forEach(i => {
-      const p = cleanLabel(i.pilar_estrategico, '');
-      if (p) pilares.add(p);
+      const pRaw = cleanLabel(i.pilar_estrategico, '');
+      if (pRaw) {
+        pRaw.split(/[;|]+/).map(s => s.trim()).filter(Boolean).forEach(part => {
+          const k = part.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+          if (!pilaresMap.has(k) || (part !== part.toLowerCase() && pilaresMap.get(k) === pilaresMap.get(k)!.toLowerCase())) {
+            pilaresMap.set(k, part.charAt(0).toUpperCase() + part.slice(1));
+          }
+        });
+      }
       const c = cleanLabel(i.complejidad, '');
       if (c) complejidades.add(c);
+      soxSet.add(i.impacto_sox === 'SI' ? 'SI' : 'NO');
     });
     return {
-      pilares: Array.from(pilares).sort((a, b) => a.localeCompare(b, 'es')),
+      pilares: Array.from(pilaresMap.values()).sort((a, b) => a.localeCompare(b, 'es')),
       complejidades: Array.from(complejidades).sort((a, b) => a.localeCompare(b, 'es')),
+      sox: Array.from(soxSet).sort(),
     };
   }, [iniciativas]);
 
   // Dataset filtrado con los filtros ejecutivos locales
   const data = useMemo(() => {
+    const selectedPilaresNorm = new Set(
+      selectedPilares.map(p => p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim())
+    );
     return iniciativas.filter(i => {
       if (excludeEliminadas && (i.etapa_actual === 'eliminadas' || i.etapa_actual === 'detenido')) {
         return false;
       }
-      if (selectedPilar !== 'all' && cleanLabel(i.pilar_estrategico, '') !== selectedPilar) {
+      if (selectedPilaresNorm.size > 0) {
+        const pRaw = cleanLabel(i.pilar_estrategico, '');
+        const parts = pRaw.split(/[;|]+/).map(s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()).filter(Boolean);
+        if (!parts.some(p => selectedPilaresNorm.has(p))) return false;
+      }
+      if (selectedComplejidades.length > 0 && !selectedComplejidades.includes(cleanLabel(i.complejidad, ''))) {
         return false;
       }
-      if (selectedComplejidad !== 'all' && cleanLabel(i.complejidad, '') !== selectedComplejidad) {
-        return false;
-      }
-      if (selectedSox !== 'all') {
+      if (selectedSox.length > 0) {
         const sox = i.impacto_sox === 'SI' ? 'SI' : 'NO';
-        if (sox !== selectedSox) return false;
+        if (!selectedSox.includes(sox)) return false;
       }
       return true;
     });
-  }, [iniciativas, excludeEliminadas, selectedPilar, selectedComplejidad, selectedSox]);
+  }, [iniciativas, excludeEliminadas, selectedPilares, selectedComplejidades, selectedSox]);
 
   const hasLocalFilters =
-    selectedPilar !== 'all' ||
-    selectedComplejidad !== 'all' ||
-    selectedSox !== 'all' ||
+    selectedPilares.length > 0 ||
+    selectedComplejidades.length > 0 ||
+    selectedSox.length > 0 ||
     excludeEliminadas;
 
   const clearLocalFilters = () => {
-    setSelectedPilar('all');
-    setSelectedComplejidad('all');
-    setSelectedSox('all');
+    setSelectedPilares([]);
+    setSelectedComplejidades([]);
+    setSelectedSox([]);
     setExcludeEliminadas(false);
   };
 
@@ -378,16 +394,50 @@ export function ReporteEjecutivoVP({
   // GRÁFICO 3: Alineamiento a Pilares Estratégicos (Barras Horizontales)
   // ---------------------------------------------------------------------------
   const pilarData = useMemo(() => {
-    const map = new Map<string, { name: string; count: number; soles: number; items: Iniciativa[] }>();
+    const map = new Map<string, { name: string; count: number; soles: number; itemsMap: Map<number, Iniciativa> }>();
+    const toTitleLabel = (s: string) => {
+      const trimmed = s.trim();
+      if (!trimmed) return 'Sin Pilar Asignado';
+      // Capitalizar primera letra de palabras principales si viene todo en minúsculas o inconsistente
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    };
+
     data.forEach(i => {
-      const pilar = cleanLabel(i.pilar_estrategico, 'Sin Pilar Asignado');
-      if (!map.has(pilar)) map.set(pilar, { name: pilar, count: 0, soles: 0, items: [] });
-      const row = map.get(pilar)!;
-      row.count += 1;
-      row.soles += i.costo_soles ?? 0;
-      row.items.push(i);
+      const raw = cleanLabel(i.pilar_estrategico, 'Sin Pilar Asignado');
+      const parts = raw === 'Sin Pilar Asignado'
+        ? ['Sin Pilar Asignado']
+        : raw.split(/[;|]+/).map(p => p.trim()).filter(Boolean);
+
+      const seenKeysForInit = new Set<string>();
+      (parts.length > 0 ? parts : ['Sin Pilar Asignado']).forEach(part => {
+        const normKey = part.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        if (seenKeysForInit.has(normKey)) return;
+        seenKeysForInit.add(normKey);
+
+        if (!map.has(normKey)) {
+          map.set(normKey, { name: toTitleLabel(part), count: 0, soles: 0, itemsMap: new Map() });
+        } else {
+          // Preferir versión con mayúsculas iniciales si existe
+          const existing = map.get(normKey)!;
+          if (part !== part.toLowerCase() && existing.name === existing.name.toLowerCase()) {
+            existing.name = toTitleLabel(part);
+          }
+        }
+        const row = map.get(normKey)!;
+        row.count += 1;
+        row.soles += i.costo_soles ?? 0;
+        row.itemsMap.set(i.id, i);
+      });
     });
-    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+
+    return Array.from(map.values())
+      .map(r => ({
+        name: r.name,
+        count: r.count,
+        soles: r.soles,
+        items: Array.from(r.itemsMap.values()),
+      }))
+      .sort((a, b) => b.count - a.count);
   }, [data]);
 
   // ---------------------------------------------------------------------------
@@ -594,68 +644,33 @@ export function ReporteEjecutivoVP({
             <Filter size={12} /> Filtros KPI:
           </span>
 
-          {/* Pilar Estratégico */}
-          <select
-            value={selectedPilar}
-            onChange={e => setSelectedPilar(e.target.value)}
-            style={{
-              background: '#ffffff',
-              color: '#0f172a',
-              border: 'none',
-              borderRadius: 6,
-              padding: '5px 10px',
-              fontSize: 11,
-              fontWeight: 600,
-              cursor: 'pointer',
-              maxWidth: 210,
-            }}
-          >
-            <option value="all">Pilar Estratégico: Todos</option>
-            {filterOptions.pilares.map(p => (
-              <option key={p} value={p}>{p}</option>
-            ))}
-          </select>
+          {/* Pilar Estratégico (Multiselector) */}
+          <MultiSelectFilter
+            label="Pilar"
+            options={filterOptions.pilares}
+            selected={selectedPilares}
+            onChange={setSelectedPilares}
+            compact
+          />
 
-          {/* Complejidad */}
-          <select
-            value={selectedComplejidad}
-            onChange={e => setSelectedComplejidad(e.target.value)}
-            style={{
-              background: '#ffffff',
-              color: '#0f172a',
-              border: 'none',
-              borderRadius: 6,
-              padding: '5px 10px',
-              fontSize: 11,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            <option value="all">Complejidad: Todas</option>
-            {filterOptions.complejidades.map(c => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
+          {/* Complejidad (Multiselector) */}
+          <MultiSelectFilter
+            label="Complejidad"
+            options={filterOptions.complejidades}
+            selected={selectedComplejidades}
+            onChange={setSelectedComplejidades}
+            compact
+          />
 
-          {/* Impacto SOX */}
-          <select
-            value={selectedSox}
-            onChange={e => setSelectedSox(e.target.value)}
-            style={{
-              background: '#ffffff',
-              color: '#0f172a',
-              border: 'none',
-              borderRadius: 6,
-              padding: '5px 10px',
-              fontSize: 11,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            <option value="all">Impacto SOX: Todos</option>
-            <option value="SI">SOX: Sí</option>
-            <option value="NO">SOX: No</option>
-          </select>
+          {/* Impacto SOX (Multiselector) */}
+          <MultiSelectFilter
+            label="SOX"
+            options={filterOptions.sox}
+            selected={selectedSox}
+            onChange={setSelectedSox}
+            labelFn={v => (v === 'SI' ? 'Sí' : 'No')}
+            compact
+          />
 
           {/* Toggle excluir eliminadas/detenidas */}
           <label
@@ -1049,19 +1064,20 @@ export function ReporteEjecutivoVP({
           <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
             Mide dónde se concentra el esfuerzo TI respecto a los objetivos estratégicos del Directorio.
           </p>
-          <div style={{ width: '100%', height: 300 }}>
+          <div style={{ width: '100%', height: Math.max(320, pilarData.length * 38 + 40) }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={pilarData}
                 layout="vertical"
-                margin={{ top: 5, right: 40, left: 10, bottom: 5 }}
+                margin={{ top: 8, right: 48, left: 10, bottom: 8 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  width={170}
+                  width={215}
+                  interval={0}
                   tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
                 />
                 <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
@@ -1225,26 +1241,29 @@ export function ReporteEjecutivoVP({
         <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
           Visibilidad de cumplimiento regulatorio (SOX) y carga técnica de alta complejidad por Vicepresidencia.
         </p>
-        <div style={{ width: '100%', height: 320 }}>
+        <div style={{ width: '100%', height: Math.max(360, complejidadSoxData.length * 42 + 60) }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={complejidadSoxData} margin={{ top: 16, right: 20, left: 0, bottom: 55 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-              <XAxis
+            <BarChart
+              data={complejidadSoxData}
+              layout="vertical"
+              margin={{ top: 8, right: 40, left: 16, bottom: 12 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
+              <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
+              <YAxis
+                type="category"
                 dataKey="vp"
+                width={230}
                 interval={0}
-                angle={-25}
-                textAnchor="end"
-                height={68}
-                tick={{ fontSize: 10.5, fill: '#334155', fontWeight: 600 }}
+                tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
               />
-              <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
               <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
+              <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 11, paddingBottom: 8 }} />
               <Bar
                 dataKey="soxSi"
                 name="Impacto SOX: SÍ"
                 fill="#f59e0b"
-                radius={[4, 4, 0, 0]}
+                radius={[0, 4, 4, 0]}
                 cursor="pointer"
                 onClick={(barData: any) => {
                   const row = barData?.payload || barData;
@@ -1260,7 +1279,7 @@ export function ReporteEjecutivoVP({
                 dataKey="altaComplejidad"
                 name="Complejidad Alta"
                 fill="#ef4444"
-                radius={[4, 4, 0, 0]}
+                radius={[0, 4, 4, 0]}
                 cursor="pointer"
                 onClick={(barData: any) => {
                   const row = barData?.payload || barData;
@@ -1278,7 +1297,7 @@ export function ReporteEjecutivoVP({
                 dataKey="soxNo"
                 name="Estándar (No SOX)"
                 fill="#0ea5e9"
-                radius={[4, 4, 0, 0]}
+                radius={[0, 4, 4, 0]}
                 cursor="pointer"
                 onClick={(barData: any) => {
                   const row = barData?.payload || barData;

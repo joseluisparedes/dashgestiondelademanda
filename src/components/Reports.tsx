@@ -432,18 +432,10 @@ function checkFueraFechaPlanificacion(
 
   // Si tiene ambas fechas de inicio y fin de planificación vacías
   if (sinInicio && sinFin) {
-    let delay = 0;
-    if (i.fecha_asignacion) {
-      try {
-        delay = Math.max(0, differenceInCalendarDays(refDate, parseISO(i.fecha_asignacion)));
-      } catch {
-        delay = 0;
-      }
-    }
     return {
       isOutOfDate: true,
       reason: 'Por Planificar: Sin fecha de inicio ni fin de planificación',
-      delayDays: delay,
+      delayDays: 0,
     };
   }
 
@@ -15068,6 +15060,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 background: 'linear-gradient(to right, #f8fafc, #ffffff)',
                 flexWrap: 'wrap',
                 gap: 12,
+                flexShrink: 0,
               }}
             >
               <div>
@@ -15530,7 +15523,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             </th>
                             {modalColOrder.map(colId => {
                               if (hiddenModalCols.has(colId)) return null;
-                              if (grp.category === 'planificacion' && (colId === 'complejidad' || colId === 'tiempo_estimado')) return null;
+                              if (grp.category === 'planificacion' && (colId === 'complejidad' || colId === 'tiempo_estimado' || colId === 'desfase')) return null;
                           const isDragging = draggingColId === colId;
                           const isDragOver = dragOverColId === colId;
 
@@ -15966,7 +15959,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
 
                             {modalColOrder.map(colId => {
                               if (hiddenModalCols.has(colId)) return null;
-                              if (grp.category === 'planificacion' && (colId === 'complejidad' || colId === 'tiempo_estimado')) return null;
+                              if (grp.category === 'planificacion' && (colId === 'complejidad' || colId === 'tiempo_estimado' || colId === 'desfase')) return null;
                               switch (colId) {
                                 case 'id':
                                   return (
@@ -16200,6 +16193,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 background: 'linear-gradient(to right, #f8fafc, #ffffff)',
                 flexWrap: 'wrap',
                 gap: 12,
+                flexShrink: 0,
               }}
             >
               <div>
@@ -16249,6 +16243,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 gap: 8,
+                flexShrink: 0,
               }}
             >
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -16351,31 +16346,33 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             </div>
 
             {/* Content list: separado en bloques por Estado */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div style={{ flex: '1 1 0%', minHeight: 0, overflowY: 'auto', padding: '16px 24px' }}>
               {stdPopupSortedItems.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
                   No se encontraron iniciativas con los filtros aplicados.
                 </div>
               ) : (
-                stdPopupGroupedByEstado.map(([etapaKey, blockItems]) => {
-                  const isPlan = mode === 'planificadas';
-                  const config = isPlan
-                    ? ETAPAS_PLANIFICADAS_MAP.get(etapaKey as EtapaPipeline)
-                    : ETAPAS_MAP.get(etapaKey as EtapaPipeline);
-                  const isCollapsed = collapsedPopupEstados.has(etapaKey);
-                  const blockSoles = blockItems.reduce((sum, item) => sum + (item.costo_soles ?? 0), 0);
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  {stdPopupGroupedByEstado.map(([etapaKey, blockItems]) => {
+                    const isPlan = mode === 'planificadas';
+                    const config = isPlan
+                      ? ETAPAS_PLANIFICADAS_MAP.get(etapaKey as EtapaPipeline)
+                      : ETAPAS_MAP.get(etapaKey as EtapaPipeline);
+                    const isCollapsed = collapsedPopupEstados.has(etapaKey);
+                    const blockSoles = blockItems.reduce((sum, item) => sum + (item.costo_soles ?? 0), 0);
 
-                  return (
-                    <div
-                      key={etapaKey}
-                      style={{
-                        border: `1px solid ${config ? `${config.color}44` : '#e2e8f0'}`,
-                        borderRadius: 12,
-                        overflow: 'hidden',
-                        backgroundColor: '#ffffff',
-                        boxShadow: '0 1px 4px rgba(15, 23, 42, 0.04)',
-                      }}
-                    >
+                    return (
+                      <div
+                        key={etapaKey}
+                        style={{
+                          border: `1px solid ${config ? `${config.color}44` : '#e2e8f0'}`,
+                          borderRadius: 12,
+                          overflow: 'hidden',
+                          backgroundColor: '#ffffff',
+                          boxShadow: '0 1px 4px rgba(15, 23, 42, 0.04)',
+                          flexShrink: 0,
+                        }}
+                      >
                       {/* Cabecera del Bloque por Estado */}
                       <div
                         onClick={() => {
@@ -16563,7 +16560,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       )}
                     </div>
                   );
-                })
+                })}
+                </div>
               )}
             </div>
 
@@ -16576,6 +16574,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 backgroundColor: '#f8fafc',
+                flexShrink: 0,
               }}
             >
               <span style={{ fontSize: 11.5, color: '#64748b' }}>

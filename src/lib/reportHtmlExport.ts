@@ -593,11 +593,7 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
             <td style="white-space:nowrap;">\${esc(it.fFinEst)}</td>
             \${isPlan ? '' : '<td style="white-space:nowrap;">' + esc(it.tiempoEst) + '</td>'}
             <td><span class="badge" style="background:\${grp.bg};color:\${grp.color};border:1px solid \${grp.border};white-space:normal;line-height:1.3;">• \${esc(it.reason)}</span></td>
-            <td style="text-align:right;white-space:nowrap;">
-              \${it.delayDays > 0
-                ? '<span class="badge" style="background:' + grp.bg + ';color:' + grp.color + ';border:1px solid ' + grp.border + ';font-weight:800;">+' + it.delayDays + ' días</span>'
-                : '<span style="color:#94a3b8;">—</span>'}
-            </td>
+            \${isPlan ? '' : '<td style="text-align:right;white-space:nowrap;">' + (it.delayDays > 0 ? '<span class="badge" style="background:' + grp.bg + ';color:' + grp.color + ';border:1px solid ' + grp.border + ';font-weight:800;">+' + it.delayDays + ' días</span>' : '<span style="color:#94a3b8;">—</span>') + '</td>'}
           </tr>
         \`).join('');
 
@@ -623,7 +619,7 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
                     <th>F. Fin Est.</th>
                     \${isPlan ? '' : '<th>Tiempo Est.</th>'}
                     <th>Diagnóstico / Motivo</th>
-                    <th style="text-align:right;">Desfase</th>
+                    \${isPlan ? '' : '<th style="text-align:right;">Desfase</th>'}
                   </tr>
                 </thead>
                 <tbody>\${rowsHtml}</tbody>

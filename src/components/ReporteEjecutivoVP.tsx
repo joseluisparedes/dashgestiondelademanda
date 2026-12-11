@@ -46,6 +46,10 @@ import {
   Eye,
   X,
   Briefcase,
+  Trash2,
+  ArrowUpDown,
+  ChevronUp,
+  ChevronDown,
 } from 'lucide-react';
 
 export interface EjecutivoDrilldownRequest {
@@ -215,6 +219,10 @@ export function ReporteEjecutivoVP({
   const [selectedSox, setSelectedSox] = useState<string[]>([]);
   const [excludeEliminadas, setExcludeEliminadas] = useState<boolean>(false);
   const [vpChartMetric, setVpChartMetric] = useState<'cantidad' | 'inversion'>('cantidad');
+  const [vpTableSortField, setVpTableSortField] = useState<
+    'vp' | 'total' | 'share' | 'definicion' | 'aprobacion' | 'ejecucion' | 'completado' | 'inversionSoles'
+  >('total');
+  const [vpTableSortDir, setVpTableSortDir] = useState<'asc' | 'desc'>('desc');
 
   // Opciones únicas para los filtros ejecutivos locales
   const filterOptions = useMemo(() => {
@@ -543,6 +551,78 @@ export function ReporteEjecutivoVP({
       .slice(0, 10);
   }, [data]);
 
+  // ---------------------------------------------------------------------------
+  // GRÁFICO 7: Evolución Temporal de Eliminadas (Depuración Temprana)
+  // ---------------------------------------------------------------------------
+  const eliminadasTimelineData = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        monthKey: string;
+        label: string;
+        eliminadas: number;
+        activas: number;
+        eliminadasItems: Iniciativa[];
+      }
+    >();
+
+    data.forEach(i => {
+      const isElim = i.etapa_actual === 'eliminadas' || i.etapa_actual === 'detenido';
+      const rawDate = isElim ? (i.fecha_eliminacion || i.fecha_registro) : i.fecha_registro;
+      if (!rawDate) return;
+      try {
+        const parsed = parseISO(String(rawDate).slice(0, 10));
+        if (isNaN(parsed.getTime())) return;
+        const mStart = startOfMonth(parsed);
+        const monthKey = format(mStart, 'yyyy-MM');
+        const label = format(mStart, 'MMM yy', { locale: es });
+        if (!map.has(monthKey)) {
+          map.set(monthKey, { monthKey, label, eliminadas: 0, activas: 0, eliminadasItems: [] });
+        }
+        const entry = map.get(monthKey)!;
+        if (isElim) {
+          entry.eliminadas += 1;
+          entry.eliminadasItems.push(i);
+        } else {
+          entry.activas += 1;
+        }
+      } catch {
+        // ignorar fechas inválidas
+      }
+    });
+
+    const sorted = Array.from(map.values()).sort((a, b) => a.monthKey.localeCompare(b.monthKey));
+    const totalElim = sorted.reduce((s, r) => s + r.eliminadas, 0);
+    const halfIdx = Math.max(1, Math.ceil(sorted.length / 2));
+    const firstHalfElim = sorted.slice(0, halfIdx).reduce((s, r) => s + r.eliminadas, 0);
+    const firstHalfPct = totalElim > 0 ? Math.round((firstHalfElim / totalElim) * 100) : 0;
+
+    return { rows: sorted, totalElim, firstHalfPct };
+  }, [data]);
+
+  const handleVpTableSort = (field: typeof vpTableSortField) => {
+    if (vpTableSortField === field) {
+      setVpTableSortDir(prev => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setVpTableSortField(field);
+      setVpTableSortDir(field === 'vp' ? 'asc' : 'desc');
+    }
+  };
+
+  const sortedVpTableData = useMemo(() => {
+    return [...vpChartData].sort((a, b) => {
+      let cmp = 0;
+      if (vpTableSortField === 'vp') {
+        cmp = a.vp.localeCompare(b.vp, 'es');
+      } else if (vpTableSortField === 'share') {
+        cmp = a.total - b.total;
+      } else {
+        cmp = (a[vpTableSortField] as number) - (b[vpTableSortField] as number);
+      }
+      return vpTableSortDir === 'asc' ? cmp : -cmp;
+    });
+  }, [vpChartData, vpTableSortField, vpTableSortDir]);
+
   const cardStyle: React.CSSProperties = {
     backgroundColor: '#ffffff',
     borderRadius: 14,
@@ -589,7 +669,7 @@ export function ReporteEjecutivoVP({
                 Presentación CEO & Directorio
               </span>
               <span style={{ fontSize: 11, color: '#bfdbfe', fontWeight: 600 }}>
-                6 Gráficos Estadísticos KPI · Clic en cualquier barra/segmento para ver detalle
+                7 Gráficos Estadísticos KPI · Clic en cualquier barra/segmento para ver detalle
               </span>
             </div>
             <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, letterSpacing: '-0.01em' }}>
@@ -1315,6 +1395,87 @@ export function ReporteEjecutivoVP({
       </div>
 
       {/* =================================================================== */}
+      {/* GRÁFICO 7: EVOLUCIÓN DE INICIATIVAS ELIMINADAS (DEPURACIÓN INICIAL) */}
+      {/* =================================================================== */}
+      <div style={cardStyle}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Trash2 size={17} style={{ color: '#ef4444' }} />
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+                7. Evolución de Iniciativas Eliminadas en el Tiempo (Depuración Temprana)
+              </h3>
+            </div>
+            <p style={{ margin: '3px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
+              Muestra cronológicamente cuándo ocurrieron las eliminaciones (según fecha de eliminación o registro) frente a las activas, evidenciando su concentración al inicio.
+            </p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', padding: '4px 10px', borderRadius: 20 }}>
+              {eliminadasTimelineData.totalElim} eliminadas en total
+            </span>
+            {eliminadasTimelineData.totalElim > 0 && (
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#92400e', background: '#fffbeb', border: '1px solid #fde68a', padding: '4px 10px', borderRadius: 20 }}>
+                {eliminadasTimelineData.firstHalfPct}% en la primera mitad del periodo
+              </span>
+            )}
+          </div>
+        </div>
+
+        {eliminadasTimelineData.totalElim === 0 ? (
+          <div style={{ textAlign: 'center', padding: '28px 16px', color: '#94a3b8', fontSize: 12 }}>
+            No hay iniciativas eliminadas en el filtro actual (desmarca "Solo Portafolio Activo" si deseas visualizarlas).
+          </div>
+        ) : (
+          <div style={{ width: '100%', height: 290 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart
+                data={eliminadasTimelineData.rows}
+                margin={{ top: 18, right: 20, left: 0, bottom: 12 }}
+                onClick={(state: any) => {
+                  const row = state?.activePayload?.[0]?.payload;
+                  if (!row?.eliminadasItems?.length) return;
+                  onOpenDrilldown({
+                    title: `Eliminadas en ${row.label} (${row.monthKey})`,
+                    subtitle: `${row.eliminadasItems.length} iniciativas eliminadas en este periodo`,
+                    items: row.eliminadasItems,
+                  });
+                }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569', fontWeight: 600 }} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
+                <Legend verticalAlign="top" height={32} wrapperStyle={{ fontSize: 11 }} />
+                <Bar
+                  dataKey="eliminadas"
+                  name="Iniciativas Eliminadas"
+                  fill="#ef4444"
+                  radius={[5, 5, 0, 0]}
+                  cursor="pointer"
+                >
+                  <LabelList
+                    dataKey="eliminadas"
+                    position="top"
+                    formatter={(v: any) => (Number(v) > 0 ? v : '')}
+                    style={{ fontSize: 11, fontWeight: 800, fill: '#b91c1c' }}
+                  />
+                </Bar>
+                <Line
+                  type="monotone"
+                  dataKey="activas"
+                  name="Iniciativas Activas Registradas"
+                  stroke="#2563eb"
+                  strokeWidth={2}
+                  dot={{ r: 3, fill: '#2563eb' }}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </div>
+
+      {/* =================================================================== */}
       {/* TABLA RESUMEN EJECUTIVA POR VP (PARA DIRECTORIO)                    */}
       {/* =================================================================== */}
       <div style={cardStyle}>
@@ -1324,7 +1485,7 @@ export function ReporteEjecutivoVP({
               Resumen Ejecutivo Consolidado por Vicepresidencia
             </h3>
             <p style={{ margin: '2px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
-              Haz clic en cualquier fila para abrir el pop-up interactivo con filtros y ordenamiento.
+              Haz clic en los encabezados para ordenar o en cualquier fila para abrir el pop-up interactivo.
             </p>
           </div>
           <span style={{ fontSize: 11, fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', padding: '4px 10px', borderRadius: 20 }}>
@@ -1336,18 +1497,54 @@ export function ReporteEjecutivoVP({
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
               <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
-                <th style={{ padding: '10px 12px', fontWeight: 700 }}>Vicepresidencia Solicitante</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Total</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>% Part.</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Definición</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Aprobación</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Ejecución</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Entregadas</th>
-                <th style={{ padding: '10px 12px', fontWeight: 700, textAlign: 'right' }}>Inversión (S/)</th>
+                {[
+                  { key: 'vp' as const, label: 'Vicepresidencia Solicitante', align: 'left' as const },
+                  { key: 'total' as const, label: 'Total', align: 'right' as const },
+                  { key: 'share' as const, label: '% Part.', align: 'right' as const },
+                  { key: 'definicion' as const, label: 'Definición', align: 'right' as const },
+                  { key: 'aprobacion' as const, label: 'Aprobación', align: 'right' as const },
+                  { key: 'ejecucion' as const, label: 'Ejecución', align: 'right' as const },
+                  { key: 'completado' as const, label: 'Entregadas', align: 'right' as const },
+                  { key: 'inversionSoles' as const, label: 'Inversión (S/)', align: 'right' as const },
+                ].map(col => {
+                  const isActive = vpTableSortField === col.key;
+                  return (
+                    <th
+                      key={col.key}
+                      onClick={() => handleVpTableSort(col.key)}
+                      style={{
+                        padding: '10px 12px',
+                        fontWeight: 700,
+                        textAlign: col.align,
+                        cursor: 'pointer',
+                        userSelect: 'none',
+                        whiteSpace: 'nowrap',
+                        color: isActive ? '#1d4ed8' : '#475569',
+                      }}
+                      title={`Ordenar por ${col.label}`}
+                    >
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: col.align === 'right' ? 'flex-end' : 'flex-start',
+                          gap: 4,
+                        }}
+                      >
+                        {col.label}
+                        {isActive ? (
+                          vpTableSortDir === 'asc' ? <ChevronUp size={13} /> : <ChevronDown size={13} />
+                        ) : (
+                          <ArrowUpDown size={11} style={{ opacity: 0.4 }} />
+                        )}
+                      </span>
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
-              {vpChartData.map((row, idx) => {
+              {sortedVpTableData.map((row, idx) => {
                 const share = data.length > 0 ? ((row.total / data.length) * 100).toFixed(1) : '0.0';
                 return (
                   <tr

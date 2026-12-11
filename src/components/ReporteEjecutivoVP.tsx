@@ -1115,10 +1115,14 @@ export function ReporteEjecutivoVP({
                   onClick={(slice: any) => {
                     const row = slice?.payload || slice;
                     if (!row?.items) return;
+                    const activeItems = (row.items as Iniciativa[]).filter(
+                      i => i.etapa_actual !== 'eliminadas' && i.etapa_actual !== 'detenido'
+                    );
+                    if (activeItems.length === 0) return;
                     onOpenDrilldown({
                       title: `Institución: ${row.name}`,
-                      subtitle: `Iniciativas pertenecientes a la institución ${row.name}`,
-                      items: row.items,
+                      subtitle: `Iniciativas activas pertenecientes a la institución ${row.name}`,
+                      items: activeItems,
                     });
                   }}
                 >
@@ -1169,10 +1173,14 @@ export function ReporteEjecutivoVP({
                   onClick={(barData: any) => {
                     const row = barData?.payload || barData;
                     if (!row?.items) return;
+                    const activeItems = (row.items as Iniciativa[]).filter(
+                      i => i.etapa_actual !== 'eliminadas' && i.etapa_actual !== 'detenido'
+                    );
+                    if (activeItems.length === 0) return;
                     onOpenDrilldown({
                       title: `Pilar Estratégico: ${row.name}`,
-                      subtitle: `Iniciativas alineadas al pilar "${row.name}"`,
-                      items: row.items,
+                      subtitle: `Iniciativas activas alineadas al pilar "${row.name}"`,
+                      items: activeItems,
                     });
                   }}
                 >
@@ -1230,10 +1238,15 @@ export function ReporteEjecutivoVP({
                   onClick={(barData: any) => {
                     const row = barData?.payload || barData;
                     if (!row?.items) return;
+                    if (row.id === 'eliminadas' || row.id === 'detenido') return;
+                    const activeItems = (row.items as Iniciativa[]).filter(
+                      i => i.etapa_actual !== 'eliminadas' && i.etapa_actual !== 'detenido'
+                    );
+                    if (activeItems.length === 0) return;
                     onOpenDrilldown({
                       title: `Etapa: ${row.name}`,
                       subtitle: `Iniciativas actualmente en la etapa "${row.name}" (${row.pct}% del total)`,
-                      items: row.items,
+                      items: activeItems,
                     });
                   }}
                 >
@@ -1266,10 +1279,14 @@ export function ReporteEjecutivoVP({
                 onClick={(state: any) => {
                   const row = state?.activePayload?.[0]?.payload;
                   if (!row?.items) return;
+                  const activeItems = (row.items as Iniciativa[]).filter(
+                    i => i.etapa_actual !== 'eliminadas' && i.etapa_actual !== 'detenido'
+                  );
+                  if (activeItems.length === 0) return;
                   onOpenDrilldown({
                     title: `Mes: ${row.label} (${row.monthKey})`,
-                    subtitle: `Iniciativas registradas o planificadas en ${row.label}`,
-                    items: row.items,
+                    subtitle: `Iniciativas activas registradas o planificadas en ${row.label}`,
+                    items: activeItems,
                   });
                 }}
               >
@@ -1453,6 +1470,15 @@ export function ReporteEjecutivoVP({
                   fill="#ef4444"
                   radius={[5, 5, 0, 0]}
                   cursor="pointer"
+                  onClick={(barData: any) => {
+                    const row = barData?.payload || barData;
+                    if (!row?.eliminadasItems?.length) return;
+                    onOpenDrilldown({
+                      title: `Eliminadas en ${row.label} (${row.monthKey})`,
+                      subtitle: `${row.eliminadasItems.length} iniciativas eliminadas en este periodo`,
+                      items: row.eliminadasItems,
+                    });
+                  }}
                 >
                   <LabelList
                     dataKey="eliminadas"

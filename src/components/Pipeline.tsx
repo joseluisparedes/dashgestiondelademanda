@@ -36,18 +36,18 @@ export function Pipeline({ iniciativas, onStageClick, activeStages, mode = 'dema
         className={`flex flex-col items-center justify-center px-3 py-2 rounded-lg border-2 transition-all group min-w-[72px] ${
           isActive
             ? 'shadow-sm'
-            : 'border-transparent hover:border-gray-200 hover:bg-gray-50'
+            : 'border-transparent hover:border-[#DCE6EE] hover:bg-[#F3F7FA]'
         }`}
       >
         <span
           className="text-2xl font-bold transition-colors"
-          style={{ color: isActive ? stage.color : undefined }}
+          style={{ color: isActive ? stage.color : '#0B4670' }}
         >
           {count}
         </span>
         <span
           className="text-[10px] text-center font-semibold mt-0.5 uppercase tracking-wide leading-tight"
-          style={{ color: isActive ? stage.color : '#6b7280' }}
+          style={{ color: isActive ? stage.color : '#3B5B75' }}
         >
           {stage.label}
         </span>
@@ -65,17 +65,17 @@ export function Pipeline({ iniciativas, onStageClick, activeStages, mode = 'dema
   const totalEliminadas = getCount('eliminadas');
 
   return (
-    <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white p-5 rounded-xl shadow-sm border border-[#DCE6EE]">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+        <h3 className="text-xs font-semibold text-[#3B5B75] uppercase tracking-wider">
           Pipeline de Iniciativas
         </h3>
-        <div className="flex items-center gap-3 text-xs text-gray-400">
+        <div className="flex items-center gap-3 text-xs text-[#7893A8]">
           <span>
-            <span className="font-semibold text-slate-600">{totalActivas}</span> activas
+            <span className="font-semibold text-[#0B4670]">{totalActivas}</span> activas
           </span>
           {activeStages.length > 0 && (
-            <span className="bg-blue-100 text-blue-600 font-semibold px-2 py-0.5 rounded-full">
+            <span className="bg-[#FFF1EE] text-[#FC6246] font-semibold px-2 py-0.5 rounded-full">
               {activeStages.length} etapa{activeStages.length > 1 ? 's' : ''} seleccionada{activeStages.length > 1 ? 's' : ''}
             </span>
           )}

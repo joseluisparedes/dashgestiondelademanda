@@ -34,16 +34,16 @@ export interface EtapaConfig {
  * El orden de este array refleja el flujo de progresión del pipeline.
  */
 export const ETAPAS_CONFIG: EtapaConfig[] = [
-  { id: 'registro_incompleto',       label: 'Registro Incompleto', color: '#94a3b8', bgColor: '#f1f5f9', textColor: '#475569' },
-  { id: 'por_estimar',               label: 'Por Estimar',         color: '#eab308', bgColor: '#fefce8', textColor: '#a16207' },
-  { id: 'por_aprobar_estimacion',    label: 'Por Aprobar Est.',    color: '#8b5cf6', bgColor: '#f5f3ff', textColor: '#6d28d9' },
-  { id: 'por_reestimar',             label: 'Por Reestimar',       color: '#f97316', bgColor: '#fff7ed', textColor: '#c2410c' },
-  { id: 'por_habilitar_presupuesto', label: 'Hab. Presup.',        color: '#06b6d4', bgColor: '#ecfeff', textColor: '#0e7490' },
-  { id: 'por_planificar',            label: 'Por Planificar',      color: '#10b981', bgColor: '#ecfdf5', textColor: '#047857' },
-  { id: 'aprobar_planificacion',     label: 'Aprobar Plan.',       color: '#059669', bgColor: '#d1fae5', textColor: '#065f46' },
-  { id: 'planificadas',              label: 'Planificadas',        color: '#16a34a', bgColor: '#bbf7d0', textColor: '#14532d' },
-  { id: 'implementadas',             label: 'Implementadas',       color: '#0d9488', bgColor: '#ccfbf1', textColor: '#115e59' },
-  { id: 'eliminadas',                label: 'Eliminadas',          color: '#ef4444', bgColor: '#fef2f2', textColor: '#b91c1c', isTerminal: true },
+  { id: 'registro_incompleto',       label: 'Registro Incompleto', color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'por_estimar',               label: 'Por Estimar',         color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'por_aprobar_estimacion',    label: 'Por Aprobar Est.',    color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'por_reestimar',             label: 'Por Reestimar',       color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'por_habilitar_presupuesto', label: 'Hab. Presup.',        color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'por_planificar',            label: 'Por Planificar',      color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'aprobar_planificacion',     label: 'Aprobar Plan.',       color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'planificadas',              label: 'Planificadas',        color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'implementadas',             label: 'Implementadas',       color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'eliminadas',                label: 'Eliminadas',          color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22', isTerminal: true },
 ];
 
 
@@ -56,10 +56,10 @@ export const ETAPAS_MAP = new Map<EtapaPipeline, EtapaConfig>(
  * Configuración visual y de negocio de cada etapa para el modo Planificadas.
  */
 export const ETAPAS_PLANIFICADAS_CONFIG: EtapaConfig[] = [
-  { id: 'por_iniciar',  label: 'Por Iniciar',  color: '#eab308', bgColor: '#fefce8', textColor: '#a16207' },
-  { id: 'en_ejecucion', label: 'En Ejecución', color: '#3b82f6', bgColor: '#eff6ff', textColor: '#1d4ed8' },
-  { id: 'terminado',   label: 'Terminado',   color: '#16a34a', bgColor: '#f0fdf4', textColor: '#166534' },
-  { id: 'detenido',    label: 'Detenido',    color: '#ef4444', bgColor: '#fef2f2', textColor: '#b91c1c' },
+  { id: 'por_iniciar',  label: 'Por Iniciar',  color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'en_ejecucion', label: 'En Ejecución', color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'terminado',   label: 'Terminado',   color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
+  { id: 'detenido',    label: 'Detenido',    color: '#FC6246', bgColor: '#FFF1EE', textColor: '#C93B22' },
 ];
 
 /** Mapa id → EtapaConfig para el modo Planificadas. */

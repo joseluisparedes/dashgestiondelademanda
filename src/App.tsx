@@ -311,15 +311,15 @@ const detectExcelMode = async (file: File): Promise<'demanda' | 'planificadas' |
 
 function UploadProgressBar({ progress }: { progress: UploadProgressInfo }) {
   return (
-    <div className="relative border-2 border-dashed border-[#EB5F46]/50 bg-white rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center gap-4 text-center transition-all animate-in fade-in duration-200">
+    <div className="relative border-2 border-dashed border-[#FC6246]/50 bg-white rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center gap-4 text-center transition-all animate-in fade-in duration-200">
       {/* Spinner limpio y minimalista */}
-      <div className="w-14 h-14 rounded-2xl bg-[#fff0ed] flex items-center justify-center text-[#EB5F46]">
+      <div className="w-14 h-14 rounded-2xl bg-[#FFF1EE] flex items-center justify-center text-[#FC6246]">
         <Loader2 size={30} className="animate-spin" />
       </div>
 
       {/* Título y archivo */}
       <div className="space-y-1">
-        <h3 className="font-bold text-slate-800 text-sm sm:text-base">
+        <h3 className="font-bold text-[#0B4670] text-sm sm:text-base">
           Procesando archivo Excel...
         </h3>
         <p className="text-slate-400 text-xs font-medium max-w-sm truncate">
@@ -329,19 +329,19 @@ function UploadProgressBar({ progress }: { progress: UploadProgressInfo }) {
 
       {/* Barra de progreso minimalista */}
       <div className="w-full max-w-md space-y-1.5 pt-1">
-        <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+        <div className="w-full h-2.5 bg-[#F3F7FA] rounded-full overflow-hidden p-0.5 border border-[#DCE6EE]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#EB5F46] to-[#f97316] transition-all duration-300 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-[#FC6246] via-[#07698E] to-[#00B8B2] transition-all duration-300 ease-out"
             style={{ width: `${Math.max(progress.percent, 5)}%` }}
           />
         </div>
 
         {/* Texto de etapa y porcentaje */}
         <div className="flex items-center justify-between text-xs font-semibold px-0.5">
-          <span className="text-slate-600 truncate max-w-[280px]">
+          <span className="text-[#3B5B75] truncate max-w-[280px]">
             {progress.stage}
           </span>
-          <span className="text-[#EB5F46] font-mono font-bold ml-2">
+          <span className="text-[#FC6246] font-mono font-bold ml-2">
             {progress.percent}%
           </span>
         </div>
@@ -624,9 +624,9 @@ export default function App() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-[#f7f8fc] flex flex-col font-sans">
+      <div className="min-h-screen bg-[#F3F7FA] flex flex-col font-sans">
         {/* Header Corporativo */}
-        <header className="corp-header sticky top-0 z-20 shadow-[0_2px_12px_rgba(13,67,108,.05)] shrink-0">
+        <header className="corp-header sticky top-0 z-20 shadow-[0_2px_12px_rgba(11,70,112,.08)] shrink-0">
           <div className="corp-header-bg" />
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex items-center justify-between h-16">
@@ -640,12 +640,12 @@ export default function App() {
                 </div>
               </div>
               <div className="hidden sm:flex items-center gap-2 bg-white/10 backdrop-blur-xs px-3 py-1.5 rounded-full border border-white/15 text-white/90 text-xs font-semibold">
-                <Sparkles size={13} className="text-amber-300" />
+                <Sparkles size={13} className="text-[#00B8B2]" />
                 <span>Gestión de la Demanda</span>
               </div>
             </div>
           </div>
-          <div className="h-1 w-full bg-gradient-to-r from-[#EB5F46] via-[#007FB1] to-[#00B8B2]" />
+          <div className="h-1 w-full bg-gradient-to-r from-[#FC6246] via-[#07698E] to-[#00B8B2]" />
         </header>
 
         {/* Contenido Principal */}
@@ -653,26 +653,26 @@ export default function App() {
           <div className="max-w-3xl w-full space-y-6">
             
             {/* Card Principal de Carga */}
-            <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 p-6 sm:p-10 text-center space-y-6 transition-all">
+            <div className="bg-white rounded-3xl shadow-xl shadow-[#0B4670]/8 border border-[#DCE6EE] p-6 sm:p-10 text-center space-y-6 transition-all">
               
               {/* Encabezado */}
               <div className="space-y-2 max-w-xl mx-auto">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff0ed] text-[#EB5F46] border border-[#EB5F46]/20 text-[11px] font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF1EE] text-[#FC6246] border border-[#FC6246]/25 text-[11px] font-bold uppercase tracking-wider">
                   <FileSpreadsheet size={13} />
                   <span>Portal Operativo de Demanda TI</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-[#1a1a2e] tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-black text-[#0B4670] tracking-tight">
                   Gestión de la Demanda
                 </h1>
-                <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
+                <p className="text-[#3B5B75] text-xs sm:text-sm leading-relaxed">
                   Carga el archivo Excel oficial para visualizar en tiempo real el pipeline operativo, estado de aprobaciones, presupuestos habilitados y alertas de vencimiento.
                 </p>
               </div>
 
               {/* Mensaje de Error si ocurre */}
               {uploadError && (
-                <div className="bg-red-50 text-red-700 p-4 rounded-xl text-xs sm:text-sm text-left flex items-start gap-3 border border-red-200 animate-in fade-in duration-200">
-                  <AlertCircle size={18} className="mt-0.5 flex-shrink-0 text-red-500" />
+                <div className="bg-[#FFF1EE] text-[#C93B22] p-4 rounded-xl text-xs sm:text-sm text-left flex items-start gap-3 border border-[#FC6246]/30 animate-in fade-in duration-200">
+                  <AlertCircle size={18} className="mt-0.5 flex-shrink-0 text-[#FC6246]" />
                   <div className="whitespace-pre-wrap font-medium leading-relaxed flex-1">
                     {uploadError}
                   </div>
@@ -689,29 +689,29 @@ export default function App() {
                   onDrop={handleDrop}
                   className={`relative border-2 border-dashed rounded-2xl p-8 sm:p-10 transition-all duration-200 flex flex-col items-center justify-center gap-4 ${
                     isDragging
-                      ? 'border-[#EB5F46] bg-[#fff0ed]/40 scale-[1.01] shadow-lg ring-4 ring-[#EB5F46]/10'
-                      : 'border-slate-300 hover:border-[#EB5F46]/70 hover:bg-slate-50/50 bg-slate-50/30'
+                      ? 'border-[#FC6246] bg-[#FFF1EE]/50 scale-[1.01] shadow-lg ring-4 ring-[#FC6246]/10'
+                      : 'border-[#C2D4E2] hover:border-[#07698E] hover:bg-[#F3F7FA]/80 bg-[#F3F7FA]/40'
                   }`}
                 >
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all ${
                     isDragging
-                      ? 'bg-[#EB5F46] text-white shadow-md scale-110'
-                      : 'bg-[#fff0ed] text-[#EB5F46]'
+                      ? 'bg-[#FC6246] text-white shadow-md scale-110'
+                      : 'bg-[#FFF1EE] text-[#FC6246]'
                   }`}>
                     <Upload size={30} className={isDragging ? 'animate-bounce' : ''} />
                   </div>
 
                   <div className="space-y-1">
-                    <p className="font-bold text-slate-800 text-sm sm:text-base">
+                    <p className="font-bold text-[#0B4670] text-sm sm:text-base">
                       {isDragging ? '¡Suelta el archivo Excel aquí!' : 'Arrastra y suelta tu archivo Excel aquí'}
                     </p>
-                    <p className="text-slate-400 text-xs font-medium">
+                    <p className="text-[#7893A8] text-xs font-medium">
                       o haz clic en el botón para seleccionarlo desde tu equipo
                     </p>
                   </div>
 
                   <label
-                    className="cursor-pointer inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-md transition-all active:scale-95 bg-gradient-to-r from-[#EB5F46] to-[#d8482f] hover:from-[#c94a32] hover:to-[#b83e27] hover:shadow-lg shadow-[#EB5F46]/20"
+                    className="cursor-pointer inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white shadow-md transition-all active:scale-95 bg-gradient-to-r from-[#FC6246] to-[#e04d33] hover:from-[#e04d33] hover:to-[#c93b22] hover:shadow-lg shadow-[#FC6246]/25"
                   >
                     <FileSpreadsheet size={16} />
                     <span>Seleccionar Archivo Excel</span>
@@ -724,33 +724,33 @@ export default function App() {
                     />
                   </label>
 
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 font-medium">
-                    <CheckCircle2 size={12} className="text-emerald-500" />
-                    <span>Formatos soportados: <strong>.xlsx</strong>, <strong>.xls</strong></span>
+                  <div className="flex items-center gap-2 text-[11px] text-[#7893A8] font-medium">
+                    <CheckCircle2 size={12} className="text-[#00B8B2]" />
+                    <span>Formatos soportados: <strong className="text-[#0B4670]">.xlsx</strong>, <strong className="text-[#0B4670]">.xls</strong></span>
                   </div>
                 </div>
               )}
 
               {/* Guía Colapsable de Hojas Esperadas */}
-              <div className="pt-2 border-t border-slate-100 text-left">
+              <div className="pt-2 border-t border-[#DCE6EE] text-left">
                 <button
                   type="button"
                   onClick={() => setShowFormatGuide(!showFormatGuide)}
-                  className="w-full flex items-center justify-between text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors py-1.5 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="w-full flex items-center justify-between text-xs font-bold text-[#3B5B75] hover:text-[#0B4670] transition-colors py-1.5 px-2 rounded-lg hover:bg-[#F3F7FA] cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
-                    <HelpCircle size={14} className="text-[#007FB1]" />
+                    <HelpCircle size={14} className="text-[#07698E]" />
                     <span>Estructura y hojas requeridas del archivo Excel</span>
                   </div>
                   <ChevronDown
                     size={14}
-                    className={`transition-transform duration-200 text-slate-400 ${showFormatGuide ? 'rotate-180' : ''}`}
+                    className={`transition-transform duration-200 text-[#7893A8] ${showFormatGuide ? 'rotate-180' : ''}`}
                   />
                 </button>
 
                 {showFormatGuide && (
-                  <div className="mt-3 p-4 bg-slate-50 rounded-xl border border-slate-200/80 space-y-3 animate-in fade-in duration-150 text-xs">
-                    <p className="text-slate-600 font-medium leading-relaxed">
+                  <div className="mt-3 p-4 bg-[#F3F7FA] rounded-xl border border-[#DCE6EE] space-y-3 animate-in fade-in duration-150 text-xs">
+                    <p className="text-[#3B5B75] font-medium leading-relaxed">
                       El sistema consolida automáticamente la demanda operativa leyendo las siguientes hojas del libro Excel:
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -768,14 +768,14 @@ export default function App() {
                       ].map((sheet) => (
                         <span
                           key={sheet}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 font-semibold text-[11px] shadow-2xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#DCE6EE] text-[#0B4670] font-semibold text-[11px] shadow-2xs"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#007FB1]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#07698E]" />
                           {sheet}
                         </span>
                       ))}
                     </div>
-                    <p className="text-[11px] text-slate-500 italic">
+                    <p className="text-[11px] text-[#7893A8] italic">
                       * Las iniciativas se deduplican por ID conservando su etapa operativa más avanzada.
                     </p>
                   </div>
@@ -785,36 +785,36 @@ export default function App() {
 
             {/* Grid de 4 Funcionalidades Clave */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col gap-1.5 text-left">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+              <div className="bg-white p-4 rounded-2xl border border-[#DCE6EE] shadow-xs flex flex-col gap-1.5 text-left">
+                <div className="w-8 h-8 rounded-lg bg-[#E8F0F6] text-[#0B4670] flex items-center justify-center font-bold">
                   <Layers size={16} />
                 </div>
-                <h4 className="font-bold text-xs text-slate-800">Pipeline de Etapas</h4>
-                <p className="text-[11px] text-slate-500 leading-snug">Flujo visual completo desde Registro hasta Planificación aprobada.</p>
+                <h4 className="font-bold text-xs text-[#0B4670]">Pipeline de Etapas</h4>
+                <p className="text-[11px] text-[#3B5B75] leading-snug">Flujo visual completo desde Registro hasta Planificación aprobada.</p>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col gap-1.5 text-left">
-                <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+              <div className="bg-white p-4 rounded-2xl border border-[#DCE6EE] shadow-xs flex flex-col gap-1.5 text-left">
+                <div className="w-8 h-8 rounded-lg bg-[#E6F3F7] text-[#07698E] flex items-center justify-center font-bold">
                   <Zap size={16} />
                 </div>
-                <h4 className="font-bold text-xs text-slate-800">KPIs & Métricas</h4>
-                <p className="text-[11px] text-slate-500 leading-snug">Indicadores en tiempo real de horas estimadas, costos USD y distribución.</p>
+                <h4 className="font-bold text-xs text-[#0B4670]">KPIs & Métricas</h4>
+                <p className="text-[11px] text-[#3B5B75] leading-snug">Indicadores en tiempo real de horas estimadas, costos USD y distribución.</p>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col gap-1.5 text-left">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+              <div className="bg-white p-4 rounded-2xl border border-[#DCE6EE] shadow-xs flex flex-col gap-1.5 text-left">
+                <div className="w-8 h-8 rounded-lg bg-[#E5F8F7] text-[#00B8B2] flex items-center justify-center font-bold">
                   <Filter size={16} />
                 </div>
-                <h4 className="font-bold text-xs text-slate-800">Filtros Facetados</h4>
-                <p className="text-[11px] text-slate-500 leading-snug">Búsqueda exhaustiva y filtros dinámicos por BP TI, VP, SOX y más.</p>
+                <h4 className="font-bold text-xs text-[#0B4670]">Filtros Facetados</h4>
+                <p className="text-[11px] text-[#3B5B75] leading-snug">Búsqueda exhaustiva y filtros dinámicos por BP TI, VP, SOX y más.</p>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col gap-1.5 text-left">
-                <div className="w-8 h-8 rounded-lg bg-rose-50 text-[#EB5F46] flex items-center justify-center font-bold">
+              <div className="bg-white p-4 rounded-2xl border border-[#DCE6EE] shadow-xs flex flex-col gap-1.5 text-left">
+                <div className="w-8 h-8 rounded-lg bg-[#FFF1EE] text-[#FC6246] flex items-center justify-center font-bold">
                   <Bell size={16} />
                 </div>
-                <h4 className="font-bold text-xs text-slate-800">Alertas de Hitos</h4>
-                <p className="text-[11px] text-slate-500 leading-snug">Notificaciones automáticas ante fechas clave próximas a vencer (1-3 días).</p>
+                <h4 className="font-bold text-xs text-[#0B4670]">Alertas de Hitos</h4>
+                <p className="text-[11px] text-[#3B5B75] leading-snug">Notificaciones automáticas ante fechas clave próximas a vencer (1-3 días).</p>
               </div>
             </div>
 
@@ -822,8 +822,8 @@ export default function App() {
         </div>
 
         {/* Footer */}
-        <footer className="bg-[#22223C] text-slate-400 text-center py-4 px-8 text-xs font-semibold tracking-wider border-t border-slate-800 shrink-0">
-          © {new Date().getFullYear()} <strong>Laureate Perú</strong>. Todos los derechos reservados.
+        <footer className="bg-[#0B4670] text-white/75 text-center py-4 px-8 text-xs font-semibold tracking-wider border-t border-[#07698E] shrink-0">
+          © {new Date().getFullYear()} <strong className="text-white">Laureate Perú</strong>. Todos los derechos reservados.
         </footer>
       </div>
     );
@@ -835,8 +835,8 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f7f8fc] text-[#1a1a2e] font-sans flex flex-col">
-      <header className="corp-header sticky top-0 z-20 shadow-[0_2px_12px_rgba(13,67,108,.05)] shrink-0">
+    <div className="min-h-screen bg-[#F3F7FA] text-[#0B4670] font-sans flex flex-col">
+      <header className="corp-header sticky top-0 z-20 shadow-[0_2px_12px_rgba(11,70,112,.08)] shrink-0">
         <div className="corp-header-bg" />
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex justify-between items-center h-16">
@@ -867,7 +867,7 @@ export default function App() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
                     activeTab === tab.id
-                      ? 'bg-white text-[#EB5F46] shadow-sm'
+                      ? 'bg-white text-[#FC6246] shadow-sm'
                       : 'text-white/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -889,7 +889,7 @@ export default function App() {
                 >
                   <Bell size={20} className={upcomingAlerts.length > 0 ? 'animate-bounce' : ''} style={{ animationDuration: '3s' }} />
                   {upcomingAlerts.length > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-[#EB5F46] text-white text-[9px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                    <span className="absolute -top-1 -right-1 bg-[#FC6246] text-white text-[9px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
                       {upcomingAlerts.length}
                     </span>
                   )}
@@ -898,18 +898,18 @@ export default function App() {
                 {notificationsOpen && (
                   <>
                     <div className="fixed inset-0 z-40 cursor-default" onClick={() => setNotificationsOpen(false)} />
-                    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-gray-100 z-50 overflow-hidden text-left">
-                      <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-[#f7f8fc]">
-                        <span className="font-semibold text-xs text-slate-800 flex items-center gap-1.5">
-                          <Bell size={14} className="text-[#EB5F46]" />
+                    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-[#DCE6EE] z-50 overflow-hidden text-left">
+                      <div className="p-3 border-b border-[#DCE6EE] flex justify-between items-center bg-[#F3F7FA]">
+                        <span className="font-semibold text-xs text-[#0B4670] flex items-center gap-1.5">
+                          <Bell size={14} className="text-[#FC6246]" />
                           Próximos Eventos / Hitos
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 bg-[#fff0ed] text-[#EB5F46] rounded-full font-semibold">
+                        <span className="text-[10px] px-2 py-0.5 bg-[#FFF1EE] text-[#FC6246] rounded-full font-semibold">
                           {upcomingAlerts.length} alerta{upcomingAlerts.length !== 1 ? 's' : ''}
                         </span>
                       </div>
 
-                      <div className="max-h-[350px] overflow-y-auto divide-y divide-gray-150">
+                      <div className="max-h-[350px] overflow-y-auto divide-y divide-[#DCE6EE]">
                         {upcomingAlerts.length > 0 ? (
                           Object.keys(groupedAlerts).map(bpName => {
                             const alerts = groupedAlerts[bpName];
@@ -917,29 +917,29 @@ export default function App() {
                               <div key={bpName} className="flex flex-col">
                                 <button
                                   onClick={() => handleSelectBp(bpName)}
-                                  className="w-full bg-slate-50 hover:bg-slate-100 transition-colors border-y border-gray-100 text-slate-600 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-between sticky top-0 z-10 cursor-pointer text-left"
+                                  className="w-full bg-[#F3F7FA] hover:bg-[#E6F3F7] transition-colors border-y border-[#DCE6EE] text-[#07698E] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider flex items-center justify-between sticky top-0 z-10 cursor-pointer text-left"
                                   title={`Filtrar iniciativas de ${bpName}`}
                                 >
                                   <span>BP TI: {bpName}</span>
-                                  <span className="bg-[#fff0ed] text-[#EB5F46] text-[9px] font-bold px-2 py-0.5 rounded-full">
+                                  <span className="bg-[#FFF1EE] text-[#FC6246] text-[9px] font-bold px-2 py-0.5 rounded-full">
                                     {alerts.length}
                                   </span>
                                 </button>
-                                <div className="divide-y divide-gray-50">
+                                <div className="divide-y divide-[#F3F7FA]">
                                   {alerts.map(alert => {
                                     const ini = alert.iniciativa;
                                     const dateObj = parseISO(alert.dateField);
                                     const diff = alert.diff;
                                     
                                     const borderClass = 
-                                      diff === 1 ? 'border-l-[#EB5F46]' : 
-                                      diff === 2 ? 'border-l-amber-500' : 
-                                      'border-l-blue-500';
+                                      diff === 1 ? 'border-l-[#FC6246]' : 
+                                      diff === 2 ? 'border-l-[#07698E]' : 
+                                      'border-l-[#00B8B2]';
                                     
                                     const badgeBg = 
-                                      diff === 1 ? 'bg-[#fff0ed] text-[#EB5F46]' : 
-                                      diff === 2 ? 'bg-amber-50 text-amber-700' : 
-                                      'bg-blue-50 text-blue-700';
+                                      diff === 1 ? 'bg-[#FFF1EE] text-[#FC6246]' : 
+                                      diff === 2 ? 'bg-[#E6F3F7] text-[#07698E]' : 
+                                      'bg-[#E5F8F7] text-[#007E7A]';
 
                                     const diffText = 
                                       diff === 1 ? `${alert.label}: mañana` : 
@@ -1005,13 +1005,13 @@ export default function App() {
                   className={`cursor-pointer px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all active:scale-95 border ${
                     isUploading
                       ? 'bg-white/10 text-white/40 cursor-not-allowed border-white/10'
-                      : 'bg-white hover:bg-white/95 text-[#0d436c] border-white/20'
+                      : 'bg-white hover:bg-[#F3F7FA] text-[#0B4670] border-white/20'
                   }`}
                 >
                   {isUploading ? (
                     <Loader2 size={14} className="animate-spin text-white/40" />
                   ) : (
-                    <Upload size={14} className="text-[#0d436c]" />
+                    <Upload size={14} className="text-[#07698E]" />
                   )}
                   <span>{isUploading ? 'Procesando…' : 'Cargar nuevo Excel'}</span>
                   <input
@@ -1027,7 +1027,7 @@ export default function App() {
           </div>
         </div>
         {/* Color Line Divider */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#EB5F46] via-[#007FB1] to-[#00B8B2]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#FC6246] via-[#07698E] to-[#00B8B2]" />
       </header>
 
       <main className="flex-1 max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -1093,8 +1093,8 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="bg-[#22223C] text-slate-400 text-center py-4 px-8 text-xs font-semibold tracking-wider border-t border-slate-800 shrink-0">
-        © {new Date().getFullYear()} <strong>Laureate Perú</strong>. Todos los derechos reservados.
+      <footer className="bg-[#0B4670] text-white/75 text-center py-4 px-8 text-xs font-semibold tracking-wider border-t border-[#07698E] shrink-0">
+        © {new Date().getFullYear()} <strong className="text-white">Laureate Perú</strong>. Todos los derechos reservados.
       </footer>
     </div>
   );

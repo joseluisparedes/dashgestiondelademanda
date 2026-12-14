@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Iniciativa } from '../types';
 import { ETAPAS_MAP, ETAPAS_PLANIFICADAS_MAP } from '../constants';
 import { format, parseISO } from 'date-fns';
@@ -189,7 +189,7 @@ export function AutoLinkText({ text }: { text: string }) {
         target={isEmail ? '_self' : '_blank'}
         rel="noopener noreferrer"
         onClick={e => e.stopPropagation()}
-        className="inline-flex items-center gap-1.5 font-medium text-blue-600 hover:text-blue-800 underline decoration-blue-300 hover:decoration-blue-600 transition-colors bg-blue-50/90 hover:bg-blue-100 border border-blue-200/60 px-2.5 py-1 rounded text-xs mx-0.5 max-w-full shadow-2xs"
+        className="inline-flex items-center gap-1.5 font-medium text-[#FC6246] hover:text-[#0B4670] underline decoration-blue-300 hover:decoration-blue-600 transition-colors bg-[#FFF1EE]/90 hover:bg-[#FFF1EE] border border-[#FC6246]/30/60 px-2.5 py-1 rounded text-xs mx-0.5 max-w-full shadow-2xs"
         title={isEmail ? `Enviar correo a ${match}` : `Abrir enlace: ${match}`}
       >
         <span className="break-words whitespace-normal leading-snug">{label}</span>
@@ -318,11 +318,11 @@ function getFieldHighlightConfig(label: string): HighlightConfig | null {
   // 2. Costo Soles (PEN)
   if (norm.includes('costo') && (norm.includes('soles') || norm.includes('pen'))) {
     return {
-      icon: <Banknote size={13} className="text-blue-600 shrink-0" />,
+      icon: <Banknote size={13} className="text-[#FC6246] shrink-0" />,
       badgeText: 'PEN',
-      badgeBg: 'bg-blue-100 text-blue-800 border-blue-300',
-      cardBg: 'bg-gradient-to-br from-blue-50/90 to-blue-100/30 border-blue-300 ring-1 ring-blue-200 shadow-xs',
-      labelColor: 'text-blue-800 font-bold',
+      badgeBg: 'bg-[#FFF1EE] text-[#0B4670] border-[#FC6246]/40',
+      cardBg: 'bg-gradient-to-br from-blue-50/90 to-blue-100/30 border-[#FC6246]/40 ring-1 ring-blue-200 shadow-xs',
+      labelColor: 'text-[#0B4670] font-bold',
       valueColor: 'text-blue-950 font-extrabold font-mono text-sm',
     };
   }
@@ -565,7 +565,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
       return [
         {
           title: 'Información General y Solicitante',
-          icon: <User size={15} className="text-blue-500" />,
+          icon: <User size={15} className="text-[#FC6246]" />,
           etapaKey: null as string | null,
           fields: [
             { label: 'ID Demanda', value: String(t.id).padStart(4, '0') },
@@ -623,7 +623,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
       {
         etapaKey: 'registro',
         title: '1 · Registro de la Iniciativa',
-        icon: <ClipboardList size={15} className="text-blue-500" />,
+        icon: <ClipboardList size={15} className="text-[#FC6246]" />,
         fields: [
           { label: 'ID Iniciativa', value: String(t.id).padStart(4, '0') },
           { label: 'Fecha de Registro', value: fmtDateTime(t.fecha_registro) },
@@ -823,7 +823,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
       {/* Cabecera del detalle */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div className="flex items-start gap-3">
-          <div className="bg-blue-600 text-white font-mono text-xs font-bold px-2.5 py-1 rounded-lg shadow-xs shrink-0 mt-0.5">
+          <div className="bg-[#FC6246] text-white font-mono text-xs font-bold px-2.5 py-1 rounded-lg shadow-xs shrink-0 mt-0.5">
             ID: {String(t.id).padStart(4, '0')}
           </div>
           <div>
@@ -865,7 +865,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
           {!isModal && onOpenModal && (
             <button
               onClick={onOpenModal}
-              className="text-xs px-3 py-1.5 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-blue-700 font-semibold rounded-lg flex items-center gap-1.5 shadow-2xs transition-all active:scale-95"
+              className="text-xs px-3 py-1.5 bg-[#FFF1EE] border border-[#FC6246]/30 hover:bg-[#FFF1EE] text-[#FC6246] font-semibold rounded-lg flex items-center gap-1.5 shadow-2xs transition-all active:scale-95"
               title="Abrir en pantalla completa / Modal"
             >
               <Maximize2 size={14} />
@@ -910,7 +910,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                           isDone
                             ? 'bg-emerald-500 text-white'
                             : isCurrent
-                            ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-200 scale-110'
+                            ? 'bg-[#FC6246] text-white shadow-sm ring-2 ring-blue-200 scale-110'
                             : isLateralStage
                             ? 'bg-slate-100 text-slate-300'
                             : 'bg-slate-200 text-slate-400'
@@ -921,7 +921,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                       <span
                         className={`mt-0.5 text-[9px] font-semibold whitespace-nowrap ${
                           isCurrent
-                            ? 'text-blue-600'
+                            ? 'text-[#FC6246]'
                             : isDone
                             ? 'text-emerald-600'
                             : 'text-slate-400'
@@ -976,10 +976,10 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
             </div>
 
             {/* Costo Soles */}
-            <div className="bg-white/95 p-2 rounded-lg border border-blue-200 shadow-2xs flex flex-col justify-between">
+            <div className="bg-white/95 p-2 rounded-lg border border-[#FC6246]/30 shadow-2xs flex flex-col justify-between">
               <div className="flex items-center justify-between text-[9px] font-bold text-slate-500 uppercase">
                 <span>Costo Soles</span>
-                <span className="text-[8px] font-bold px-1 rounded bg-blue-100 text-blue-800 border border-blue-200">PEN</span>
+                <span className="text-[8px] font-bold px-1 rounded bg-[#FFF1EE] text-[#0B4670] border border-[#FC6246]/30">PEN</span>
               </div>
               <div className="text-xs font-extrabold font-mono text-blue-950 mt-1">
                 {fmtMoney(t.costo_soles) ?? <span className="text-slate-300 font-normal italic font-sans">—</span>}
@@ -1069,7 +1069,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
             onClick={() => setActiveTab('secciones')}
             className={`text-xs px-3.5 py-1.5 rounded-md font-semibold transition-all flex items-center gap-1.5 ${
               activeTab === 'secciones'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[#FC6246] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -1080,7 +1080,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
             onClick={() => setActiveTab('todos')}
             className={`text-xs px-3.5 py-1.5 rounded-md font-semibold transition-all flex items-center gap-1.5 ${
               activeTab === 'todos'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[#FC6246] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -1097,7 +1097,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
             placeholder="Filtrar campos o valores…"
             value={fieldSearch}
             onChange={e => setFieldSearch(e.target.value)}
-            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-slate-700"
+            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FC6246]/20 focus:border-[#FC6246] text-slate-700"
           />
           {fieldSearch && (
             <button
@@ -1173,7 +1173,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                   }`}>
                     <ChevronRight size={13} />
                   </div>
-                  <ClipboardList size={13} className="text-blue-500" />
+                  <ClipboardList size={13} className="text-[#FC6246]" />
                   <span className="text-[10px] font-bold uppercase tracking-wide text-slate-600 group-hover:text-slate-800 flex-1">
                     1 · Registro de la Iniciativa (Datos Generales & Clasificación)
                   </span>
@@ -1248,7 +1248,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                     {validFields.length} campos
                   </span>
                   {isCurrentStage && (
-                    <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap">
+                    <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-[#FFF1EE] text-[#FC6246] whitespace-nowrap">
                       ◉ EN CURSO
                     </span>
                   )}
@@ -1343,7 +1343,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                     key={sec.title}
                     className={`bg-white rounded-xl border shadow-2xs overflow-hidden transition-all ${
                       isCurrentStage
-                        ? 'border-blue-300 ring-2 ring-blue-100 shadow-blue-100/60'
+                        ? 'border-[#FC6246]/40 ring-2 ring-blue-100 shadow-blue-100/60'
                         : isCompletedStage || isRegistroSection
                         ? 'border-emerald-200/70'
                         : 'border-slate-200/80'
@@ -1354,14 +1354,14 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                       onClick={toggle}
                       className={`w-full flex items-center gap-1.5 px-3 py-2 text-left transition-colors group ${
                         isCurrentStage
-                          ? 'hover:bg-blue-50/40 bg-blue-50/20'
+                          ? 'hover:bg-[#FFF1EE]/40 bg-[#FFF1EE]/20'
                           : 'hover:bg-slate-50'
                       }`}
                     >
                       <div className={`transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-90' : ''
                       } ${
-                        isCurrentStage ? 'text-blue-500' : 'text-slate-400 group-hover:text-slate-600'
+                        isCurrentStage ? 'text-[#FC6246]' : 'text-slate-400 group-hover:text-slate-600'
                       }`}>
                         <ChevronRight size={12} />
                       </div>
@@ -1375,7 +1375,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                       </span>
                       {/* Badge de estado */}
                       {isCurrentStage && (
-                        <span className="text-[8px] font-bold px-1 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap shrink-0">
+                        <span className="text-[8px] font-bold px-1 py-0.5 rounded-full bg-[#FFF1EE] text-[#FC6246] whitespace-nowrap shrink-0">
                           ◉ EN CURSO
                         </span>
                       )}
@@ -1448,7 +1448,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
               Mostrando {filteredRawEntries.length} de {allRawEntries.length} campos del registro
             </span>
             {fieldSearch && (
-              <span className="text-blue-600 font-medium">
+              <span className="text-[#FC6246] font-medium">
                 Filtrado por: "{fieldSearch}"
               </span>
             )}
@@ -1484,7 +1484,7 @@ export function IniciativaDetail({ t, mode = 'demanda', onOpenModal, isModal = f
                       <td className="px-3 py-2.5 text-center align-top">
                         <button
                           onClick={() => handleCopyField(key, value)}
-                          className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                          className="p-1 rounded text-slate-400 hover:text-[#FC6246] hover:bg-[#FFF1EE] transition-colors"
                           title="Copiar valor"
                         >
                           {isCopied ? (
@@ -1551,7 +1551,7 @@ export function IniciativaDetailModal({ iniciativa, onClose, mode = 'demanda' }:
         {/* Cabecera del modal */}
         <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/70">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#FC6246] text-white flex items-center justify-center font-bold text-xs shadow-xs">
               TI
             </div>
             <div>
@@ -1634,14 +1634,14 @@ function StageDateCell({
   }
 
   const borderBg = {
-    blue: 'border-blue-100 bg-blue-50/50',
+    blue: 'border-blue-100 bg-[#FFF1EE]/60',
     purple: 'border-purple-100 bg-purple-50/50',
     amber: 'border-amber-100 bg-amber-50/50',
     emerald: 'border-emerald-100 bg-emerald-50/50',
   }[accent];
 
   const tagColor = {
-    blue: 'text-blue-700 font-bold',
+    blue: 'text-[#FC6246] font-bold',
     purple: 'text-purple-700 font-bold',
     amber: 'text-amber-800 font-bold',
     emerald: 'text-emerald-800 font-bold',
@@ -2265,9 +2265,9 @@ export function DataTable({
       );
     }
     return sortConfig.direction === 'asc' ? (
-      <ArrowUp size={13} className="inline-block ml-1 text-blue-600 font-bold" />
+      <ArrowUp size={13} className="inline-block ml-1 text-[#FC6246] font-bold" />
     ) : (
-      <ArrowDown size={13} className="inline-block ml-1 text-blue-600 font-bold" />
+      <ArrowDown size={13} className="inline-block ml-1 text-[#FC6246] font-bold" />
     );
   };
 
@@ -2313,7 +2313,7 @@ export function DataTable({
           <div className="flex items-center gap-2">
             <h3 className="font-semibold text-gray-800">Detalle de Iniciativas</h3>
             {showOnlySelected && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold bg-blue-100 text-blue-700 rounded-full border border-blue-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold bg-[#FFF1EE] text-[#FC6246] rounded-full border border-[#FC6246]/30">
                 <CheckSquare size={11} />
                 Vista solo seleccionados
               </span>
@@ -2322,7 +2322,7 @@ export function DataTable({
           <p className="text-xs text-gray-400 mt-0.5">
             {baseIniciativas.length} resultado{baseIniciativas.length !== 1 ? 's' : ''}
             {!showOnlySelected && selectedIds.size > 0 && (
-              <span className="text-blue-600 font-semibold ml-1">· {selectedIds.size} seleccionada{selectedIds.size !== 1 ? 's' : ''}</span>
+              <span className="text-[#FC6246] font-semibold ml-1">· {selectedIds.size} seleccionada{selectedIds.size !== 1 ? 's' : ''}</span>
             )}
             {totalPages > 1 && ` · Página ${page} de ${totalPages}`}
           </p>
@@ -2392,7 +2392,7 @@ export function DataTable({
               <button
                 type="button"
                 onClick={() => setSortConfig(prev => prev ? { ...prev, direction: prev.direction === 'asc' ? 'desc' : 'asc' } : null)}
-                className="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 font-mono text-[10px] font-bold transition-colors cursor-pointer border border-blue-200"
+                className="px-1.5 py-0.5 rounded bg-[#FFF1EE] hover:bg-[#FFF1EE] text-[#FC6246] font-mono text-[10px] font-bold transition-colors cursor-pointer border border-[#FC6246]/30"
                 title={`Cambiar dirección a ${sortConfig.direction === 'asc' ? 'Descendente' : 'Ascendente'}`}
               >
                 {sortConfig.direction === 'asc' ? '↑ ASC' : '↓ DESC'}
@@ -2422,12 +2422,12 @@ export function DataTable({
                 }}
                 className={`text-xs px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 font-medium transition-all cursor-pointer shadow-2xs ${
                   showOnlySelected
-                    ? 'bg-blue-50 border-blue-300 text-blue-700 font-semibold ring-1 ring-blue-300'
-                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-600 hover:border-blue-200'
+                    ? 'bg-[#FFF1EE] border-[#FC6246]/40 text-[#FC6246] font-semibold ring-1 ring-blue-300'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-[#FC6246] hover:border-[#FC6246]/30'
                 }`}
                 title={showOnlySelected ? 'Volver a ver resultados filtrados' : 'Filtrar la tabla para mostrar únicamente las iniciativas seleccionadas'}
               >
-                <CheckSquare size={13} className={showOnlySelected ? 'text-blue-600' : 'text-slate-500'} />
+                <CheckSquare size={13} className={showOnlySelected ? 'text-[#FC6246]' : 'text-slate-500'} />
                 <span>{showOnlySelected ? 'Ver con filtros' : `Ver seleccionados (${selectedIds.size})`}</span>
               </button>
 
@@ -2446,7 +2446,7 @@ export function DataTable({
               <button
                 type="button"
                 onClick={handleSendEmail}
-                className="text-xs px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white shadow-xs rounded-lg flex items-center gap-1.5 font-semibold transition-all active:scale-95 cursor-pointer"
+                className="text-xs px-3 py-1.5 bg-[#FC6246] hover:bg-[#e04d33] text-white shadow-xs rounded-lg flex items-center gap-1.5 font-semibold transition-all active:scale-95 cursor-pointer"
                 title="Copiar tabla al portapapeles y generar archivo .eml con las iniciativas seleccionadas"
               >
                 <Mail size={14} />
@@ -2462,12 +2462,12 @@ export function DataTable({
               onClick={() => setShowColumnPicker(prev => !prev)}
               className={`text-xs px-2.5 py-1.5 rounded-lg border shadow-2xs flex items-center gap-1.5 font-medium transition-colors cursor-pointer ${
                 hiddenColumnIds.size > 0
-                  ? 'bg-blue-50 border-blue-200 text-blue-700 font-semibold'
+                  ? 'bg-[#FFF1EE] border-[#FC6246]/30 text-[#FC6246] font-semibold'
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
               title="Ocultar / Mostrar columnas"
             >
-              <Columns3 size={13} className={hiddenColumnIds.size > 0 ? 'text-blue-600' : 'text-slate-400'} />
+              <Columns3 size={13} className={hiddenColumnIds.size > 0 ? 'text-[#FC6246]' : 'text-slate-400'} />
               <span>Columnas</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 font-mono">
                 {COLUMNS.length - hiddenColumnIds.size}/{COLUMNS.length}
@@ -2485,7 +2485,7 @@ export function DataTable({
                       <button
                         type="button"
                         onClick={showAllColumns}
-                        className="text-[11px] text-blue-600 hover:underline font-semibold cursor-pointer"
+                        className="text-[11px] text-[#FC6246] hover:underline font-semibold cursor-pointer"
                       >
                         Mostrar todas
                       </button>
@@ -2504,7 +2504,7 @@ export function DataTable({
                               type="checkbox"
                               checked={isVisible}
                               onChange={() => toggleColumnVisibility(col.id)}
-                              className="w-3.5 h-3.5 accent-blue-600 rounded cursor-pointer"
+                              className="w-3.5 h-3.5 accent-[#FC6246] rounded cursor-pointer"
                             />
                             <span className={isVisible ? 'font-medium text-slate-800' : 'text-slate-400 line-through'}>
                               {col.label}
@@ -2544,9 +2544,9 @@ export function DataTable({
 
       {/* Banner informativo cuando se visualizan solo seleccionados */}
       {showOnlySelected && (
-        <div className="mx-4 mt-3 mb-1 px-3.5 py-2 bg-blue-50/80 border border-blue-200 rounded-lg flex items-center justify-between text-xs text-blue-900 animate-in fade-in duration-150">
+        <div className="mx-4 mt-3 mb-1 px-3.5 py-2 bg-[#FFF1EE] border border-[#FC6246]/30 rounded-lg flex items-center justify-between text-xs text-[#0B4670] animate-in fade-in duration-150">
           <div className="flex items-center gap-2">
-            <CheckSquare size={14} className="text-blue-600 shrink-0" />
+            <CheckSquare size={14} className="text-[#FC6246] shrink-0" />
             <span>
               Estás viendo únicamente las <strong>{selectedIds.size}</strong> iniciativas seleccionadas (acumuladas entre tus filtros).
             </span>
@@ -2557,7 +2557,7 @@ export function DataTable({
               setShowOnlySelected(false);
               setPage(1);
             }}
-            className="text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline shrink-0 cursor-pointer ml-3"
+            className="text-xs font-semibold text-[#FC6246] hover:text-[#0B4670] hover:underline shrink-0 cursor-pointer ml-3"
           >
             Volver a la vista con filtros
           </button>
@@ -2585,7 +2585,7 @@ export function DataTable({
                   }}
                   checked={paginated.length > 0 && paginated.every(t => selectedIds.has(t.id))}
                   onChange={handleToggleSelectAll}
-                  className="w-3.5 h-3.5 accent-blue-600 rounded cursor-pointer"
+                  className="w-3.5 h-3.5 accent-[#FC6246] rounded cursor-pointer"
                   title={paginated.every(t => selectedIds.has(t.id)) ? "Deseleccionar los de esta página" : "Seleccionar todos los de esta página"}
                 />
               </th>
@@ -2610,7 +2610,7 @@ export function DataTable({
                           onClick={() => handleSort(col.subSort!.inicioKey)}
                           className={`px-1.5 py-0.5 rounded border transition-all flex items-center gap-0.5 cursor-pointer ${
                             sortConfig?.key === col.subSort!.inicioKey
-                              ? 'bg-blue-600 text-white border-blue-600 font-extrabold shadow-2xs'
+                              ? 'bg-[#FC6246] text-white border-[#FC6246] font-extrabold shadow-2xs'
                               : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400 hover:text-slate-900'
                           }`}
                           title={`Ordenar por Inicio (${col.label})`}
@@ -2627,7 +2627,7 @@ export function DataTable({
                           onClick={() => handleSort(col.subSort!.finKey)}
                           className={`px-1.5 py-0.5 rounded border transition-all flex items-center gap-0.5 cursor-pointer ${
                             sortConfig?.key === col.subSort!.finKey
-                              ? 'bg-blue-600 text-white border-blue-600 font-extrabold shadow-2xs'
+                              ? 'bg-[#FC6246] text-white border-[#FC6246] font-extrabold shadow-2xs'
                               : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400 hover:text-slate-900'
                           }`}
                           title={`Ordenar por Fin (${col.label})`}
@@ -2662,7 +2662,7 @@ export function DataTable({
                   <td className="px-3 py-2">
                     <button
                       onClick={() => setExpandedId(expandedId === t.id ? null : t.id)}
-                      className="text-gray-400 hover:text-blue-500 transition-colors"
+                      className="text-gray-400 hover:text-[#FC6246] transition-colors"
                       aria-label={expandedId === t.id ? 'Contraer' : 'Expandir'}
                     >
                       {expandedId === t.id ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
@@ -2672,7 +2672,7 @@ export function DataTable({
                   <td className="px-2 py-2 text-center">
                     <button
                       onClick={() => setModalIniciativa(t)}
-                      className="text-gray-400 hover:text-blue-600 hover:bg-blue-50 p-1 rounded transition-all"
+                      className="text-gray-400 hover:text-[#FC6246] hover:bg-[#FFF1EE] p-1 rounded transition-all"
                       title="Abrir detalle completo en pantalla modal"
                     >
                       <Eye size={14} />
@@ -2684,7 +2684,7 @@ export function DataTable({
                       type="checkbox"
                       checked={selectedIds.has(t.id)}
                       onChange={() => handleToggleSelectRow(t.id)}
-                      className="w-3.5 h-3.5 accent-blue-600 rounded cursor-pointer"
+                      className="w-3.5 h-3.5 accent-[#FC6246] rounded cursor-pointer"
                     />
                   </td>
                   {/* Celdas dinámicas */}
@@ -2743,7 +2743,7 @@ export function DataTable({
             >
               Anterior
             </button>
-            <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded border border-blue-200 font-semibold text-xs">
+            <span className="px-3 py-1 bg-[#FFF1EE] text-[#FC6246] rounded border border-[#FC6246]/30 font-semibold text-xs">
               {page}
             </span>
             <button

@@ -72,9 +72,9 @@ export function MultiSelectFilter({
           fontSize: 11.5,
           fontWeight: hasSelection ? 700 : 600,
           borderRadius: 7,
-          border: hasSelection ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-          background: hasSelection ? '#eff6ff' : '#ffffff',
-          color: hasSelection ? '#1d4ed8' : '#1e293b',
+          border: hasSelection ? '1px solid #FC6246' : '1px solid #C2D4E2',
+          background: hasSelection ? '#FFF1EE' : '#ffffff',
+          color: hasSelection ? '#0B4670' : '#0B4670',
           cursor: 'pointer',
           maxWidth: 230,
           whiteSpace: 'nowrap',
@@ -91,7 +91,7 @@ export function MultiSelectFilter({
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              color: '#3b82f6',
+              color: '#FC6246',
               cursor: 'pointer',
             }}
           >
@@ -101,7 +101,7 @@ export function MultiSelectFilter({
         <ChevronDown
           size={12}
           style={{
-            color: hasSelection ? '#1d4ed8' : '#64748b',
+            color: hasSelection ? '#FC6246' : '#3B5B75',
             transform: open ? 'rotate(180deg)' : 'none',
             transition: 'transform 0.15s',
           }}
@@ -117,17 +117,17 @@ export function MultiSelectFilter({
             minWidth: 230,
             maxWidth: 320,
             background: '#ffffff',
-            border: '1px solid #cbd5e1',
+            border: '1px solid #C2D4E2',
             borderRadius: 10,
-            boxShadow: '0 12px 28px rgba(15, 23, 42, 0.16)',
+            boxShadow: '0 12px 28px rgba(11, 70, 112, 0.16)',
             zIndex: 10050,
             overflow: 'hidden',
           }}
         >
           {options.length > 6 && (
-            <div style={{ padding: '8px 8px 4px', borderBottom: '1px solid #f1f5f9' }}>
+            <div style={{ padding: '8px 8px 4px', borderBottom: '1px solid #F3F7FA' }}>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Search size={12} style={{ position: 'absolute', left: 8, color: '#94a3b8', pointerEvents: 'none' }} />
+                <Search size={12} style={{ position: 'absolute', left: 8, color: '#7893A8', pointerEvents: 'none' }} />
                 <input
                   type="text"
                   value={search}
@@ -137,10 +137,10 @@ export function MultiSelectFilter({
                     width: '100%',
                     padding: '5px 8px 5px 25px',
                     fontSize: 11,
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid #DCE6EE',
                     borderRadius: 6,
                     outline: 'none',
-                    color: '#0f172a',
+                    color: '#0B4670',
                   }}
                 />
               </div>
@@ -152,22 +152,22 @@ export function MultiSelectFilter({
               display: 'flex',
               justifyContent: 'space-between',
               padding: '5px 10px',
-              borderBottom: '1px solid #f1f5f9',
-              background: '#f8fafc',
+              borderBottom: '1px solid #DCE6EE',
+              background: '#F3F7FA',
               fontSize: 10.5,
             }}
           >
             <button
               type="button"
               onClick={() => onChange(options)}
-              style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', color: '#FC6246', fontWeight: 700, cursor: 'pointer', padding: 0 }}
             >
               Todos ({options.length})
             </button>
             <button
               type="button"
               onClick={() => onChange([])}
-              style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', color: '#3B5B75', fontWeight: 600, cursor: 'pointer', padding: 0 }}
             >
               Limpiar
             </button>
@@ -175,7 +175,7 @@ export function MultiSelectFilter({
 
           <div style={{ maxHeight: 220, overflowY: 'auto', padding: '4px 0' }}>
             {filteredOpts.length === 0 ? (
-              <div style={{ padding: '10px 12px', fontSize: 11, color: '#94a3b8', textAlign: 'center' }}>
+              <div style={{ padding: '10px 12px', fontSize: 11, color: '#7893A8', textAlign: 'center' }}>
                 Sin coincidencias
               </div>
             ) : (
@@ -192,12 +192,12 @@ export function MultiSelectFilter({
                       padding: '6px 10px',
                       cursor: 'pointer',
                       fontSize: 11.5,
-                      color: checked ? '#1d4ed8' : '#1e293b',
+                      color: checked ? '#0B4670' : '#3B5B75',
                       fontWeight: checked ? 700 : 500,
-                      background: checked ? '#eff6ff' : 'transparent',
+                      background: checked ? '#FFF1EE' : 'transparent',
                     }}
                     onMouseOver={e => {
-                      if (!checked) e.currentTarget.style.background = '#f8fafc';
+                      if (!checked) e.currentTarget.style.background = '#F3F7FA';
                     }}
                     onMouseOut={e => {
                       if (!checked) e.currentTarget.style.background = 'transparent';
@@ -208,8 +208,8 @@ export function MultiSelectFilter({
                         width: 15,
                         height: 15,
                         borderRadius: 4,
-                        border: checked ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                        background: checked ? '#2563eb' : '#ffffff',
+                        border: checked ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                        background: checked ? '#FC6246' : '#ffffff',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',

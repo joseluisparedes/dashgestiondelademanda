@@ -7,23 +7,30 @@
 }
 
 
-/* ── Design tokens ──────────────────────────────────────────── */
+/* ── Design tokens (Paleta Corporativa Unificada) ────────────── */
 :root {
-  --bg:          #f7f8fc;
+  --bg:          #F3F7FA;
   --bg-card:     #FFFFFF;
   --bg-sidebar:  #FFFFFF;
-  --bg-header:   #FFFFFF;
-  --primary:     #EB5F46;
-  --primary-hov: #c94a32;
-  --primary-lt:  #fff0ed;
-  --text-1:      #1a1a2e;
-  --text-2:      #4a5568;
-  --text-3:      #9ca3af;
-  --border:      #e4e6ea;
-  --border-2:    #D7D9E8;
-  --shadow-sm:   0 1px 3px rgba(13,67,108,.05), 0 1px 2px rgba(13,67,108,.03);
-  --shadow-md:   0 4px 12px rgba(13,67,108,.08), 0 2px 6px rgba(13,67,108,.05);
-  --shadow-lg:   0 10px 30px rgba(13,67,108,.1);
+  --bg-header:   #0B4670;
+  --navy:        #0B4670;
+  --teal:        #07698E;
+  --aqua:        #00B8B2;
+  --coral:       #FC6246;
+  --primary:     #FC6246;
+  --primary-hov: #e04d33;
+  --primary-lt:  #FFF1EE;
+  --teal-lt:     #E6F3F7;
+  --aqua-lt:     #E5F8F7;
+  --navy-lt:     #E8F0F6;
+  --text-1:      #0B4670;
+  --text-2:      #3B5B75;
+  --text-3:      #7893A8;
+  --border:      #DCE6EE;
+  --border-2:    #C2D4E2;
+  --shadow-sm:   0 1px 3px rgba(11,70,112,.06), 0 1px 2px rgba(11,70,112,.04);
+  --shadow-md:   0 4px 12px rgba(11,70,112,.09), 0 2px 6px rgba(11,70,112,.05);
+  --shadow-lg:   0 10px 30px rgba(11,70,112,.12);
 }
 
 /* ── Base ───────────────────────────────────────────────────── */
@@ -41,7 +48,7 @@ body {
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+::-webkit-scrollbar-thumb:hover { background: var(--teal); }
 
 /* ── Date and Month input dark scheme fix ────────────────────── */
 input[type="date"], input[type="month"] { color-scheme: light; }
@@ -74,8 +81,8 @@ input[type="date"], input[type="month"] { color-scheme: light; }
   border-color: var(--border-2) !important;
 }
 .from-\[\#4F5AF5\/10\] {
-  --tw-gradient-from: rgba(235, 95, 70, 0.1) !important;
-  --tw-gradient-stops: rgba(235, 95, 70, 0.1), var(--tw-gradient-to, rgba(235, 95, 70, 0)) !important;
+  --tw-gradient-from: rgba(252, 98, 70, 0.12) !important;
+  --tw-gradient-stops: rgba(252, 98, 70, 0.12), var(--tw-gradient-to, rgba(252, 98, 70, 0)) !important;
 }
 
 /* Override standard indigo classes if any remain */
@@ -107,7 +114,7 @@ input[type="date"], input[type="month"] { color-scheme: light; }
 .corp-header-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--navy, #0D436C) 100%) !important;
+  background: linear-gradient(135deg, #FC6246 0%, #07698E 65%, #0B4670 100%) !important;
   overflow: hidden;
   z-index: 0;
 }
@@ -118,7 +125,7 @@ input[type="date"], input[type="month"] { color-scheme: light; }
   right: -60px;
   width: 280px;
   height: 280px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(0, 184, 178, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -129,7 +136,7 @@ input[type="date"], input[type="month"] { color-scheme: light; }
   left: 30%;
   width: 200px;
   height: 200px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(252, 98, 70, 0.08);
   border-radius: 50%;
   pointer-events: none;
 }

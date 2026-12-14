@@ -44,8 +44,8 @@ function optionLabel(opt: string): string {
 /** Retorna el estilo de chip para una opción. */
 function chipStyle(opt: string): string {
   return opt === EMPTY_SENTINEL
-    ? 'bg-amber-50 text-amber-700 border border-amber-200'
-    : 'bg-blue-50 text-blue-700 border border-blue-200';
+    ? 'bg-[#FFF1EE] text-[#FC6246] border border-[#FC6246]/30'
+    : 'bg-[#FFF1EE] text-[#FC6246] border border-[#FC6246]/30';
 }
 
 // ---------------------------------------------------------------------------
@@ -122,7 +122,7 @@ function MultiSelect({ label, field, options, filters, setFilters, mode = 'deman
             availableCount === 0
               ? 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed'
               : hasSelection
-              ? 'border-blue-400 bg-blue-50 text-blue-700 font-semibold shadow-xs'
+              ? 'border-[#FC6246] bg-[#FFF1EE] text-[#FC6246] font-semibold shadow-xs'
               : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
           }`}
         >
@@ -138,7 +138,7 @@ function MultiSelect({ label, field, options, filters, setFilters, mode = 'deman
           {availableCount > 0 && (
             <ChevronDown
               size={12}
-              className={`flex-shrink-0 text-slate-400 transition-transform duration-150 ${open ? 'rotate-180 text-blue-500' : ''}`}
+              className={`flex-shrink-0 text-slate-400 transition-transform duration-150 ${open ? 'rotate-180 text-[#FC6246]' : ''}`}
             />
           )}
         </button>
@@ -161,7 +161,7 @@ function MultiSelect({ label, field, options, filters, setFilters, mode = 'deman
                   opt === EMPTY_SENTINEL
                     ? 'text-amber-700 italic border-t border-slate-100 bg-amber-50/40'
                     : selected.includes(opt)
-                    ? 'text-blue-700 bg-blue-50/50 font-semibold'
+                    ? 'text-[#FC6246] bg-[#FFF1EE]/60 font-semibold'
                     : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -169,7 +169,7 @@ function MultiSelect({ label, field, options, filters, setFilters, mode = 'deman
                   type="checkbox"
                   checked={selected.includes(opt)}
                   onChange={() => toggleOption(opt)}
-                  className={`w-3 h-3 flex-shrink-0 rounded ${opt === EMPTY_SENTINEL ? 'accent-amber-500' : 'accent-blue-600'}`}
+                  className={`w-3 h-3 flex-shrink-0 rounded ${opt === EMPTY_SENTINEL ? 'accent-amber-500' : 'accent-[#FC6246]'}`}
                 />
                 <span className="leading-tight truncate">{getLabel(opt)}</span>
               </label>
@@ -310,20 +310,20 @@ function MonthMultiSelect({
         onClick={() => setOpen(prev => !prev)}
         className={`w-full flex items-center justify-between gap-1 px-2 py-1 rounded-md border text-left transition-all cursor-pointer select-none text-[11px] font-semibold ${
           selected.length > 0
-            ? 'bg-blue-50/95 border-blue-400 text-blue-800 shadow-2xs'
+            ? 'bg-[#FFF1EE] border-[#FC6246] text-[#0B4670] shadow-2xs'
             : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
         }`}
         title={selected.length > 0 ? selected.join(', ') : 'Filtrar por uno o varios meses'}
       >
         <div className="flex items-center gap-1.5 min-w-0 truncate">
-          <Calendar size={12} className={selected.length > 0 ? 'text-blue-600' : 'text-slate-400'} />
+          <Calendar size={12} className={selected.length > 0 ? 'text-[#FC6246]' : 'text-slate-400'} />
           <span className="truncate">{displayLabel}</span>
         </div>
         <div className="flex items-center gap-0.5 shrink-0">
           {selected.length > 0 && (
             <span
               onClick={clearMonths}
-              className="p-0.5 rounded hover:bg-blue-200 text-blue-700 hover:text-blue-900 cursor-pointer inline-flex items-center"
+              className="p-0.5 rounded hover:bg-[#C2D4E2] text-[#FC6246] hover:text-[#0B4670] cursor-pointer inline-flex items-center"
               title="Limpiar meses"
             >
               <X size={11} />
@@ -331,7 +331,7 @@ function MonthMultiSelect({
           )}
           <ChevronDown
             size={12}
-            className={`text-slate-400 transition-transform duration-150 ${open ? 'rotate-180 text-blue-600' : ''}`}
+            className={`text-slate-400 transition-transform duration-150 ${open ? 'rotate-180 text-[#FC6246]' : ''}`}
           />
         </div>
       </button>
@@ -352,7 +352,7 @@ function MonthMultiSelect({
                   onClick={() => setActiveYear(yr)}
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-md transition-all cursor-pointer ${
                     activeYear === yr
-                      ? 'bg-white text-blue-700 shadow-2xs'
+                      ? 'bg-white text-[#FC6246] shadow-2xs'
                       : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
@@ -383,8 +383,8 @@ function MonthMultiSelect({
                   onClick={() => toggleMonth(ym)}
                   className={`py-1.5 rounded-lg text-[10px] font-bold text-center transition-all cursor-pointer select-none ${
                     isSelected
-                      ? 'bg-blue-600 text-white shadow-xs scale-102 font-extrabold'
-                      : 'bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/60'
+                      ? 'bg-[#FC6246] text-white shadow-xs scale-102 font-extrabold'
+                      : 'bg-slate-50 text-slate-700 hover:bg-[#FFF1EE] hover:text-[#FC6246] border border-slate-200/60'
                   }`}
                   title={`${MONTH_NAMES_FULL[m.val]} ${activeYear}`}
                 >
@@ -402,7 +402,7 @@ function MonthMultiSelect({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-[10px] px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-bold transition-colors cursor-pointer shadow-xs"
+              className="text-[10px] px-3 py-1 rounded-md bg-[#FC6246] hover:bg-[#e04d33] text-white font-bold transition-colors cursor-pointer shadow-xs"
             >
               Listo
             </button>
@@ -556,25 +556,25 @@ function StageDateCard({
 
   const accentStyles = {
     blue: {
-      card: 'border-blue-200/80 bg-blue-50/15 hover:border-blue-300',
-      badge: 'bg-blue-100 text-blue-800 border-blue-200',
-      dot: 'bg-blue-500',
-      title: 'text-blue-900',
-      focus: 'focus:border-blue-400 focus:ring-blue-400/20',
+      card: 'border-[#FC6246]/30 bg-[#FFF1EE]/20 hover:border-[#FC6246]/50',
+      badge: 'bg-[#FFF1EE] text-[#FC6246] border-[#FC6246]/30',
+      dot: 'bg-[#FC6246]',
+      title: 'text-[#0B4670]',
+      focus: 'focus:border-[#FC6246] focus:ring-[#FC6246]/20',
     },
     purple: {
-      card: 'border-purple-200/80 bg-purple-50/15 hover:border-purple-300',
-      badge: 'bg-purple-100 text-purple-800 border-purple-200',
-      dot: 'bg-purple-500',
-      title: 'text-purple-900',
-      focus: 'focus:border-purple-400 focus:ring-purple-400/20',
+      card: 'border-[#0B4670]/30 bg-[#E8F0F6]/20 hover:border-[#0B4670]/50',
+      badge: 'bg-[#E8F0F6] text-[#0B4670] border-[#0B4670]/30',
+      dot: 'bg-[#0B4670]',
+      title: 'text-[#0B4670]',
+      focus: 'focus:border-[#0B4670] focus:ring-[#0B4670]/20',
     },
     amber: {
-      card: 'border-amber-200/80 bg-amber-50/15 hover:border-amber-300',
-      badge: 'bg-amber-100 text-amber-800 border-amber-200',
-      dot: 'bg-amber-500',
-      title: 'text-amber-900',
-      focus: 'focus:border-amber-400 focus:ring-amber-400/20',
+      card: 'border-[#00B8B2]/35 bg-[#E5F8F7]/20 hover:border-[#00B8B2]/60',
+      badge: 'bg-[#E5F8F7] text-[#007E7A] border-[#00B8B2]/30',
+      dot: 'bg-[#00B8B2]',
+      title: 'text-[#0B4670]',
+      focus: 'focus:border-[#00B8B2] focus:ring-[#00B8B2]/20',
     },
   }[accent];
 
@@ -616,8 +616,8 @@ function StageDateCard({
           filters={filters}
           setFilters={setFilters}
           accentStyles={accentStyles}
-          borderColor="border-blue-300"
-          bgColor="bg-blue-50/50"
+          borderColor="border-[#FC6246]/40"
+          bgColor="bg-[#FFF1EE]/60"
         />
         <DateRangeBlock
           label="Fecha Fin"
@@ -672,21 +672,21 @@ function ToggleFilter({
       label: 'SI',
       activeStyle:
         siColor === 'red'
-          ? 'bg-red-500 border-red-600 text-white shadow-xs'
-          : 'bg-emerald-600 border-emerald-700 text-white shadow-xs',
-      baseStyle: 'bg-white border-slate-200 text-slate-700',
+          ? 'bg-[#FC6246] border-[#FC6246] text-white shadow-xs'
+          : 'bg-[#00B8B2] border-[#00B8B2] text-white shadow-xs',
+      baseStyle: 'bg-white border-[#DCE6EE] text-[#3B5B75]',
     },
     {
       val: 'NO',
       label: 'NO',
-      activeStyle: 'bg-slate-200 border-slate-400 text-slate-800',
-      baseStyle: 'bg-white border-slate-200 text-slate-500',
+      activeStyle: 'bg-[#0B4670] border-[#0B4670] text-white',
+      baseStyle: 'bg-white border-[#DCE6EE] text-[#7893A8]',
     },
     {
       val: EMPTY_SENTINEL,
       label: '—',
-      activeStyle: 'bg-amber-100 border-amber-400 text-amber-800',
-      baseStyle: 'bg-white border-slate-200 text-slate-400',
+      activeStyle: 'bg-[#FFF1EE] border-[#FC6246] text-[#FC6246]',
+      baseStyle: 'bg-white border-[#DCE6EE] text-[#7893A8]',
     },
   ];
 
@@ -832,14 +832,14 @@ export function Filters({ filters, setFilters, options, onPendientesBPs, mode = 
       {/* Cabecera Principal */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+          <div className="w-8 h-8 rounded-lg bg-[#FFF1EE] border border-blue-100 flex items-center justify-center text-[#FC6246]">
             <SlidersHorizontal size={16} />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-slate-800">Filtros de Búsqueda y Análisis</span>
               {totalActive > 0 && (
-                <span className="bg-blue-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full leading-none shadow-xs">
+                <span className="bg-[#FC6246] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full leading-none shadow-xs">
                   {totalActive} activo{totalActive !== 1 ? 's' : ''}
                 </span>
               )}
@@ -891,7 +891,7 @@ export function Filters({ filters, setFilters, options, onPendientesBPs, mode = 
           value={isIdsFilter ? '📍 Alertas vigentes del BP TI' : localSearch}
           onChange={e => setLocalSearch(e.target.value)}
           onKeyDown={handleSearchKeyDown}
-          className={`w-full pl-10 pr-10 py-2.5 border rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all placeholder-slate-400 text-slate-800 ${
+          className={`w-full pl-10 pr-10 py-2.5 border rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-4 focus:ring-[#FC6246]/10 focus:border-[#FC6246] transition-all placeholder-slate-400 text-slate-800 ${
             isIdsFilter
               ? 'bg-rose-50/80 border-rose-300 text-rose-800 font-semibold cursor-default'
               : 'bg-slate-50/60 border-slate-200 hover:border-slate-300 focus:bg-white'
@@ -922,14 +922,14 @@ export function Filters({ filters, setFilters, options, onPendientesBPs, mode = 
           aria-expanded={openSections.sec1}
         >
           <div className="flex items-center gap-2">
-            <Building2 size={15} className="text-blue-600" />
+            <Building2 size={15} className="text-[#FC6246]" />
             <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
               1. Organización y Responsables
             </span>
           </div>
           <div className="flex items-center gap-2">
             {countOrg > 0 && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF1EE] text-[#FC6246]">
                 {countOrg} activo{countOrg !== 1 ? 's' : ''}
               </span>
             )}

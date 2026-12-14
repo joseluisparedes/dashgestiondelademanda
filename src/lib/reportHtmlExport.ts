@@ -100,14 +100,14 @@ function buildHtmlShell(opts: {
   <title>${escapeHtml(opts.title)}</title>
   <style>
     :root {
-      --orange: #EB5F46;
-      --navy: #0D436C;
-      --blue-mid: #007FB1;
+      --orange: #FC6246;
+      --navy: #0B4670;
+      --blue-mid: #07698E;
       --teal: #00B8B2;
-      --bg: #f7f8fc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
+      --bg: #F3F7FA;
+      --border: #DCE6EE;
+      --text: #0B4670;
+      --text-muted: #7893A8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -119,7 +119,7 @@ function buildHtmlShell(opts: {
     .sticky-header {
       position: sticky; top: 0; z-index: 100;
       background: linear-gradient(135deg, var(--orange) 0%, var(--navy) 100%);
-      box-shadow: 0 4px 20px rgba(13,67,108,.25);
+      box-shadow: 0 4px 20px rgba(11,70,112,.22);
     }
     .header-inner {
       display: flex; align-items: center; justify-content: space-between;
@@ -129,53 +129,53 @@ function buildHtmlShell(opts: {
     .main-content { padding: 20px 24px 36px; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     .card {
       background: #ffffff;
-      border: 1px solid #D7D9E8;
+      border: 1px solid #DCE6EE;
       border-radius: 14px;
       padding: 18px 20px;
-      box-shadow: 0 2px 10px rgba(13,67,108,.05);
+      box-shadow: 0 2px 10px rgba(11,70,112,.06);
     }
-    .section-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .section-title { font-size: 13px; font-weight: 800; color: #0B4670; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .kpi-card {
-      border-radius: 12px; padding: 14px 16px; border: 1.5px solid #e2e8f0; background: #fff;
+      border-radius: 12px; padding: 14px 16px; border: 1.5px solid #DCE6EE; background: #fff;
       display: flex; flex-direction: column; gap: 4px;
     }
-    .kpi-label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-label { font-size: 11px; font-weight: 700; color: #3B5B75; text-transform: uppercase; letter-spacing: .04em; }
     .kpi-value { font-size: 26px; font-weight: 900; line-height: 1.1; }
-    .kpi-sub { font-size: 11px; color: #64748b; font-weight: 500; }
+    .kpi-sub { font-size: 11px; color: #7893A8; font-weight: 500; }
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pill {
       font-family: inherit; font-size: 11px; font-weight: 700;
-      padding: 5px 12px; border-radius: 20px; border: 1px solid #cbd5e1;
-      background: #f8fafc; color: #475569; cursor: pointer; transition: all .15s;
+      padding: 5px 12px; border-radius: 20px; border: 1px solid #C2D4E2;
+      background: #F3F7FA; color: #3B5B75; cursor: pointer; transition: all .15s;
     }
-    .pill:hover { border-color: #94a3b8; }
-    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .pill:hover { border-color: #FC6246; color: #FC6246; }
+    .pill.active { background: #FC6246; color: #fff; border-color: #FC6246; }
     .search-input {
       font-family: inherit; font-size: 12px; padding: 6px 12px; border-radius: 8px;
-      border: 1px solid #cbd5e1; min-width: 240px; outline: none;
+      border: 1px solid #C2D4E2; min-width: 240px; outline: none;
     }
-    .search-input:focus { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2,132,199,.15); }
-    .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .search-input:focus { border-color: #FC6246; box-shadow: 0 0 0 2px rgba(252,98,70,.18); }
+    .table-wrap { overflow-x: auto; border: 1px solid #DCE6EE; border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th {
-      background: #f8fafc; padding: 9px 12px; text-align: left;
-      font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase;
-      letter-spacing: .04em; border-bottom: 2px solid #e2e8f0; white-space: nowrap;
+      background: #F3F7FA; padding: 9px 12px; text-align: left;
+      font-size: 10px; font-weight: 800; color: #7893A8; text-transform: uppercase;
+      letter-spacing: .04em; border-bottom: 2px solid #DCE6EE; white-space: nowrap;
     }
-    td { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    tbody tr:nth-child(even) { background: #fafafa; }
-    tbody tr:hover { background: #f0f9ff; }
-    tfoot td { background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1; }
+    td { padding: 8px 12px; border-bottom: 1px solid #F3F7FA; vertical-align: middle; }
+    tbody tr:nth-child(even) { background: #F3F7FA; }
+    tbody tr:hover { background: #F3F7FA; }
+    tfoot td { background: #F3F7FA; font-weight: 800; border-top: 2px solid #C2D4E2; }
     .badge {
       display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700;
       padding: 2px 9px; border-radius: 20px; white-space: nowrap;
     }
-    .bar-track { width: 100%; height: 10px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+    .bar-track { width: 100%; height: 10px; background: #F3F7FA; border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 99px; }
     .page-footer {
-      padding: 16px 22px; background: #fff; border: 1px solid #D7D9E8; border-radius: 12px;
+      padding: 16px 22px; background: #fff; border: 1px solid #DCE6EE; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
     }
     .footer-text { font-size: 11px; color: var(--text-muted); }
@@ -207,7 +207,7 @@ function buildHtmlShell(opts: {
   </header>
 
   <main class="main-content">
-    <div class="card" style="padding:10px 16px;font-size:11px;color:#475569;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <div class="card" style="padding:10px 16px;font-size:11px;color:#3B5B75;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <span><strong>Filtros aplicados:</strong> ${escapeHtml(opts.filterSummary || 'Ninguno (todos los registros)')}</span>
     </div>
     ${opts.bodyHtml}
@@ -246,9 +246,9 @@ function buildEstimacionBadges(items: OutOfDateExportItem[]): BadgePill[] {
   });
 
   const pills: BadgePill[] = [];
-  if (vencidas > 0) pills.push({ label: `${vencidas} vencida${vencidas > 1 ? 's' : ''}`, bg: '#fee2e2', border: '#fca5a5', color: '#991b1b', dotColor: '#ef4444' });
-  if (enSLA > 0) pills.push({ label: `${enSLA} en SLA`, bg: '#dcfce7', border: '#86efac', color: '#166534', dotColor: '#10b981' });
-  if (fueraSLA > 0) pills.push({ label: `${fueraSLA} fuera SLA`, bg: '#ffedd5', border: '#fed7aa', color: '#9a3412', dotColor: '#f97316' });
+  if (vencidas > 0) pills.push({ label: `${vencidas} vencida${vencidas > 1 ? 's' : ''}`, bg: '#FFEAE6', border: '#fca5a5', color: '#991b1b', dotColor: '#FC6246' });
+  if (enSLA > 0) pills.push({ label: `${enSLA} en SLA`, bg: '#E5F8F7', border: '#00B8B2', color: '#007E7A', dotColor: '#00B8B2' });
+  if (fueraSLA > 0) pills.push({ label: `${fueraSLA} fuera SLA`, bg: '#FFF1EE', border: '#FC6246', color: '#C93B22', dotColor: '#FC6246' });
   if (sinAsig > 0 && sinFin > 0 && vencidas === 0 && enSLA === 0 && fueraSLA === 0) {
     pills.push({ label: `${items.length} sin fechas`, bg: '#fef9c3', border: '#fde047', color: '#854d0e', dotColor: '#eab308' });
   } else {
@@ -266,8 +266,8 @@ function buildReestimacionBadges(items: OutOfDateExportItem[]): BadgePill[] {
     else sinFin++;
   });
   const pills: BadgePill[] = [];
-  if (vencidas > 0) pills.push({ label: `${vencidas} vencida${vencidas > 1 ? 's' : ''}`, bg: '#fee2e2', border: '#fca5a5', color: '#991b1b', dotColor: '#ef4444' });
-  if (sinFin > 0) pills.push({ label: `${sinFin} sin fin`, bg: '#ffedd5', border: '#fdba74', color: '#9a3412', dotColor: '#f97316' });
+  if (vencidas > 0) pills.push({ label: `${vencidas} vencida${vencidas > 1 ? 's' : ''}`, bg: '#FFEAE6', border: '#fca5a5', color: '#991b1b', dotColor: '#FC6246' });
+  if (sinFin > 0) pills.push({ label: `${sinFin} sin fin`, bg: '#FFF1EE', border: '#FC6246', color: '#C93B22', dotColor: '#FC6246' });
   return pills;
 }
 
@@ -322,21 +322,21 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
            <span class="count-circle" style="background:#fef9c3;color:#a16207;border-color:#fde047;">${r.itemsEst.length}</span>
            ${renderPillListHtml(buildEstimacionBadges(r.itemsEst))}
          </div>`
-      : '<span style="color:#cbd5e1;font-weight:600;">—</span>';
+      : '<span style="color:#C2D4E2;font-weight:600;">—</span>';
 
     const reestCell = r.itemsReest.length > 0
       ? `<div class="cell-click" data-lider="${lidEsc}" data-cat="reestimacion" title="Ver detalle de Re-estimaciones">
-           <span class="count-circle" style="background:#f3e8ff;color:#6d28d9;border-color:#d8b4fe;">${r.itemsReest.length}</span>
+           <span class="count-circle" style="background:#FFF1EE;color:#0B4670;border-color:#FC6246;">${r.itemsReest.length}</span>
            ${renderPillListHtml(buildReestimacionBadges(r.itemsReest))}
          </div>`
-      : '<span style="color:#cbd5e1;font-weight:600;">—</span>';
+      : '<span style="color:#C2D4E2;font-weight:600;">—</span>';
 
     const planCell = r.itemsPlan.length > 0
       ? `<div class="cell-click" data-lider="${lidEsc}" data-cat="planificacion" title="Ver detalle de Planificación">
            <span class="count-circle" style="background:#ffe4e6;color:#be123c;border-color:#fda4af;">${r.itemsPlan.length}</span>
            ${renderPillListHtml([{ label: `${r.itemsPlan.length} sin fechas`, bg: '#ffe4e6', border: '#fda4af', color: '#9f1239', dotColor: '#f43f5e' }])}
          </div>`
-      : '<span style="color:#cbd5e1;font-weight:600;">—</span>';
+      : '<span style="color:#C2D4E2;font-weight:600;">—</span>';
 
     return `
       <tr>
@@ -348,8 +348,8 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
         <td style="text-align:center;">${planCell}</td>
         <td style="text-align:center;">
           <div class="cell-click" data-lider="${lidEsc}" data-cat="all" title="Ver todas las iniciativas de ${lidLabel}">
-            <div style="font-size:14px;font-weight:900;color:#0f172a;">${r.itemsAll.length}</div>
-            <span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:600;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;padding:1px 8px;border-radius:12px;">
+            <div style="font-size:14px;font-weight:900;color:#0B4670;">${r.itemsAll.length}</div>
+            <span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:600;color:#3B5B75;background:#F3F7FA;border:1px solid #DCE6EE;padding:1px 8px;border-radius:12px;">
               ${r.itemsAll.length} ${r.itemsAll.length === 1 ? 'iniciativa' : 'iniciativas'}
             </span>
           </div>
@@ -375,8 +375,8 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
       liderKey: normVal(i.lider_dominio),
       lider: displayLabel(i.lider_dominio),
       etapaLabel: etapa?.label ?? i.etapa_actual,
-      etapaColor: etapa?.color ?? '#64748b',
-      etapaBg: etapa?.bgColor ?? '#f1f5f9',
+      etapaColor: etapa?.color ?? '#7893A8',
+      etapaBg: etapa?.bgColor ?? '#F3F7FA',
       fAsig: fmtDateShort(i.fecha_asignacion),
       complejidad: i.complejidad || '—',
       fIniEst: fmtDateShort(i.fecha_inicio_estimacion),
@@ -398,18 +398,18 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
         border: 1.5px solid transparent;
       }
       .cell-click { cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; padding: 4px 6px; border-radius: 8px; transition: background .12s; }
-      .cell-click:hover { background: #f1f5f9; }
+      .cell-click:hover { background: #F3F7FA; }
       .lider-link {
         background: none; border: none; padding: 0; font-family: inherit;
-        font-size: 12px; font-weight: 700; color: #2563eb; cursor: pointer; text-align: left;
+        font-size: 12px; font-weight: 700; color: #FC6246; cursor: pointer; text-align: left;
       }
       .lider-link:hover { text-decoration: underline; }
       .btn-detail {
-        font-family: inherit; font-size: 11px; font-weight: 700; color: #2563eb;
-        background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 7px;
+        font-family: inherit; font-size: 11px; font-weight: 700; color: #07698E;
+        background: #E6F3F7; border: 1px solid #C2D4E2; border-radius: 7px;
         padding: 5px 12px; cursor: pointer; transition: all .15s; white-space: nowrap;
       }
-      .btn-detail:hover { background: #dbeafe; border-color: #93c5fd; }
+      .btn-detail:hover { background: #FFF1EE; border-color: #FC6246; color: #FC6246; }
       .modal-backdrop {
         position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 1000;
         display: none; align-items: center; justify-content: center; padding: 18px;
@@ -422,12 +422,12 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
         box-shadow: 0 24px 48px rgba(15,23,42,.25); overflow: hidden;
       }
       .modal-header {
-        padding: 16px 22px; border-bottom: 1px solid #e2e8f0;
+        padding: 16px 22px; border-bottom: 1px solid #DCE6EE;
         display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
         background: #fff;
       }
       .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: #fff; }
-      .modal-footer { padding: 12px 22px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; background: #f8fafc; }
+      .modal-footer { padding: 12px 22px; border-top: 1px solid #DCE6EE; display: flex; justify-content: flex-end; background: #F3F7FA; }
       .sec-header {
         padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
         display: flex; align-items: center; gap: 8px;
@@ -435,9 +435,9 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
     </style>
 
     <div class="kpi-grid">
-      <div class="kpi-card kpi-click" data-lider="__ALL__" data-cat="all" style="border-color:#cbd5e1;background:#f8fafc;">
+      <div class="kpi-card kpi-click" data-lider="__ALL__" data-cat="all" style="border-color:#C2D4E2;background:#F3F7FA;">
         <span class="kpi-label">Total Desfases Detectados</span>
-        <span class="kpi-value" style="color:#0f172a;">${all.length}</span>
+        <span class="kpi-value" style="color:#0B4670;">${all.length}</span>
         <span class="kpi-sub">de ${input.iniciativas.length} iniciativas · Ver todas</span>
       </div>
       <div class="kpi-card kpi-click" data-lider="__ALL__" data-cat="estimacion" style="border-color:#fde68a;background:#fffbeb;">
@@ -445,9 +445,9 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
         <span class="kpi-value" style="color:#d97706;">${est.length}</span>
         <span class="kpi-sub">en Por Estimar · Ver detalle</span>
       </div>
-      <div class="kpi-card kpi-click" data-lider="__ALL__" data-cat="reestimacion" style="border-color:#ddd6fe;background:#f5f3ff;">
-        <span class="kpi-label" style="color:#6d28d9;">Fecha Fin Re-estimación</span>
-        <span class="kpi-value" style="color:#7c3aed;">${reest.length}</span>
+      <div class="kpi-card kpi-click" data-lider="__ALL__" data-cat="reestimacion" style="border-color:#C2D4E2;background:#E8F0F6;">
+        <span class="kpi-label" style="color:#0B4670;">Fecha Fin Re-estimación</span>
+        <span class="kpi-value" style="color:#0B4670;">${reest.length}</span>
         <span class="kpi-sub">en Por Reestimar · Ver detalle</span>
       </div>
       <div class="kpi-card kpi-click" data-lider="__ALL__" data-cat="planificacion" style="border-color:#fecdd3;background:#fff1f2;">
@@ -460,7 +460,7 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
     <div class="card">
       <div class="section-title">
         <span>Tabla Detallada por Líder de Dominio</span>
-        <span style="font-size:11px;color:#64748b;font-weight:600;">Haz clic en un líder, conteo o botón para ver el detalle</span>
+        <span style="font-size:11px;color:#7893A8;font-weight:600;">Haz clic en un líder, conteo o botón para ver el detalle</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -468,20 +468,20 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
             <tr>
               <th>Líder de Dominio</th>
               <th style="text-align:center;color:#d97706;">Estimaciones</th>
-              <th style="text-align:center;color:#7c3aed;">Re-estimaciones</th>
+              <th style="text-align:center;color:#0B4670;">Re-estimaciones</th>
               <th style="text-align:center;color:#e11d48;">Planificación</th>
               <th style="text-align:center;">Total</th>
               <th style="text-align:center;">Acción</th>
             </tr>
           </thead>
           <tbody>
-            ${tableRowsHtml || '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:28px;">Sin desfases detectados.</td></tr>'}
+            ${tableRowsHtml || '<tr><td colspan="6" style="text-align:center;color:#7893A8;padding:28px;">Sin desfases detectados.</td></tr>'}
           </tbody>
           <tfoot>
             <tr>
               <td>TOTAL (${liderRows.length} líderes)</td>
               <td style="text-align:center;color:#d97706;">${est.length}</td>
-              <td style="text-align:center;color:#7c3aed;">${reest.length}</td>
+              <td style="text-align:center;color:#0B4670;">${reest.length}</td>
               <td style="text-align:center;color:#e11d48;">${plan.length}</td>
               <td style="text-align:center;">${all.length}</td>
               <td></td>
@@ -495,17 +495,17 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
       <div class="modal-box" role="dialog" aria-modal="true">
         <div class="modal-header">
           <div>
-            <h2 id="modalTitle" style="font-size:15px;font-weight:800;color:#0f172a;"></h2>
-            <p id="modalSubtitle" style="font-size:11px;color:#64748b;margin-top:2px;"></p>
+            <h2 id="modalTitle" style="font-size:15px;font-weight:800;color:#0B4670;"></h2>
+            <p id="modalSubtitle" style="font-size:11px;color:#7893A8;margin-top:2px;"></p>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
             <input id="modalSearch" class="search-input" type="text" placeholder="Buscar en resultado..." style="min-width:220px;" />
-            <button type="button" id="modalCloseX" style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-weight:700;color:#475569;">✕</button>
+            <button type="button" id="modalCloseX" style="border:1px solid #C2D4E2;background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-weight:700;color:#3B5B75;">✕</button>
           </div>
         </div>
         <div id="modalBody" class="modal-body"></div>
         <div class="modal-footer">
-          <button type="button" id="modalCloseBtn" style="font-family:inherit;font-size:12px;font-weight:700;color:#fff;background:#2563eb;border:none;border-radius:8px;padding:7px 18px;cursor:pointer;">Cerrar</button>
+          <button type="button" id="modalCloseBtn" style="font-family:inherit;font-size:12px;font-weight:700;color:#fff;background:#07698E;border:none;border-radius:8px;padding:7px 18px;cursor:pointer;">Cerrar</button>
         </div>
       </div>
     </div>
@@ -521,19 +521,19 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
     function getReasonMeta(it) {
       const r = it.reason || '';
       if (it.category === 'estimacion') {
-        if (r.includes('vencida')) return { key: 'est-vencida', cat: 'estimacion', title: 'Por Estimar — Fecha Fin de Estimación vencida respecto a hoy', color: '#991b1b', bg: '#fef2f2', border: '#fecaca' };
-        if (r.includes('Fuera de SLA')) return { key: 'est-fuera-sla', cat: 'estimacion', title: 'Por Estimar — Fuera de SLA (> 5 días de asignado al LD, sin fecha fin)', color: '#9a3412', bg: '#fff7ed', border: '#fed7aa' };
-        if (r.includes('En plazo SLA')) return { key: 'est-en-sla', cat: 'estimacion', title: 'Por Estimar — En plazo SLA (≤ 5 días desde asignación al LD)', color: '#065f46', bg: '#ecfdf5', border: '#a7f3d0' };
+        if (r.includes('vencida')) return { key: 'est-vencida', cat: 'estimacion', title: 'Por Estimar — Fecha Fin de Estimación vencida respecto a hoy', color: '#991b1b', bg: '#FFF1EE', border: '#FCA897' };
+        if (r.includes('Fuera de SLA')) return { key: 'est-fuera-sla', cat: 'estimacion', title: 'Por Estimar — Fuera de SLA (> 5 días de asignado al LD, sin fecha fin)', color: '#C93B22', bg: '#FFF1EE', border: '#FC6246' };
+        if (r.includes('En plazo SLA')) return { key: 'est-en-sla', cat: 'estimacion', title: 'Por Estimar — En plazo SLA (≤ 5 días desde asignación al LD)', color: '#065f46', bg: '#E5F8F7', border: '#80DDD9' };
         return { key: 'est-' + r, cat: 'estimacion', title: r || 'Por Estimar — Pendiente', color: '#92400e', bg: '#fffbeb', border: '#fde68a' };
       }
       if (it.category === 'reestimacion') {
-        if (r.includes('vencida')) return { key: 'reest-vencida', cat: 'reestimacion', title: 'Por Reestimar — Fecha Fin de Re-estimación vencida respecto a hoy', color: '#991b1b', bg: '#fef2f2', border: '#fecaca' };
-        return { key: 'reest-' + r, cat: 'reestimacion', title: r || 'Por Reestimar — Sin fecha fin programada', color: '#9a3412', bg: '#ffedd5', border: '#fdba74' };
+        if (r.includes('vencida')) return { key: 'reest-vencida', cat: 'reestimacion', title: 'Por Reestimar — Fecha Fin de Re-estimación vencida respecto a hoy', color: '#991b1b', bg: '#FFF1EE', border: '#FCA897' };
+        return { key: 'reest-' + r, cat: 'reestimacion', title: r || 'Por Reestimar — Sin fecha fin programada', color: '#C93B22', bg: '#FFF1EE', border: '#FC6246' };
       }
       if (it.category === 'planificacion') {
-        return { key: 'plan-' + r, cat: 'planificacion', title: r || 'Por Planificar — Sin fechas de planificación', color: '#065f46', bg: '#ecfdf5', border: '#a7f3d0' };
+        return { key: 'plan-' + r, cat: 'planificacion', title: r || 'Por Planificar — Sin fechas de planificación', color: '#065f46', bg: '#E5F8F7', border: '#80DDD9' };
       }
-      return { key: 'otro', cat: 'otro', title: r || 'Otros Pendientes', color: '#334155', bg: '#f1f5f9', border: '#cbd5e1' };
+      return { key: 'otro', cat: 'otro', title: r || 'Otros Pendientes', color: '#334155', bg: '#F3F7FA', border: '#C2D4E2' };
     }
 
     function renderModal() {
@@ -565,7 +565,7 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
 
       const body = document.getElementById('modalBody');
       if (filtered.length === 0) {
-        body.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:36px;">No hay iniciativas que coincidan con la búsqueda.</div>';
+        body.innerHTML = '<div style="text-align:center;color:#7893A8;padding:36px;">No hay iniciativas que coincidan con la búsqueda.</div>';
         return;
       }
 
@@ -580,8 +580,8 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
         const isPlan = grp.cat === 'planificacion';
         const rowsHtml = grp.items.map(it => \`
           <tr>
-            <td style="font-weight:700;color:#2563eb;white-space:nowrap;">\${esc(it.idPad)}</td>
-            <td style="font-weight:600;color:#0f172a;min-width:210px;max-width:280px;">\${esc(it.titulo)}</td>
+            <td style="font-weight:700;color:#07698E;white-space:nowrap;">\${esc(it.idPad)}</td>
+            <td style="font-weight:600;color:#0B4670;min-width:210px;max-width:280px;">\${esc(it.titulo)}</td>
             <td>\${esc(it.it_bp)}</td>
             <td style="max-width:150px;">\${esc(it.vp)}</td>
             <td>\${esc(it.solicitante)}</td>
@@ -593,7 +593,7 @@ export function exportFueraFechaToHTML(input: FueraFechaExportInput) {
             <td style="white-space:nowrap;">\${esc(it.fFinEst)}</td>
             \${isPlan ? '' : '<td style="white-space:nowrap;">' + esc(it.tiempoEst) + '</td>'}
             <td><span class="badge" style="background:\${grp.bg};color:\${grp.color};border:1px solid \${grp.border};white-space:normal;line-height:1.3;">• \${esc(it.reason)}</span></td>
-            \${isPlan ? '' : '<td style="text-align:right;white-space:nowrap;">' + (it.delayDays > 0 ? '<span class="badge" style="background:' + grp.bg + ';color:' + grp.color + ';border:1px solid ' + grp.border + ';font-weight:800;">+' + it.delayDays + ' días</span>' : '<span style="color:#94a3b8;">—</span>') + '</td>'}
+            \${isPlan ? '' : '<td style="text-align:right;white-space:nowrap;">' + (it.delayDays > 0 ? '<span class="badge" style="background:' + grp.bg + ';color:' + grp.color + ';border:1px solid ' + grp.border + ';font-weight:800;">+' + it.delayDays + ' días</span>' : '<span style="color:#7893A8;">—</span>') + '</td>'}
           </tr>
         \`).join('');
 
@@ -723,8 +723,8 @@ export function exportPendientesBPToHTML(input: PendingBPExportInput) {
       vp: displayLabel(i.vp_solicitante),
       lider: displayLabel(i.lider_dominio),
       etapaLabel: etapa?.label ?? i.etapa_actual,
-      etapaColor: etapa?.color ?? '#64748b',
-      etapaBg: etapa?.bgColor ?? '#f1f5f9',
+      etapaColor: etapa?.color ?? '#7893A8',
+      etapaBg: etapa?.bgColor ?? '#F3F7FA',
       cat,
       action,
     };
@@ -732,33 +732,33 @@ export function exportPendientesBPToHTML(input: PendingBPExportInput) {
 
   const summaryRowsHtml = bpRows.map(r => `
     <tr>
-      <td style="font-weight:700;color:#0f172a;">${escapeHtml(displayLabel(r.bp))}</td>
-      <td style="text-align:right;font-weight:700;color:#7c3aed;">${r.est}</td>
+      <td style="font-weight:700;color:#0B4670;">${escapeHtml(displayLabel(r.bp))}</td>
+      <td style="text-align:right;font-weight:700;color:#0B4670;">${r.est}</td>
       <td style="text-align:right;font-weight:700;color:#0891b2;">${r.presup}</td>
-      <td style="text-align:right;font-weight:700;color:#059669;">${r.plan}</td>
+      <td style="text-align:right;font-weight:700;color:#009994;">${r.plan}</td>
       <td style="text-align:right;font-weight:700;color:#d97706;">${r.mover}</td>
-      <td style="text-align:right;font-weight:800;color:#0f172a;">${r.total}</td>
+      <td style="text-align:right;font-weight:800;color:#0B4670;">${r.total}</td>
     </tr>
   `).join('');
 
   const bodyHtml = `
     <div class="kpi-grid">
-      <div class="kpi-card" style="border-color:#cbd5e1;background:#f8fafc;">
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#F3F7FA;">
         <span class="kpi-label">Total Pendientes BP</span>
-        <span class="kpi-value" style="color:#0f172a;">${allPending.length}</span>
+        <span class="kpi-value" style="color:#0B4670;">${allPending.length}</span>
         <span class="kpi-sub">iniciativas con acción pendiente</span>
       </div>
-      <div class="kpi-card" style="border-color:#ddd6fe;background:#f5f3ff;">
-        <span class="kpi-label" style="color:#6d28d9;">Por Aprobar Estimación</span>
-        <span class="kpi-value" style="color:#7c3aed;">${est.length}</span>
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#E8F0F6;">
+        <span class="kpi-label" style="color:#0B4670;">Por Aprobar Estimación</span>
+        <span class="kpi-value" style="color:#0B4670;">${est.length}</span>
       </div>
       <div class="kpi-card" style="border-color:#a5f3fc;background:#ecfeff;">
         <span class="kpi-label" style="color:#0e7490;">Por Habilitar Presupuesto</span>
         <span class="kpi-value" style="color:#0891b2;">${presup.length}</span>
       </div>
-      <div class="kpi-card" style="border-color:#a7f3d0;background:#ecfdf5;">
-        <span class="kpi-label" style="color:#047857;">Aprobar Planificación</span>
-        <span class="kpi-value" style="color:#059669;">${plan.length}</span>
+      <div class="kpi-card" style="border-color:#80DDD9;background:#E5F8F7;">
+        <span class="kpi-label" style="color:#007E7A;">Aprobar Planificación</span>
+        <span class="kpi-value" style="color:#009994;">${plan.length}</span>
       </div>
       <div class="kpi-card" style="border-color:#fde68a;background:#fffbeb;">
         <span class="kpi-label" style="color:#b45309;">Por Mover de Etapa</span>
@@ -781,14 +781,14 @@ export function exportPendientesBPToHTML(input: PendingBPExportInput) {
             </tr>
           </thead>
           <tbody>
-            ${summaryRowsHtml || '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">Sin pendientes detectados.</td></tr>'}
+            ${summaryRowsHtml || '<tr><td colspan="6" style="text-align:center;color:#7893A8;padding:24px;">Sin pendientes detectados.</td></tr>'}
           </tbody>
           <tfoot>
             <tr>
               <td>TOTAL</td>
-              <td style="text-align:right;color:#7c3aed;">${est.length}</td>
+              <td style="text-align:right;color:#0B4670;">${est.length}</td>
               <td style="text-align:right;color:#0891b2;">${presup.length}</td>
-              <td style="text-align:right;color:#059669;">${plan.length}</td>
+              <td style="text-align:right;color:#009994;">${plan.length}</td>
               <td style="text-align:right;color:#d97706;">${mover.length}</td>
               <td style="text-align:right;">${allPending.length}</td>
             </tr>
@@ -800,7 +800,7 @@ export function exportPendientesBPToHTML(input: PendingBPExportInput) {
     <div class="card">
       <div class="section-title">
         <span>Detalle de Acciones Pendientes</span>
-        <span id="detailCount" style="font-size:11px;color:#64748b;font-weight:600;">${detailItems.length} registros</span>
+        <span id="detailCount" style="font-size:11px;color:#7893A8;font-weight:600;">${detailItems.length} registros</span>
       </div>
       <div class="toolbar">
         <div class="pills" id="catPills">
@@ -847,18 +847,18 @@ export function exportPendientesBPToHTML(input: PendingBPExportInput) {
       document.getElementById('detailCount').textContent = rows.length + ' registros';
       const tbody = document.getElementById('detailBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px;">Sin registros para mostrar.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#7893A8;padding:24px;">Sin registros para mostrar.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => \`
         <tr>
-          <td style="font-weight:700;color:#0284c7;">#\${r.id}</td>
-          <td style="font-weight:600;color:#0f172a;max-width:320px;">\${esc(r.titulo)}</td>
+          <td style="font-weight:700;color:#07698E;">#\${r.id}</td>
+          <td style="font-weight:600;color:#0B4670;max-width:320px;">\${esc(r.titulo)}</td>
           <td style="font-weight:600;">\${esc(r.it_bp)}</td>
           <td>\${esc(r.vp)}</td>
           <td>\${esc(r.lider)}</td>
           <td><span class="badge" style="background:\${r.etapaBg};color:\${r.etapaColor};border:1px solid \${r.etapaColor}44;">\${esc(r.etapaLabel)}</span></td>
-          <td style="font-weight:700;color:#6d28d9;">\${esc(r.action)}</td>
+          <td style="font-weight:700;color:#0B4670;">\${esc(r.action)}</td>
         </tr>
       \`).join('');
     }
@@ -926,9 +926,9 @@ export function exportEstadosToHTML(input: SimpleReportExportInput) {
           ${escapeHtml(r.label)}
         </span>
       </td>
-      <td style="text-align:right;font-weight:800;color:#0f172a;">${r.total}</td>
-      <td style="text-align:right;"><span class="badge" style="background:#eff6ff;color:#3b82f6;">${r.pct}%</span></td>
-      <td>${r.isTerminal ? '<span class="badge" style="background:#fef2f2;color:#ef4444;border:1px solid #fecaca;">Terminal</span>' : '<span class="badge" style="background:#f0f9ff;color:#0284c7;border:1px solid #bae6fd;">Operativa</span>'}</td>
+      <td style="text-align:right;font-weight:800;color:#0B4670;">${r.total}</td>
+      <td style="text-align:right;"><span class="badge" style="background:#E6F3F7;color:#07698E;">${r.pct}%</span></td>
+      <td>${r.isTerminal ? '<span class="badge" style="background:#FFF1EE;color:#FC6246;border:1px solid #FCA897;">Terminal</span>' : '<span class="badge" style="background:#F3F7FA;color:#07698E;border:1px solid #C2D4E2;">Operativa</span>'}</td>
     </tr>
   `).join('');
 
@@ -939,8 +939,8 @@ export function exportEstadosToHTML(input: SimpleReportExportInput) {
       titulo: i.titulo,
       etapaId: i.etapa_actual,
       etapaLabel: etapa?.label ?? i.etapa_actual,
-      etapaColor: etapa?.color ?? '#64748b',
-      etapaBg: etapa?.bgColor ?? '#f1f5f9',
+      etapaColor: etapa?.color ?? '#7893A8',
+      etapaBg: etapa?.bgColor ?? '#F3F7FA',
       institucion: displayLabel(i.institucion),
       vp: displayLabel(i.vp_solicitante),
       it_bp: displayLabel(i.it_bp),
@@ -973,7 +973,7 @@ export function exportEstadosToHTML(input: SimpleReportExportInput) {
             <tr>
               <td>TOTAL</td>
               <td style="text-align:right;">${input.iniciativas.length}</td>
-              <td style="text-align:right;color:#3b82f6;">100%</td>
+              <td style="text-align:right;color:#07698E;">100%</td>
               <td></td>
             </tr>
           </tfoot>
@@ -984,7 +984,7 @@ export function exportEstadosToHTML(input: SimpleReportExportInput) {
     <div class="card">
       <div class="section-title">
         <span>Listado de Iniciativas</span>
-        <span id="detailCount" style="font-size:11px;color:#64748b;font-weight:600;">${detailItems.length} registros</span>
+        <span id="detailCount" style="font-size:11px;color:#7893A8;font-weight:600;">${detailItems.length} registros</span>
       </div>
       <div class="toolbar">
         <div class="pills" id="stagePills">
@@ -1029,19 +1029,19 @@ export function exportEstadosToHTML(input: SimpleReportExportInput) {
       document.getElementById('detailCount').textContent = rows.length + ' registros';
       const tbody = document.getElementById('detailBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:24px;">Sin registros para mostrar.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#7893A8;padding:24px;">Sin registros para mostrar.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => \`
         <tr>
-          <td style="font-weight:700;color:#0284c7;">#\${r.id}</td>
-          <td style="font-weight:600;color:#0f172a;max-width:320px;">\${esc(r.titulo)}</td>
+          <td style="font-weight:700;color:#07698E;">#\${r.id}</td>
+          <td style="font-weight:600;color:#0B4670;max-width:320px;">\${esc(r.titulo)}</td>
           <td><span class="badge" style="background:\${r.etapaBg};color:\${r.etapaColor};border:1px solid \${r.etapaColor}44;">\${esc(r.etapaLabel)}</span></td>
           <td>\${esc(r.institucion)}</td>
           <td>\${esc(r.vp)}</td>
           <td>\${esc(r.it_bp)}</td>
           <td>\${esc(r.lider)}</td>
-          <td style="white-space:nowrap;color:#64748b;">\${esc(r.fecha)}</td>
+          <td style="white-space:nowrap;color:#7893A8;">\${esc(r.fecha)}</td>
         </tr>
       \`).join('');
     }
@@ -1095,9 +1095,9 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
     ).join(' ');
     return `
       <tr>
-        <td style="font-weight:700;color:#0f172a;">${escapeHtml(displayLabel(r.bp))}</td>
-        <td style="text-align:right;font-weight:800;color:#0f172a;">${r.total}</td>
-        <td style="text-align:right;"><span class="badge" style="background:#eff6ff;color:#3b82f6;">${pct}%</span></td>
+        <td style="font-weight:700;color:#0B4670;">${escapeHtml(displayLabel(r.bp))}</td>
+        <td style="text-align:right;font-weight:800;color:#0B4670;">${r.total}</td>
+        <td style="text-align:right;"><span class="badge" style="background:#E6F3F7;color:#07698E;">${pct}%</span></td>
         <td><div style="display:flex;flex-wrap:wrap;gap:4px;">${badges}</div></td>
       </tr>
     `;
@@ -1111,8 +1111,8 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
       bpKey: normVal(i.it_bp),
       it_bp: displayLabel(i.it_bp),
       etapaLabel: etapa?.label ?? i.etapa_actual,
-      etapaColor: etapa?.color ?? '#64748b',
-      etapaBg: etapa?.bgColor ?? '#f1f5f9',
+      etapaColor: etapa?.color ?? '#7893A8',
+      etapaBg: etapa?.bgColor ?? '#F3F7FA',
       institucion: displayLabel(i.institucion),
       vp: displayLabel(i.vp_solicitante),
       lider: displayLabel(i.lider_dominio),
@@ -1126,17 +1126,17 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
 
   const bodyHtml = `
     <div class="kpi-grid">
-      <div class="kpi-card" style="border-color:#cbd5e1;background:#f8fafc;">
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#F3F7FA;">
         <span class="kpi-label">Total Iniciativas</span>
-        <span class="kpi-value" style="color:#0f172a;">${input.iniciativas.length}</span>
+        <span class="kpi-value" style="color:#0B4670;">${input.iniciativas.length}</span>
       </div>
-      <div class="kpi-card" style="border-color:#a7f3d0;background:#ecfdf5;">
-        <span class="kpi-label" style="color:#047857;">IT Business Partners</span>
-        <span class="kpi-value" style="color:#059669;">${bpRows.length}</span>
+      <div class="kpi-card" style="border-color:#80DDD9;background:#E5F8F7;">
+        <span class="kpi-label" style="color:#007E7A;">IT Business Partners</span>
+        <span class="kpi-value" style="color:#009994;">${bpRows.length}</span>
       </div>
-      <div class="kpi-card" style="border-color:#bae6fd;background:#f0f9ff;">
-        <span class="kpi-label" style="color:#0369a1;">Promedio por IT BP</span>
-        <span class="kpi-value" style="color:#0284c7;">${bpRows.length > 0 ? (input.iniciativas.length / bpRows.length).toFixed(1) : '0'}</span>
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#F3F7FA;">
+        <span class="kpi-label" style="color:#0B4670;">Promedio por IT BP</span>
+        <span class="kpi-value" style="color:#07698E;">${bpRows.length > 0 ? (input.iniciativas.length / bpRows.length).toFixed(1) : '0'}</span>
       </div>
     </div>
 
@@ -1157,7 +1157,7 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
             <tr>
               <td>TOTAL</td>
               <td style="text-align:right;">${input.iniciativas.length}</td>
-              <td style="text-align:right;color:#3b82f6;">100%</td>
+              <td style="text-align:right;color:#07698E;">100%</td>
               <td></td>
             </tr>
           </tfoot>
@@ -1168,7 +1168,7 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
     <div class="card">
       <div class="section-title">
         <span>Detalle de Iniciativas por IT BP</span>
-        <span id="detailCount" style="font-size:11px;color:#64748b;font-weight:600;">${detailItems.length} registros</span>
+        <span id="detailCount" style="font-size:11px;color:#7893A8;font-weight:600;">${detailItems.length} registros</span>
       </div>
       <div class="toolbar">
         <div class="pills" id="bpPills">
@@ -1213,13 +1213,13 @@ export function exportITBPToHTML(input: SimpleReportExportInput) {
       document.getElementById('detailCount').textContent = rows.length + ' registros';
       const tbody = document.getElementById('detailBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:24px;">Sin registros para mostrar.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#7893A8;padding:24px;">Sin registros para mostrar.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => \`
         <tr>
-          <td style="font-weight:700;color:#0284c7;">#\${r.id}</td>
-          <td style="font-weight:600;color:#0f172a;max-width:300px;">\${esc(r.titulo)}</td>
+          <td style="font-weight:700;color:#07698E;">#\${r.id}</td>
+          <td style="font-weight:600;color:#0B4670;max-width:300px;">\${esc(r.titulo)}</td>
           <td style="font-weight:600;">\${esc(r.it_bp)}</td>
           <td><span class="badge" style="background:\${r.etapaBg};color:\${r.etapaColor};border:1px solid \${r.etapaColor}44;">\${esc(r.etapaLabel)}</span></td>
           <td>\${esc(r.institucion)}</td>
@@ -1290,10 +1290,10 @@ export function exportEjecutivoVPToHTML(input: SimpleReportExportInput) {
     const pct = ((r.total / total) * 100).toFixed(1);
     return `
       <tr>
-        <td style="font-weight:700;color:#0f172a;">${escapeHtml(displayLabel(r.vp))}</td>
-        <td style="text-align:right;font-weight:800;color:#1d4ed8;">${r.total}</td>
-        <td style="text-align:right;"><span class="badge" style="background:#eff6ff;color:#1d4ed8;">${pct}%</span></td>
-        <td style="text-align:right;color:#059669;font-weight:700;">${r.completadas}</td>
+        <td style="font-weight:700;color:#0B4670;">${escapeHtml(displayLabel(r.vp))}</td>
+        <td style="text-align:right;font-weight:800;color:#0B4670;">${r.total}</td>
+        <td style="text-align:right;"><span class="badge" style="background:#E6F3F7;color:#0B4670;">${pct}%</span></td>
+        <td style="text-align:right;color:#009994;font-weight:700;">${r.completadas}</td>
         <td style="text-align:right;color:#d97706;font-weight:700;">${r.sox}</td>
         <td style="text-align:right;font-weight:700;">S/ ${Math.round(r.soles).toLocaleString('es-PE')}</td>
       </tr>
@@ -1311,8 +1311,8 @@ export function exportEjecutivoVPToHTML(input: SimpleReportExportInput) {
       pilar: displayLabel(i.pilar_estrategico),
       it_bp: displayLabel(i.it_bp),
       etapaLabel: etapa?.label ?? i.etapa_actual,
-      etapaColor: etapa?.color ?? '#64748b',
-      etapaBg: etapa?.bgColor ?? '#f1f5f9',
+      etapaColor: etapa?.color ?? '#7893A8',
+      etapaBg: etapa?.bgColor ?? '#F3F7FA',
       sox: i.impacto_sox === 'SI' ? 'SI' : 'NO',
       costoSoles: i.costo_soles ?? 0,
     };
@@ -1324,25 +1324,25 @@ export function exportEjecutivoVPToHTML(input: SimpleReportExportInput) {
 
   const bodyHtml = `
     <div class="kpi-grid">
-      <div class="kpi-card" style="border-color:#bfdbfe;background:#eff6ff;">
-        <span class="kpi-label" style="color:#1e40af;">Total Iniciativas</span>
-        <span class="kpi-value" style="color:#1d4ed8;">${input.iniciativas.length}</span>
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#E6F3F7;">
+        <span class="kpi-label" style="color:#0B4670;">Total Iniciativas</span>
+        <span class="kpi-value" style="color:#0B4670;">${input.iniciativas.length}</span>
       </div>
-      <div class="kpi-card" style="border-color:#cbd5e1;background:#f8fafc;">
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#F3F7FA;">
         <span class="kpi-label">Vicepresidencias</span>
-        <span class="kpi-value" style="color:#0f172a;">${vpRows.length}</span>
+        <span class="kpi-value" style="color:#0B4670;">${vpRows.length}</span>
       </div>
-      <div class="kpi-card" style="border-color:#a7f3d0;background:#ecfdf5;">
-        <span class="kpi-label" style="color:#047857;">Inversión Total (S/)</span>
-        <span class="kpi-value" style="color:#059669;">S/ ${Math.round(totalSoles).toLocaleString('es-PE')}</span>
+      <div class="kpi-card" style="border-color:#80DDD9;background:#E5F8F7;">
+        <span class="kpi-label" style="color:#007E7A;">Inversión Total (S/)</span>
+        <span class="kpi-value" style="color:#009994;">S/ ${Math.round(totalSoles).toLocaleString('es-PE')}</span>
       </div>
       <div class="kpi-card" style="border-color:#fde68a;background:#fffbeb;">
         <span class="kpi-label" style="color:#b45309;">Impacto SOX</span>
         <span class="kpi-value" style="color:#d97706;">${totalSox}</span>
       </div>
-      <div class="kpi-card" style="border-color:#ddd6fe;background:#f5f3ff;">
-        <span class="kpi-label" style="color:#6d28d9;">Entregadas</span>
-        <span class="kpi-value" style="color:#7c3aed;">${totalCompletadas} (${Math.round((totalCompletadas / total) * 100)}%)</span>
+      <div class="kpi-card" style="border-color:#C2D4E2;background:#E8F0F6;">
+        <span class="kpi-label" style="color:#0B4670;">Entregadas</span>
+        <span class="kpi-value" style="color:#0B4670;">${totalCompletadas} (${Math.round((totalCompletadas / total) * 100)}%)</span>
       </div>
     </div>
 
@@ -1368,7 +1368,7 @@ export function exportEjecutivoVPToHTML(input: SimpleReportExportInput) {
     <div class="card">
       <div class="section-title">
         <span>Detalle de Iniciativas (Filtrable y Ordenable)</span>
-        <span id="detailCount" style="font-size:11px;color:#64748b;font-weight:600;">${detailItems.length} registros</span>
+        <span id="detailCount" style="font-size:11px;color:#7893A8;font-weight:600;">${detailItems.length} registros</span>
       </div>
       <div class="toolbar">
         <div class="pills" id="vpPills">
@@ -1424,13 +1424,13 @@ export function exportEjecutivoVPToHTML(input: SimpleReportExportInput) {
       document.getElementById('detailCount').textContent = rows.length + ' registros';
       const tbody = document.getElementById('detailBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px;">Sin registros para mostrar.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#7893A8;padding:24px;">Sin registros para mostrar.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => \`
         <tr>
-          <td style="font-weight:700;color:#1d4ed8;">#\${r.id}</td>
-          <td style="font-weight:600;color:#0f172a;max-width:300px;">\${esc(r.titulo)}</td>
+          <td style="font-weight:700;color:#0B4670;">#\${r.id}</td>
+          <td style="font-weight:600;color:#0B4670;max-width:300px;">\${esc(r.titulo)}</td>
           <td>\${esc(r.vp)}</td>
           <td>\${esc(r.institucion)}</td>
           <td>\${esc(r.pilar)}</td>

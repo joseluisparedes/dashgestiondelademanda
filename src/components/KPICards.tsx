@@ -83,36 +83,36 @@ export function KPICards({ iniciativas: all, mode = 'demanda' }: KPICardsProps) 
           title="Total Requerimientos"
           value={pkpis.total}
           subtitle="En el archivo de planificadas"
-          icon={<Briefcase size={18} className="text-blue-500" />}
-          accentColor="#3b82f6"
+          icon={<Briefcase size={18} className="text-[#0B4670]" />}
+          accentColor="#0B4670"
         />
         <Card
           title="Por Iniciar"
           value={pkpis.porIniciar}
           subtitle="Pendientes de comenzar"
-          icon={<AlertCircle size={18} className="text-yellow-500" />}
-          accentColor="#eab308"
+          icon={<AlertCircle size={18} className="text-[#07698E]" />}
+          accentColor="#07698E"
         />
         <Card
           title="En Ejecución"
           value={pkpis.enEjecucion}
           subtitle="Trabajo en progreso"
-          icon={<Activity size={18} className="text-blue-600" />}
-          accentColor="#2563eb"
+          icon={<Activity size={18} className="text-[#07698E]" />}
+          accentColor="#07698E"
         />
         <Card
           title="Terminados"
           value={pkpis.terminado}
           subtitle="Entregas completadas"
-          icon={<Banknote size={18} className="text-emerald-500" />}
-          accentColor="#10b981"
+          icon={<Banknote size={18} className="text-[#00B8B2]" />}
+          accentColor="#00B8B2"
         />
         <Card
           title="Detenidos"
           value={pkpis.detenido}
           subtitle="Requerimientos pausados"
-          icon={<ShieldAlert size={18} className="text-red-500" />}
-          accentColor="#ef4444"
+          icon={<ShieldAlert size={18} className="text-[#FC6246]" />}
+          accentColor="#FC6246"
           highlight={pkpis.detenido > 0}
         />
       </div>
@@ -134,37 +134,37 @@ export function KPICards({ iniciativas: all, mode = 'demanda' }: KPICardsProps) 
         title="Iniciativas Activas"
         value={dKpis.totalActivas}
         subtitle="Excluye eliminadas"
-        icon={<Activity size={18} className="text-blue-500" />}
-        accentColor="#3b82f6"
+        icon={<Activity size={18} className="text-[#0B4670]" />}
+        accentColor="#0B4670"
       />
       <Card
         title="Sin Estimar"
         value={dKpis.sinEstimar}
         subtitle="Fases iniciales del pipeline"
-        icon={<AlertCircle size={18} className="text-orange-500" />}
-        accentColor="#f97316"
+        icon={<AlertCircle size={18} className="text-[#FC6246]" />}
+        accentColor="#FC6246"
         highlight={dKpis.sinEstimar > 20}
       />
       <Card
         title="Presup. Comprometido"
         value={formatPresupuesto(dKpis.presComprometido)}
         subtitle="En planificación activa"
-        icon={<Banknote size={18} className="text-emerald-500" />}
-        accentColor="#10b981"
+        icon={<Banknote size={18} className="text-[#00B8B2]" />}
+        accentColor="#00B8B2"
       />
       <Card
         title="Presup. en Evaluación"
         value={formatPresupuesto(dKpis.presEvaluacion)}
         subtitle="Pendiente de aprobación"
-        icon={<Briefcase size={18} className="text-purple-500" />}
-        accentColor="#8b5cf6"
+        icon={<Briefcase size={18} className="text-[#07698E]" />}
+        accentColor="#07698E"
       />
       <Card
         title="Impacto SOX"
         value={dKpis.soxCount}
         subtitle="Requieren control regulatorio"
-        icon={<ShieldAlert size={18} className="text-red-500" />}
-        accentColor="#ef4444"
+        icon={<ShieldAlert size={18} className="text-[#FC6246]" />}
+        accentColor="#FC6246"
         highlight={dKpis.soxCount > 0}
       />
     </div>
@@ -184,23 +184,23 @@ function Card({ title, value, subtitle, icon, accentColor, highlight }: CardProp
   return (
     <div
       className={`bg-white rounded-xl border p-5 flex flex-col hover:shadow-md transition-shadow ${
-        highlight ? 'border-orange-200 shadow-sm' : 'border-gray-100 shadow-sm'
+        highlight ? 'border-[#FC6246]/40 shadow-sm' : 'border-[#DCE6EE] shadow-sm'
       }`}
     >
       <div className="flex justify-between items-start">
-        <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider leading-tight">
+        <span className="text-[11px] font-semibold text-[#7893A8] uppercase tracking-wider leading-tight">
           {title}
         </span>
         <div
           className="p-2 rounded-lg flex-shrink-0"
-          style={{ backgroundColor: accentColor ? `${accentColor}18` : '#f9fafb' }}
+          style={{ backgroundColor: accentColor ? `${accentColor}18` : '#F3F7FA' }}
         >
           {icon}
         </div>
       </div>
-      <div className="mt-3 text-2xl font-bold text-slate-800 leading-none">{value}</div>
+      <div className="mt-3 text-2xl font-bold text-[#0B4670] leading-none">{value}</div>
       {subtitle && (
-        <div className="mt-1.5 text-[11px] text-gray-400 font-medium">{subtitle}</div>
+        <div className="mt-1.5 text-[11px] text-[#7893A8] font-medium">{subtitle}</div>
       )}
     </div>
   );

@@ -66,16 +66,16 @@ interface ReporteEjecutivoVPProps {
 }
 
 const CHART_COLORS = [
-  '#1d4ed8',
-  '#0ea5e9',
-  '#10b981',
-  '#f59e0b',
-  '#8b5cf6',
-  '#ec4899',
-  '#14b8a6',
-  '#f97316',
-  '#6366f1',
-  '#64748b',
+  '#FC6246',
+  '#07698E',
+  '#0B4670',
+  '#00B8B2',
+  '#E04D33',
+  '#155E8A',
+  '#009994',
+  '#3B7EA1',
+  '#FF8A75',
+  '#4DD4CE',
 ];
 
 type MacroPhaseKey =
@@ -90,11 +90,11 @@ const MACRO_PHASES: {
   label: string;
   color: string;
 }[] = [
-  { key: 'definicion', label: 'Definición / Estimación', color: '#f59e0b' },
-  { key: 'aprobacion', label: 'Aprobación / Presupuesto', color: '#8b5cf6' },
-  { key: 'ejecucion', label: 'Planificación / Ejecución', color: '#2563eb' },
-  { key: 'completado', label: 'Implementadas / Terminadas', color: '#10b981' },
-  { key: 'detenido', label: 'Eliminadas / Detenidas', color: '#ef4444' },
+  { key: 'definicion', label: 'Definición / Estimación', color: '#FC6246' },
+  { key: 'aprobacion', label: 'Aprobación / Presupuesto', color: '#0B4670' },
+  { key: 'ejecucion', label: 'Planificación / Ejecución', color: '#009994' },
+  { key: 'completado', label: 'Implementadas / Terminadas', color: '#00B8B2' },
+  { key: 'detenido', label: 'Eliminadas / Detenidas', color: '#FC6246' },
 ];
 
 function getMacroPhase(etapa: EtapaPipeline | string): MacroPhaseKey {
@@ -157,7 +157,7 @@ function ExecTooltip({
     <div
       style={{
         background: 'rgba(15, 23, 42, 0.96)',
-        color: '#f8fafc',
+        color: '#F3F7FA',
         padding: '10px 14px',
         borderRadius: 10,
         boxShadow: '0 10px 25px rgba(0,0,0,0.25)',
@@ -174,7 +174,7 @@ function ExecTooltip({
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {payload.map((entry, idx) => (
           <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#cbd5e1' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#C2D4E2' }}>
               <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: entry.color || '#38bdf8' }} />
               {entry.name}
             </span>
@@ -193,14 +193,14 @@ function ExecTooltip({
             display: 'flex',
             justifyContent: 'space-between',
             fontWeight: 700,
-            color: '#93c5fd',
+            color: '#FC6246',
           }}
         >
           <span>Total</span>
           <span>{isCurrency ? formatCompactSoles(total) : `${total.toLocaleString('es-PE')}${valueSuffix}`}</span>
         </div>
       )}
-      <div style={{ marginTop: 6, fontSize: 10, color: '#94a3b8', fontStyle: 'italic' }}>
+      <div style={{ marginTop: 6, fontSize: 10, color: '#7893A8', fontStyle: 'italic' }}>
         Clic para ver detalle filtrable
       </div>
     </div>
@@ -626,7 +626,7 @@ export function ReporteEjecutivoVP({
   const cardStyle: React.CSSProperties = {
     backgroundColor: '#ffffff',
     borderRadius: 14,
-    border: '1px solid #e2e8f0',
+    border: '1px solid #DCE6EE',
     padding: '18px 20px',
     boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
     display: 'flex',
@@ -640,7 +640,7 @@ export function ReporteEjecutivoVP({
       {/* =================================================================== */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%)',
+          background: 'linear-gradient(135deg, #0B4670 0%, #0B4670 60%, #0B4670 100%)',
           borderRadius: 16,
           padding: '20px 24px',
           color: '#ffffff',
@@ -668,7 +668,7 @@ export function ReporteEjecutivoVP({
               >
                 Presentación CEO & Directorio
               </span>
-              <span style={{ fontSize: 11, color: '#bfdbfe', fontWeight: 600 }}>
+              <span style={{ fontSize: 11, color: '#C2D4E2', fontWeight: 600 }}>
                 7 Gráficos Estadísticos KPI · Clic en cualquier barra/segmento para ver detalle
               </span>
             </div>
@@ -720,7 +720,7 @@ export function ReporteEjecutivoVP({
             padding: '10px 14px',
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 700, color: '#93c5fd' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 700, color: '#FC6246' }}>
             <Filter size={12} /> Filtros KPI:
           </span>
 
@@ -760,7 +760,7 @@ export function ReporteEjecutivoVP({
               gap: 6,
               fontSize: 11,
               fontWeight: 600,
-              color: '#e2e8f0',
+              color: '#DCE6EE',
               cursor: 'pointer',
               padding: '4px 10px',
               borderRadius: 6,
@@ -772,7 +772,7 @@ export function ReporteEjecutivoVP({
               type="checkbox"
               checked={excludeEliminadas}
               onChange={e => setExcludeEliminadas(e.target.checked)}
-              style={{ accentColor: '#10b981' }}
+              style={{ accentColor: '#00B8B2' }}
             />
             Solo Portafolio Activo (sin Eliminadas/Detenidas)
           </label>
@@ -789,7 +789,7 @@ export function ReporteEjecutivoVP({
                 borderRadius: 6,
                 border: '1px solid rgba(248, 113, 113, 0.5)',
                 background: 'rgba(239, 68, 68, 0.2)',
-                color: '#fecaca',
+                color: '#FCA897',
                 fontSize: 11,
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -823,18 +823,18 @@ export function ReporteEjecutivoVP({
           style={{
             ...cardStyle,
             cursor: 'pointer',
-            borderLeft: '4px solid #2563eb',
+            borderLeft: '4px solid #07698E',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase' }}>
               Total Iniciativas
             </span>
-            <Briefcase size={16} style={{ color: '#2563eb' }} />
+            <Briefcase size={16} style={{ color: '#FC6246' }} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.total}</div>
-          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
-            <strong style={{ color: '#16a34a' }}>{kpis.activas}</strong> activas en curso ·{' '}
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0B4670' }}>{kpis.total}</div>
+          <div style={{ fontSize: 11, color: '#3B5B75', marginTop: 4 }}>
+            <strong style={{ color: '#00B8B2' }}>{kpis.activas}</strong> activas en curso ·{' '}
             <strong>{kpis.spoItems.length}</strong> proyectos SPO
           </div>
         </div>
@@ -851,17 +851,17 @@ export function ReporteEjecutivoVP({
           style={{
             ...cardStyle,
             cursor: 'pointer',
-            borderLeft: '4px solid #0ea5e9',
+            borderLeft: '4px solid #07698E',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase' }}>
               Cobertura VPs
             </span>
-            <Building2 size={16} style={{ color: '#0ea5e9' }} />
+            <Building2 size={16} style={{ color: '#FC6246' }} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.vpsCount} VPs</div>
-          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0B4670' }}>{kpis.vpsCount} VPs</div>
+          <div style={{ fontSize: 11, color: '#3B5B75', marginTop: 4 }}>
             Distribuidas en <strong>{kpis.instCount}</strong> instituciones
           </div>
         </div>
@@ -878,19 +878,19 @@ export function ReporteEjecutivoVP({
           style={{
             ...cardStyle,
             cursor: 'pointer',
-            borderLeft: '4px solid #10b981',
+            borderLeft: '4px solid #00B8B2',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase' }}>
               Inversión Portafolio
             </span>
-            <Banknote size={16} style={{ color: '#10b981' }} />
+            <Banknote size={16} style={{ color: '#00B8B2' }} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0B4670' }}>
             {formatCompactSoles(kpis.inversionTotalSoles)}
           </div>
-          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+          <div style={{ fontSize: 11, color: '#3B5B75', marginTop: 4 }}>
             Equivalente USD ${Math.round(kpis.inversionTotalUsd).toLocaleString('es-PE')}
           </div>
         </div>
@@ -907,17 +907,17 @@ export function ReporteEjecutivoVP({
           style={{
             ...cardStyle,
             cursor: 'pointer',
-            borderLeft: '4px solid #8b5cf6',
+            borderLeft: '4px solid #0B4670',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase' }}>
               Avance / Entrega KPI
             </span>
-            <Award size={16} style={{ color: '#8b5cf6' }} />
+            <Award size={16} style={{ color: '#0B4670' }} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.tasaAvance}%</div>
-          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0B4670' }}>{kpis.tasaAvance}%</div>
+          <div style={{ fontSize: 11, color: '#3B5B75', marginTop: 4 }}>
             <strong>{kpis.completadas.length}</strong> entregadas ({kpis.tasaEntrega}%) ·{' '}
             <strong>{kpis.enCurso.length}</strong> en ejecución/plan
           </div>
@@ -939,13 +939,13 @@ export function ReporteEjecutivoVP({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase' }}>
               Impacto SOX
             </span>
             <ShieldAlert size={16} style={{ color: '#f59e0b' }} />
           </div>
-          <div style={{ fontSize: 26, fontWeight: 800, color: '#0f172a' }}>{kpis.soxItems.length}</div>
-          <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>
+          <div style={{ fontSize: 26, fontWeight: 800, color: '#0B4670' }}>{kpis.soxItems.length}</div>
+          <div style={{ fontSize: 11, color: '#3B5B75', marginTop: 4 }}>
             {kpis.total > 0 ? Math.round((kpis.soxItems.length / kpis.total) * 100) : 0}% del portafolio filtrado
           </div>
         </div>
@@ -958,17 +958,17 @@ export function ReporteEjecutivoVP({
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <BarChart3 size={18} style={{ color: '#1d4ed8' }} />
-              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
+              <BarChart3 size={18} style={{ color: '#0B4670' }} />
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#0B4670' }}>
                 1. Cantidad e Inversión de Iniciativas por VP (Desglosado por Macro-Fase)
               </h3>
             </div>
-            <p style={{ margin: '3px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
+            <p style={{ margin: '3px 0 0 0', fontSize: 11.5, color: '#7893A8' }}>
               Haz clic sobre cualquier barra o segmento de color para abrir el detalle filtrable y ordenable de esa Vicepresidencia.
             </p>
           </div>
 
-          <div style={{ display: 'inline-flex', background: '#f1f5f9', padding: 3, borderRadius: 8, gap: 4 }}>
+          <div style={{ display: 'inline-flex', background: '#F3F7FA', padding: 3, borderRadius: 8, gap: 4 }}>
             <button
               type="button"
               onClick={() => setVpChartMetric('cantidad')}
@@ -980,7 +980,7 @@ export function ReporteEjecutivoVP({
                 fontWeight: 700,
                 cursor: 'pointer',
                 background: vpChartMetric === 'cantidad' ? '#ffffff' : 'transparent',
-                color: vpChartMetric === 'cantidad' ? '#1d4ed8' : '#64748b',
+                color: vpChartMetric === 'cantidad' ? '#0B4670' : '#7893A8',
                 boxShadow: vpChartMetric === 'cantidad' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
               }}
             >
@@ -997,7 +997,7 @@ export function ReporteEjecutivoVP({
                 fontWeight: 700,
                 cursor: 'pointer',
                 background: vpChartMetric === 'inversion' ? '#ffffff' : 'transparent',
-                color: vpChartMetric === 'inversion' ? '#1d4ed8' : '#64748b',
+                color: vpChartMetric === 'inversion' ? '#0B4670' : '#7893A8',
                 boxShadow: vpChartMetric === 'inversion' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
               }}
             >
@@ -1013,17 +1013,17 @@ export function ReporteEjecutivoVP({
               layout="vertical"
               margin={{ top: 10, right: 55, left: 20, bottom: 10 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F7FA" horizontal={false} />
               <XAxis
                 type="number"
-                tick={{ fontSize: 11, fill: '#64748b' }}
+                tick={{ fontSize: 11, fill: '#7893A8' }}
                 tickFormatter={v => (vpChartMetric === 'inversion' ? formatCompactSoles(v) : String(v))}
               />
               <YAxis
                 type="category"
                 dataKey="vp"
                 width={200}
-                tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
+                tick={{ fontSize: 11, fill: '#0B4670', fontWeight: 600 }}
               />
               <Tooltip
                 content={
@@ -1066,7 +1066,7 @@ export function ReporteEjecutivoVP({
                         formatter={(val: any) =>
                           vpChartMetric === 'inversion' ? formatCompactSoles(Number(val) || 0) : val
                         }
-                        style={{ fontSize: 11, fontWeight: 800, fill: '#0f172a' }}
+                        style={{ fontSize: 11, fontWeight: 800, fill: '#0B4670' }}
                       />
                     )}
                   </Bar>
@@ -1090,12 +1090,12 @@ export function ReporteEjecutivoVP({
         {/* GRÁFICO 2: Distribución por Institución */}
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-            <PieChartIcon size={17} style={{ color: '#0ea5e9' }} />
-            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+            <PieChartIcon size={17} style={{ color: '#FC6246' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
               2. Participación por Institución (KPI Institucional)
             </h3>
           </div>
-          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#7893A8' }}>
             Distribución porcentual de la demanda por institución. Clic en un segmento para auditar.
           </p>
           <div style={{ width: '100%', height: 300 }}>
@@ -1140,12 +1140,12 @@ export function ReporteEjecutivoVP({
         {/* GRÁFICO 3: Alineamiento a Pilares Estratégicos */}
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-            <Target size={17} style={{ color: '#8b5cf6' }} />
-            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+            <Target size={17} style={{ color: '#0B4670' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
               3. Alineamiento a Pilares Estratégicos
             </h3>
           </div>
-          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#7893A8' }}>
             Mide dónde se concentra el esfuerzo TI respecto a los objetivos estratégicos del Directorio.
           </p>
           <div style={{ width: '100%', height: Math.max(320, pilarData.length * 38 + 40) }}>
@@ -1155,14 +1155,14 @@ export function ReporteEjecutivoVP({
                 layout="vertical"
                 margin={{ top: 8, right: 48, left: 10, bottom: 8 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F3F7FA" horizontal={false} />
+                <XAxis type="number" tick={{ fontSize: 11, fill: '#7893A8' }} />
                 <YAxis
                   type="category"
                   dataKey="name"
                   width={215}
                   interval={0}
-                  tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
+                  tick={{ fontSize: 11, fill: '#0B4670', fontWeight: 600 }}
                 />
                 <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
                 <Bar
@@ -1187,7 +1187,7 @@ export function ReporteEjecutivoVP({
                   {pilarData.map((_, idx) => (
                     <Cell key={idx} fill={CHART_COLORS[(idx + 2) % CHART_COLORS.length]} />
                   ))}
-                  <LabelList dataKey="count" position="right" style={{ fontSize: 11, fontWeight: 700, fill: '#0f172a' }} />
+                  <LabelList dataKey="count" position="right" style={{ fontSize: 11, fontWeight: 700, fill: '#0B4670' }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -1208,18 +1208,18 @@ export function ReporteEjecutivoVP({
         {/* GRÁFICO 4: Salud del Pipeline por Etapa */}
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-            <Layers size={17} style={{ color: '#10b981' }} />
-            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+            <Layers size={17} style={{ color: '#00B8B2' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
               4. Embudo y Salud del Pipeline por Etapa
             </h3>
           </div>
-          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#7893A8' }}>
             Concentración de iniciativas en cada etapa del flujo para detectar cuellos de botella.
           </p>
           <div style={{ width: '100%', height: 310 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={etapaData} margin={{ top: 18, right: 16, left: 0, bottom: 55 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F3F7FA" vertical={false} />
                 <XAxis
                   dataKey="name"
                   interval={0}
@@ -1228,7 +1228,7 @@ export function ReporteEjecutivoVP({
                   height={65}
                   tick={{ fontSize: 10.5, fill: '#334155', fontWeight: 600 }}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#7893A8' }} />
                 <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
                 <Bar
                   dataKey="count"
@@ -1253,7 +1253,7 @@ export function ReporteEjecutivoVP({
                   {etapaData.map((entry, idx) => (
                     <Cell key={idx} fill={entry.color} />
                   ))}
-                  <LabelList dataKey="count" position="top" style={{ fontSize: 11, fontWeight: 700, fill: '#0f172a' }} />
+                  <LabelList dataKey="count" position="top" style={{ fontSize: 11, fontWeight: 700, fill: '#0B4670' }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -1263,12 +1263,12 @@ export function ReporteEjecutivoVP({
         {/* GRÁFICO 5: Tendencia Mensual de Demanda vs Avance */}
         <div style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-            <TrendingUp size={17} style={{ color: '#2563eb' }} />
-            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+            <TrendingUp size={17} style={{ color: '#FC6246' }} />
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
               5. Evolución Mensual: Ingreso de Demanda vs Avanzadas
             </h3>
           </div>
-          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+          <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#7893A8' }}>
             Comportamiento mensual del portafolio (iniciativas registradas vs planificadas/implementadas).
           </p>
           <div style={{ width: '100%', height: 310 }}>
@@ -1292,20 +1292,20 @@ export function ReporteEjecutivoVP({
               >
                 <defs>
                   <linearGradient id="execAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.28} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#07698E" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#07698E" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F3F7FA" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#3B5B75' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#7893A8' }} />
                 <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Area
                   type="monotone"
                   dataKey="registradas"
                   name="Total Registradas"
-                  stroke="#2563eb"
+                  stroke="#07698E"
                   strokeWidth={2.5}
                   fill="url(#execAreaGrad)"
                   cursor="pointer"
@@ -1314,9 +1314,9 @@ export function ReporteEjecutivoVP({
                   type="monotone"
                   dataKey="avanzadas"
                   name="Planificadas / Implementadas"
-                  stroke="#10b981"
+                  stroke="#00B8B2"
                   strokeWidth={2.5}
-                  dot={{ r: 4, fill: '#10b981' }}
+                  dot={{ r: 4, fill: '#00B8B2' }}
                   cursor="pointer"
                 />
               </ComposedChart>
@@ -1331,11 +1331,11 @@ export function ReporteEjecutivoVP({
       <div style={cardStyle}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
           <Activity size={17} style={{ color: '#f59e0b' }} />
-          <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+          <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
             6. Riesgo y Gobernanza por VP: Impacto SOX y Alta Complejidad (Top 10 VPs)
           </h3>
         </div>
-        <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#64748b' }}>
+        <p style={{ margin: '0 0 12px 0', fontSize: 11.5, color: '#7893A8' }}>
           Visibilidad de cumplimiento regulatorio (SOX) y carga técnica de alta complejidad por Vicepresidencia.
         </p>
         <div style={{ width: '100%', height: Math.max(360, complejidadSoxData.length * 42 + 60) }}>
@@ -1345,14 +1345,14 @@ export function ReporteEjecutivoVP({
               layout="vertical"
               margin={{ top: 8, right: 40, left: 16, bottom: 12 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
-              <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F7FA" horizontal={false} />
+              <XAxis type="number" tick={{ fontSize: 11, fill: '#7893A8' }} />
               <YAxis
                 type="category"
                 dataKey="vp"
                 width={230}
                 interval={0}
-                tick={{ fontSize: 11, fill: '#1e293b', fontWeight: 600 }}
+                tick={{ fontSize: 11, fill: '#0B4670', fontWeight: 600 }}
               />
               <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
               <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: 11, paddingBottom: 8 }} />
@@ -1375,7 +1375,7 @@ export function ReporteEjecutivoVP({
               <Bar
                 dataKey="altaComplejidad"
                 name="Complejidad Alta"
-                fill="#ef4444"
+                fill="#FC6246"
                 radius={[0, 4, 4, 0]}
                 cursor="pointer"
                 onClick={(barData: any) => {
@@ -1393,7 +1393,7 @@ export function ReporteEjecutivoVP({
               <Bar
                 dataKey="soxNo"
                 name="Estándar (No SOX)"
-                fill="#0ea5e9"
+                fill="#07698E"
                 radius={[0, 4, 4, 0]}
                 cursor="pointer"
                 onClick={(barData: any) => {
@@ -1418,17 +1418,17 @@ export function ReporteEjecutivoVP({
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Trash2 size={17} style={{ color: '#ef4444' }} />
-              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+              <Trash2 size={17} style={{ color: '#FC6246' }} />
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
                 7. Evolución de Iniciativas Eliminadas en el Tiempo (Depuración Temprana)
               </h3>
             </div>
-            <p style={{ margin: '3px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
+            <p style={{ margin: '3px 0 0 0', fontSize: 11.5, color: '#7893A8' }}>
               Muestra cronológicamente cuándo ocurrieron las eliminaciones (según fecha de eliminación o registro) frente a las activas, evidenciando su concentración al inicio.
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', padding: '4px 10px', borderRadius: 20 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#C93B22', background: '#FFF1EE', border: '1px solid #FCA897', padding: '4px 10px', borderRadius: 20 }}>
               {eliminadasTimelineData.totalElim} eliminadas en total
             </span>
             {eliminadasTimelineData.totalElim > 0 && (
@@ -1440,7 +1440,7 @@ export function ReporteEjecutivoVP({
         </div>
 
         {eliminadasTimelineData.totalElim === 0 ? (
-          <div style={{ textAlign: 'center', padding: '28px 16px', color: '#94a3b8', fontSize: 12 }}>
+          <div style={{ textAlign: 'center', padding: '28px 16px', color: '#7893A8', fontSize: 12 }}>
             No hay iniciativas eliminadas en el filtro actual (desmarca "Solo Portafolio Activo" si deseas visualizarlas).
           </div>
         ) : (
@@ -1459,15 +1459,15 @@ export function ReporteEjecutivoVP({
                   });
                 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#475569', fontWeight: 600 }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F3F7FA" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#3B5B75', fontWeight: 600 }} />
+                <YAxis tick={{ fontSize: 11, fill: '#7893A8' }} />
                 <Tooltip content={<ExecTooltip valueSuffix=" inic." />} />
                 <Legend verticalAlign="top" height={32} wrapperStyle={{ fontSize: 11 }} />
                 <Bar
                   dataKey="eliminadas"
                   name="Iniciativas Eliminadas"
-                  fill="#ef4444"
+                  fill="#FC6246"
                   radius={[5, 5, 0, 0]}
                   cursor="pointer"
                   onClick={(barData: any) => {
@@ -1484,16 +1484,16 @@ export function ReporteEjecutivoVP({
                     dataKey="eliminadas"
                     position="top"
                     formatter={(v: any) => (Number(v) > 0 ? v : '')}
-                    style={{ fontSize: 11, fontWeight: 800, fill: '#b91c1c' }}
+                    style={{ fontSize: 11, fontWeight: 800, fill: '#C93B22' }}
                   />
                 </Bar>
                 <Line
                   type="monotone"
                   dataKey="activas"
                   name="Iniciativas Activas Registradas"
-                  stroke="#2563eb"
+                  stroke="#07698E"
                   strokeWidth={2}
-                  dot={{ r: 3, fill: '#2563eb' }}
+                  dot={{ r: 3, fill: '#07698E' }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -1507,14 +1507,14 @@ export function ReporteEjecutivoVP({
       <div style={cardStyle}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0f172a' }}>
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#0B4670' }}>
               Resumen Ejecutivo Consolidado por Vicepresidencia
             </h3>
-            <p style={{ margin: '2px 0 0 0', fontSize: 11.5, color: '#64748b' }}>
+            <p style={{ margin: '2px 0 0 0', fontSize: 11.5, color: '#7893A8' }}>
               Haz clic en los encabezados para ordenar o en cualquier fila para abrir el pop-up interactivo.
             </p>
           </div>
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', padding: '4px 10px', borderRadius: 20 }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#0B4670', background: '#E6F3F7', padding: '4px 10px', borderRadius: 20 }}>
             {vpChartData.length} Vicepresidencias
           </span>
         </div>
@@ -1522,7 +1522,7 @@ export function ReporteEjecutivoVP({
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
-              <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ background: '#F3F7FA', borderBottom: '2px solid #DCE6EE', textAlign: 'left', color: '#3B5B75' }}>
                 {[
                   { key: 'vp' as const, label: 'Vicepresidencia Solicitante', align: 'left' as const },
                   { key: 'total' as const, label: 'Total', align: 'right' as const },
@@ -1545,7 +1545,7 @@ export function ReporteEjecutivoVP({
                         cursor: 'pointer',
                         userSelect: 'none',
                         whiteSpace: 'nowrap',
-                        color: isActive ? '#1d4ed8' : '#475569',
+                        color: isActive ? '#0B4670' : '#3B5B75',
                       }}
                       title={`Ordenar por ${col.label}`}
                     >
@@ -1583,21 +1583,21 @@ export function ReporteEjecutivoVP({
                       })
                     }
                     style={{
-                      borderBottom: '1px solid #f1f5f9',
-                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                      borderBottom: '1px solid #F3F7FA',
+                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#F3F7FA',
                       cursor: 'pointer',
                     }}
-                    onMouseOver={e => (e.currentTarget.style.backgroundColor = '#eff6ff')}
-                    onMouseOut={e => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
+                    onMouseOver={e => (e.currentTarget.style.backgroundColor = '#E6F3F7')}
+                    onMouseOut={e => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#F3F7FA')}
                   >
-                    <td style={{ padding: '10px 12px', fontWeight: 700, color: '#0f172a' }}>{row.vp}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#1d4ed8' }}>{row.total}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#475569' }}>{share}%</td>
+                    <td style={{ padding: '10px 12px', fontWeight: 700, color: '#0B4670' }}>{row.vp}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#0B4670' }}>{row.total}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#3B5B75' }}>{share}%</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: '#b45309' }}>{row.definicion}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#6d28d9' }}>{row.aprobacion}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#1d4ed8' }}>{row.ejecucion}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#047857', fontWeight: 700 }}>{row.completado}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 600, color: '#0f172a' }}>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#0B4670' }}>{row.aprobacion}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#0B4670' }}>{row.ejecucion}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#007E7A', fontWeight: 700 }}>{row.completado}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 600, color: '#0B4670' }}>
                       {formatSoles(row.inversionSoles)}
                     </td>
                   </tr>

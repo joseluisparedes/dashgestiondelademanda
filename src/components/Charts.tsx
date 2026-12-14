@@ -21,9 +21,9 @@ import { es } from 'date-fns/locale';
 import { countBy } from '../lib/utils';
 
 const PALETTE = [
-  '#1a73e8', '#f59e0b', '#34a853', '#ea4335',
-  '#9c27b0', '#00bcd4', '#ff9800', '#673ab7',
-  '#e91e63', '#4caf50',
+  '#FC6246', '#07698E', '#0B4670', '#00B8B2',
+  '#E04D33', '#155E8A', '#009994', '#3B7EA1',
+  '#FF8A75', '#4DD4CE',
 ];
 
 interface ChartsProps {
@@ -118,9 +118,9 @@ export function Charts({ iniciativas }: ChartsProps) {
   const complejidadStats = useMemo(() => {
     const total = iniciativas.length || 1;
     return [
-      { label: 'Alta',  color: '#ef4444', bg: '#fef2f2' },
-      { label: 'Media', color: '#f59e0b', bg: '#fffbeb' },
-      { label: 'Baja',  color: '#22c55e', bg: '#f0fdf4' },
+      { label: 'Alta',  color: '#FC6246', bg: '#FFF1EE' },
+      { label: 'Media', color: '#07698E', bg: '#E6F3F7' },
+      { label: 'Baja',  color: '#00B8B2', bg: '#E5F8F7' },
     ].map(c => ({
       ...c,
       count: iniciativas.filter(i => i.complejidad === c.label).length,
@@ -185,7 +185,7 @@ export function Charts({ iniciativas }: ChartsProps) {
             <XAxis dataKey="name" style={{ fontSize: '11px' }} />
             <YAxis style={{ fontSize: '11px' }} allowDecimals={false} />
             <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="value" name="Iniciativas" fill="#1a73e8" radius={[4, 4, 0, 0]}>
+            <Bar dataKey="value" name="Iniciativas" fill="#FC6246" radius={[4, 4, 0, 0]}>
               <LabelList
                 content={(props: any) => {
                   const { x, y, width, value } = props;
@@ -194,7 +194,7 @@ export function Charts({ iniciativas }: ChartsProps) {
                     <text
                       x={x + width / 2}
                       y={y - 6}
-                      fill="#0f172a"
+                      fill="#0B4670"
                       textAnchor="middle"
                       style={{ fontSize: '11px', fontWeight: 700 }}
                     >
@@ -226,7 +226,7 @@ export function Charts({ iniciativas }: ChartsProps) {
               tick={{ fill: '#475569' }}
             />
             <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="value" name="Iniciativas" fill="#8b5cf6" radius={[0, 4, 4, 0]}>
+            <Bar dataKey="value" name="Iniciativas" fill="#07698E" radius={[0, 4, 4, 0]}>
               <LabelList
                 content={(props: any) => {
                   const { x, y, width, height, value } = props;
@@ -235,7 +235,7 @@ export function Charts({ iniciativas }: ChartsProps) {
                     <text
                       x={x + width + 8}
                       y={y + height / 2}
-                      fill="#0f172a"
+                      fill="#0B4670"
                       textAnchor="start"
                       dominantBaseline="central"
                       style={{ fontSize: '11px', fontWeight: 700 }}
@@ -256,22 +256,22 @@ export function Charts({ iniciativas }: ChartsProps) {
           <AreaChart data={tendenciaData} margin={{ top: 20, right: 20, left: -20, bottom: 5 }}>
             <defs>
               <linearGradient id="colorNuevas" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#34a853" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#34a853" stopOpacity={0} />
+                <stop offset="5%" stopColor="#00B8B2" stopOpacity={0.35} />
+                <stop offset="95%" stopColor="#00B8B2" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#DCE6EE" />
             <XAxis dataKey="name" style={{ fontSize: '11px' }} />
             <YAxis style={{ fontSize: '11px' }} allowDecimals={false} />
             <Tooltip content={<CustomTooltip />} />
             <Area
               type="monotone"
               dataKey="Nuevas"
-              stroke="#34a853"
-              strokeWidth={2}
+              stroke="#00B8B2"
+              strokeWidth={2.5}
               fill="url(#colorNuevas)"
-              dot={{ r: 4, fill: '#34a853', stroke: '#ffffff', strokeWidth: 2 }}
-              activeDot={{ r: 6, fill: '#34a853' }}
+              dot={{ r: 4, fill: '#00B8B2', stroke: '#ffffff', strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: '#07698E' }}
             >
               <LabelList
                 content={(props: any) => {
@@ -281,7 +281,7 @@ export function Charts({ iniciativas }: ChartsProps) {
                     <text
                       x={x}
                       y={y - 10}
-                      fill="#166534"
+                      fill="#0B4670"
                       textAnchor="middle"
                       style={{ fontSize: '10px', fontWeight: 700 }}
                     >
@@ -335,7 +335,7 @@ export function Charts({ iniciativas }: ChartsProps) {
               tick={{ fill: '#475569' }}
             />
             <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="value" name="Iniciativas" fill="#9c27b0" radius={[0, 4, 4, 0]}>
+            <Bar dataKey="value" name="Iniciativas" fill="#FC6246" radius={[0, 4, 4, 0]}>
               <LabelList
                 content={(props: any) => {
                   const { x, y, width, height, value } = props;
@@ -344,7 +344,7 @@ export function Charts({ iniciativas }: ChartsProps) {
                     <text
                       x={x + width + 8}
                       y={y + height / 2}
-                      fill="#0f172a"
+                      fill="#0B4670"
                       textAnchor="start"
                       dominantBaseline="central"
                       style={{ fontSize: '11px', fontWeight: 700 }}
@@ -407,7 +407,7 @@ export function Charts({ iniciativas }: ChartsProps) {
                   );
                 }}
               />
-              <Bar dataKey="soles" name="Soles" fill="#06b6d4" radius={[0, 4, 4, 0]}>
+              <Bar dataKey="soles" name="Soles" fill="#07698E" radius={[0, 4, 4, 0]}>
                 <LabelList
                   content={(props: any) => {
                     const { x, y, width, height, value } = props;
@@ -416,7 +416,7 @@ export function Charts({ iniciativas }: ChartsProps) {
                       <text
                         x={x + width + 8}
                         y={y + height / 2}
-                        fill="#0e7490"
+                        fill="#0B4670"
                         textAnchor="start"
                         dominantBaseline="central"
                         style={{ fontSize: '11px', fontWeight: 700 }}
@@ -460,21 +460,21 @@ export function Charts({ iniciativas }: ChartsProps) {
       <ChartCard title="8. Impacto SOX">
         <div className="flex items-center justify-around flex-1 py-6 gap-6">
           <div className="flex flex-col items-center gap-2">
-            <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-sm bg-red-50 border-4 border-red-400">
-              <span className="text-3xl font-bold text-red-600">{soxStats.si}</span>
+            <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-sm bg-[#FFF1EE] border-4 border-[#FC6246]">
+              <span className="text-3xl font-bold text-[#FC6246]">{soxStats.si}</span>
             </div>
             <div className="text-center">
-              <div className="text-sm font-bold text-red-600">Con SOX</div>
-              <div className="text-xs text-gray-400">{soxStats.pctSi}% del total</div>
+              <div className="text-sm font-bold text-[#FC6246]">Con SOX</div>
+              <div className="text-xs text-[#7893A8]">{soxStats.pctSi}% del total</div>
             </div>
           </div>
           <div className="flex flex-col items-center gap-2">
-            <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-sm bg-emerald-50 border-4 border-emerald-400">
-              <span className="text-3xl font-bold text-emerald-600">{soxStats.no}</span>
+            <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-sm bg-[#E5F8F7] border-4 border-[#00B8B2]">
+              <span className="text-3xl font-bold text-[#007E7A]">{soxStats.no}</span>
             </div>
             <div className="text-center">
-              <div className="text-sm font-bold text-emerald-600">Sin SOX</div>
-              <div className="text-xs text-gray-400">{soxStats.pctNo}% del total</div>
+              <div className="text-sm font-bold text-[#007E7A]">Sin SOX</div>
+              <div className="text-xs text-[#7893A8]">{soxStats.pctNo}% del total</div>
             </div>
           </div>
         </div>

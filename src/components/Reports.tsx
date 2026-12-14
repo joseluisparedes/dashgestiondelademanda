@@ -479,8 +479,8 @@ export function getMotivoStyle(reason: string = '', category?: OutOfDateCategory
     return {
       bg: '#dcfce7',
       border: '#86efac',
-      color: '#166534',
-      dotColor: '#10b981',
+      color: '#007E7A',
+      dotColor: '#00B8B2',
       badgeLabel: 'En plazo SLA',
     };
   }
@@ -491,7 +491,7 @@ export function getMotivoStyle(reason: string = '', category?: OutOfDateCategory
       bg: '#ffedd5',
       border: '#fed7aa',
       color: '#9a3412',
-      dotColor: '#f97316',
+      dotColor: '#FC6246',
       badgeLabel: 'Fuera de SLA',
     };
   }
@@ -511,18 +511,18 @@ export function getMotivoStyle(reason: string = '', category?: OutOfDateCategory
   if (category === 'reestimacion' || r.includes('reestimación') || r.includes('re-estimación')) {
     if (r.includes('vencida')) {
       return {
-        bg: '#fee2e2',
+        bg: '#FFEAE6',
         border: '#fca5a5',
         color: '#991b1b',
-        dotColor: '#ef4444',
+        dotColor: '#FC6246',
         badgeLabel: 'Re-estimación vencida',
       };
     }
     return {
-      bg: '#ede9fe',
+      bg: '#E8F0F6',
       border: '#c4b5fd',
       color: '#5b21b6',
-      dotColor: '#8b5cf6',
+      dotColor: '#0B4670',
       badgeLabel: 'Re-estimación sin fin',
     };
   }
@@ -530,10 +530,10 @@ export function getMotivoStyle(reason: string = '', category?: OutOfDateCategory
   // 5. Fecha Fin Vencida respecto a hoy
   if (r.includes('vencida')) {
     return {
-      bg: '#fee2e2',
+      bg: '#FFEAE6',
       border: '#fca5a5',
       color: '#991b1b',
-      dotColor: '#ef4444',
+      dotColor: '#FC6246',
       badgeLabel: 'Fecha fin vencida',
     };
   }
@@ -551,10 +551,10 @@ export function getMotivoStyle(reason: string = '', category?: OutOfDateCategory
 
   // Fallback por defecto
   return {
-    bg: '#f1f5f9',
-    border: '#cbd5e1',
+    bg: '#F3F7FA',
+    border: '#C2D4E2',
     color: '#334155',
-    dotColor: '#64748b',
+    dotColor: '#7893A8',
     badgeLabel: 'Pendiente',
   };
 }
@@ -679,14 +679,14 @@ function MacroMultiSelect({
           fontWeight: 700,
           letterSpacing: '0.04em',
           textTransform: 'uppercase',
-          color: '#475569',
+          color: '#3B5B75',
           marginBottom: 5,
         }}
       >
-        <span style={{ color: '#3b82f6' }}>{icon}</span>
+        <span style={{ color: '#FC6246' }}>{icon}</span>
         <span>{label}</span>
         {options.length > 0 && (
-          <span style={{ color: '#94a3b8', fontWeight: 500, fontSize: 9 }}>({options.length})</span>
+          <span style={{ color: '#7893A8', fontWeight: 500, fontSize: 9 }}>({options.length})</span>
         )}
       </label>
 
@@ -700,9 +700,9 @@ function MacroMultiSelect({
           textAlign: 'left',
           fontSize: 11,
           borderRadius: 8,
-          border: hasSelection ? '1.5px solid #3b82f6' : '1.5px solid #cbd5e1',
-          background: hasSelection ? '#eff6ff' : '#ffffff',
-          color: hasSelection ? '#1d4ed8' : '#334155',
+          border: hasSelection ? '1.5px solid #07698E' : '1.5px solid #C2D4E2',
+          background: hasSelection ? '#FFF1EE' : '#ffffff',
+          color: hasSelection ? '#0B4670' : '#334155',
           fontWeight: hasSelection ? 700 : 500,
           padding: '6px 10px',
           display: 'flex',
@@ -730,7 +730,7 @@ function MacroMultiSelect({
           style={{
             flexShrink: 0,
             transform: open ? 'rotate(180deg)' : 'none',
-            color: hasSelection ? '#2563eb' : '#64748b',
+            color: hasSelection ? '#FC6246' : '#7893A8',
             transition: 'transform 0.15s',
           }}
         />
@@ -793,10 +793,10 @@ function MacroMultiSelect({
                       fontSize: 9,
                       padding: '2px 7px',
                       borderRadius: 20,
-                      background: '#eff6ff',
-                      color: '#1d4ed8',
+                      background: '#E6F3F7',
+                      color: '#0B4670',
                       fontWeight: 700,
-                      border: '1px solid #bfdbfe',
+                      border: '1px solid #C2D4E2',
                     }}
                   >
                     <span style={{ maxWidth: 110, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -805,7 +805,7 @@ function MacroMultiSelect({
                     <button
                       type="button"
                       onClick={e => { e.stopPropagation(); toggle(v); }}
-                      style={{ display: 'flex', alignItems: 'center', background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: '#3b82f6' }}
+                      style={{ display: 'flex', alignItems: 'center', background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: '#FC6246' }}
                     >
                       <X size={9} />
                     </button>
@@ -815,8 +815,8 @@ function MacroMultiSelect({
             </div>
           ) : (
             /* Cuando hay más de 3 seleccionados, mostrar resumen limpio sin desbordar el grid */
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: '3px 6px', background: '#f8fafc', borderRadius: 6, border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: 10, color: '#475569', fontWeight: 600 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: '3px 6px', background: '#F3F7FA', borderRadius: 6, border: '1px solid #DCE6EE' }}>
+              <span style={{ fontSize: 10, color: '#3B5B75', fontWeight: 600 }}>
                 {selected.length === options.length
                   ? `Todas (${options.length}) activas`
                   : `${selected.length} de ${options.length} seleccionadas`}
@@ -828,7 +828,7 @@ function MacroMultiSelect({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 3,
-                  background: '#fee2e2',
+                  background: '#FFEAE6',
                   border: '1px solid #fca5a5',
                   color: '#991b1b',
                   fontSize: 9,
@@ -853,7 +853,7 @@ function MacroMultiSelect({
             top: 'calc(100% + 4px)',
             left: 0,
             background: '#ffffff',
-            border: '1px solid #cbd5e1',
+            border: '1px solid #C2D4E2',
             borderRadius: 10,
             boxShadow: '0 16px 36px -4px rgba(0,0,0,0.18), 0 6px 16px rgba(0,0,0,0.08)',
             minWidth: 260,
@@ -870,8 +870,8 @@ function MacroMultiSelect({
           <div
             style={{
               display: 'flex',
-              borderBottom: '1px solid #f1f5f9',
-              background: '#f8fafc',
+              borderBottom: '1px solid #F3F7FA',
+              background: '#F3F7FA',
             }}
           >
             <button
@@ -882,10 +882,10 @@ function MacroMultiSelect({
                 textAlign: 'center',
                 padding: '6px 8px',
                 fontSize: 10.5,
-                color: '#2563eb',
+                color: '#FC6246',
                 background: 'transparent',
                 border: 'none',
-                borderRight: hasSelection ? '1px solid #e2e8f0' : 'none',
+                borderRight: hasSelection ? '1px solid #DCE6EE' : 'none',
                 cursor: 'pointer',
                 fontWeight: 700,
               }}
@@ -901,7 +901,7 @@ function MacroMultiSelect({
                   textAlign: 'center',
                   padding: '6px 8px',
                   fontSize: 10.5,
-                  color: '#ef4444',
+                  color: '#FC6246',
                   background: 'transparent',
                   border: 'none',
                   cursor: 'pointer',
@@ -915,29 +915,29 @@ function MacroMultiSelect({
 
           {/* Buscador interno si hay más de 6 opciones */}
           {options.length > 6 && (
-            <div style={{ padding: '6px 8px', borderBottom: '1px solid #f1f5f9' }}>
+            <div style={{ padding: '6px 8px', borderBottom: '1px solid #F3F7FA' }}>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: 6,
-                  background: '#f8fafc',
+                  background: '#F3F7FA',
                   padding: '4px 8px',
                   borderRadius: 6,
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #DCE6EE',
                 }}
               >
-                <Search size={11} style={{ color: '#94a3b8' }} />
+                <Search size={11} style={{ color: '#7893A8' }} />
                 <input
                   type="text"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder="Buscar..."
-                  style={{ border: 'none', background: 'transparent', fontSize: 11, outline: 'none', width: '100%', color: '#1e293b' }}
+                  style={{ border: 'none', background: 'transparent', fontSize: 11, outline: 'none', width: '100%', color: '#0B4670' }}
                   onClick={e => e.stopPropagation()}
                 />
                 {search && (
-                  <button type="button" onClick={() => setSearch('')} style={{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', color: '#94a3b8' }}>
+                  <button type="button" onClick={() => setSearch('')} style={{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', color: '#7893A8' }}>
                     <X size={10} />
                   </button>
                 )}
@@ -948,7 +948,7 @@ function MacroMultiSelect({
           {/* Lista de opciones scrolleable */}
           <div style={{ overflowY: 'auto', maxHeight: 230 }}>
             {filteredOptions.length === 0 ? (
-              <div style={{ padding: '12px 14px', fontSize: 11, color: '#94a3b8', textAlign: 'center' }}>
+              <div style={{ padding: '12px 14px', fontSize: 11, color: '#7893A8', textAlign: 'center' }}>
                 No hay coincidencias
               </div>
             ) : (
@@ -965,12 +965,12 @@ function MacroMultiSelect({
                         gap: 8,
                         padding: '6px 10px',
                         cursor: 'pointer',
-                        background: isSelected ? '#f8fafc' : 'transparent',
-                        borderBottom: '1px solid #f8fafc',
+                        background: isSelected ? '#F3F7FA' : 'transparent',
+                        borderBottom: '1px solid #F3F7FA',
                         transition: 'background 0.1s',
                       }}
-                      onMouseEnter={e => { if (!isSelected) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
-                      onMouseLeave={e => { if (!isSelected) e.currentTarget.style.backgroundColor = isSelected ? '#f8fafc' : 'transparent'; }}
+                      onMouseEnter={e => { if (!isSelected) e.currentTarget.style.backgroundColor = '#F3F7FA'; }}
+                      onMouseLeave={e => { if (!isSelected) e.currentTarget.style.backgroundColor = isSelected ? '#F3F7FA' : 'transparent'; }}
                     >
                       <input
                         type="checkbox"
@@ -1017,21 +1017,21 @@ function MacroMultiSelect({
                       gap: 8,
                       padding: '7px 12px',
                       fontSize: 11,
-                      color: opt === EMPTY_SENTINEL ? '#b45309' : isSelected ? '#1d4ed8' : '#334155',
+                      color: opt === EMPTY_SENTINEL ? '#b45309' : isSelected ? '#0B4670' : '#334155',
                       cursor: 'pointer',
                       fontWeight: isSelected ? 700 : 400,
                       fontStyle: opt === EMPTY_SENTINEL ? 'italic' : 'normal',
-                      background: isSelected ? '#eff6ff' : 'transparent',
+                      background: isSelected ? '#E6F3F7' : 'transparent',
                       transition: 'background 0.1s',
                     }}
-                    onMouseEnter={e => { if (!isSelected) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
+                    onMouseEnter={e => { if (!isSelected) e.currentTarget.style.backgroundColor = '#F3F7FA'; }}
                     onMouseLeave={e => { if (!isSelected) e.currentTarget.style.backgroundColor = 'transparent'; }}
                   >
                     <input
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => toggle(opt)}
-                      style={{ width: 13, height: 13, accentColor: '#3b82f6', flexShrink: 0 }}
+                      style={{ width: 13, height: 13, accentColor: '#07698E', flexShrink: 0 }}
                     />
                     <span>{displayLabel(opt)}</span>
                   </label>
@@ -1056,8 +1056,8 @@ function SpoToggle({
   onChange: (next: string[]) => void;
 }) {
   const OPTIONS = [
-    { val: 'SI', label: 'SI', activeBg: '#ecfdf5', activeBorder: '#10b981', activeColor: '#047857' },
-    { val: 'NO', label: 'NO', activeBg: '#f1f5f9', activeBorder: '#64748b', activeColor: '#334155' },
+    { val: 'SI', label: 'SI', activeBg: '#E5F8F7', activeBorder: '#00B8B2', activeColor: '#007E7A' },
+    { val: 'NO', label: 'NO', activeBg: '#F3F7FA', activeBorder: '#7893A8', activeColor: '#334155' },
     { val: EMPTY_SENTINEL, label: '—', activeBg: '#fffbeb', activeBorder: '#f59e0b', activeColor: '#b45309' },
   ];
   const toggle = (v: string) =>
@@ -1074,7 +1074,7 @@ function SpoToggle({
           fontWeight: 700,
           letterSpacing: '0.04em',
           textTransform: 'uppercase',
-          color: '#475569',
+          color: '#3B5B75',
           marginBottom: 5,
         }}
       >
@@ -1093,9 +1093,9 @@ function SpoToggle({
                 fontWeight: 700,
                 padding: '6px 12px',
                 borderRadius: 8,
-                border: `1.5px solid ${active ? o.activeBorder : '#cbd5e1'}`,
+                border: `1.5px solid ${active ? o.activeBorder : '#C2D4E2'}`,
                 background: active ? o.activeBg : '#ffffff',
-                color: active ? o.activeColor : '#64748b',
+                color: active ? o.activeColor : '#7893A8',
                 cursor: 'pointer',
                 boxShadow: active ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 transition: 'all 0.15s',
@@ -1122,12 +1122,12 @@ function ReportTooltip({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '8px 12px', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: 12 }}>
-      {label && <div style={{ fontWeight: 700, color: '#1e293b', marginBottom: 4 }}>{label}</div>}
+    <div style={{ background: '#fff', border: '1px solid #DCE6EE', borderRadius: 8, padding: '8px 12px', boxShadow: '0 4px 12px rgba(0,0,0,0.08)', fontSize: 12 }}>
+      {label && <div style={{ fontWeight: 700, color: '#0B4670', marginBottom: 4 }}>{label}</div>}
       {payload.map((p, i) => (
-        <div key={i} style={{ color: '#64748b', display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: p.fill || '#94a3b8', flexShrink: 0 }} />
-          {p.name}: <span style={{ fontWeight: 700, color: '#0f172a' }}>{p.value}</span>
+        <div key={i} style={{ color: '#7893A8', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: p.fill || '#7893A8', flexShrink: 0 }} />
+          {p.name}: <span style={{ fontWeight: 700, color: '#0B4670' }}>{p.value}</span>
         </div>
       ))}
     </div>
@@ -1149,14 +1149,14 @@ function ReportCard({
   children: React.ReactNode;
 }) {
   return (
-    <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e2e8f0', boxShadow: '0 2px 12px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
-      <div style={{ padding: '14px 20px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc' }}>
+    <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #DCE6EE', boxShadow: '0 2px 12px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
+      <div style={{ padding: '14px 20px', borderBottom: '1px solid #F3F7FA', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F3F7FA' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ color: '#3b82f6', display: 'flex' }}>{icon}</span>
-          <h3 style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', letterSpacing: '-0.01em', margin: 0 }}>{title}</h3>
+          <span style={{ color: '#FC6246', display: 'flex' }}>{icon}</span>
+          <h3 style={{ fontSize: 13, fontWeight: 700, color: '#0B4670', letterSpacing: '-0.01em', margin: 0 }}>{title}</h3>
           {badge}
         </div>
-        <span style={{ fontSize: 10, color: '#94a3b8', display: 'flex', alignItems: 'center', gap: 3 }}>
+        <span style={{ fontSize: 10, color: '#7893A8', display: 'flex', alignItems: 'center', gap: 3 }}>
           <ExternalLink size={10} /> Haz clic en filas o gráficos para ver detalle
         </span>
       </div>
@@ -1172,7 +1172,7 @@ function EtapasLegend({ etapas }: { etapas: any[] }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
       {etapas.map(e => (
-        <span key={e.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 10, color: '#475569', padding: '2px 8px', borderRadius: 20, background: e.bgColor, border: `1px solid ${e.color}22` }}>
+        <span key={e.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 10, color: '#3B5B75', padding: '2px 8px', borderRadius: 20, background: e.bgColor, border: `1px solid ${e.color}22` }}>
           <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 2, background: e.color }} />
           {e.label}
         </span>
@@ -1228,7 +1228,7 @@ function ClickableCell({ label, onClick, title }: { label: string; onClick: () =
       style={{
         background: 'none', border: 'none', padding: 0, cursor: 'pointer',
         display: 'flex', alignItems: 'center', gap: 5,
-        color: hov ? '#1d4ed8' : '#2563eb', fontWeight: 600, fontSize: 12,
+        color: hov ? '#0B4670' : '#07698E', fontWeight: 600, fontSize: 12,
         textDecoration: hov ? 'underline' : 'none', transition: 'color 0.12s',
       }}
     >
@@ -1316,10 +1316,10 @@ function getEstimacionBadgeItems(items: OutOfDateItem[]): MotivoBadgeItem[] {
       key: 'vencidas',
       count: vencidas,
       label: `${vencidas} vencida${vencidas > 1 ? 's' : ''}`,
-      bg: '#fee2e2',
+      bg: '#FFEAE6',
       border: '#fca5a5',
       color: '#991b1b',
-      dotColor: '#ef4444',
+      dotColor: '#FC6246',
     });
   }
 
@@ -1330,8 +1330,8 @@ function getEstimacionBadgeItems(items: OutOfDateItem[]): MotivoBadgeItem[] {
       label: `${enSLA} en SLA`,
       bg: '#dcfce7',
       border: '#86efac',
-      color: '#166534',
-      dotColor: '#10b981',
+      color: '#007E7A',
+      dotColor: '#00B8B2',
     });
   }
 
@@ -1343,7 +1343,7 @@ function getEstimacionBadgeItems(items: OutOfDateItem[]): MotivoBadgeItem[] {
       bg: '#ffedd5',
       border: '#fed7aa',
       color: '#9a3412',
-      dotColor: '#f97316',
+      dotColor: '#FC6246',
     });
   }
 
@@ -1400,10 +1400,10 @@ function getReestimacionBadgeItems(items: OutOfDateItem[]): MotivoBadgeItem[] {
       key: 'reestVencidas',
       count: vencidas,
       label: `${vencidas} vencida${vencidas > 1 ? 's' : ''}`,
-      bg: '#ede9fe',
+      bg: '#E8F0F6',
       border: '#c4b5fd',
       color: '#5b21b6',
-      dotColor: '#8b5cf6',
+      dotColor: '#0B4670',
     });
   }
   if (sinFin > 0) {
@@ -1411,9 +1411,9 @@ function getReestimacionBadgeItems(items: OutOfDateItem[]): MotivoBadgeItem[] {
       key: 'reestSinFin',
       count: sinFin,
       label: `${sinFin} sin fin`,
-      bg: '#f5f3ff',
-      border: '#ddd6fe',
-      color: '#6d28d9',
+      bg: '#E8F0F6',
+      border: '#C2D4E2',
+      color: '#0B4670',
       dotColor: '#a78bfa',
     });
   }
@@ -1836,9 +1836,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           justifyContent: 'space-between',
           gap: 12,
           padding: '12px 16px',
-          background: '#f8fafc',
+          background: '#F3F7FA',
           borderRadius: 12,
-          border: '1px solid #e2e8f0',
+          border: '1px solid #DCE6EE',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -1847,7 +1847,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
               width: 32,
               height: 32,
               borderRadius: 8,
-              background: 'linear-gradient(135deg, #ef4444 0%, #f97316 100%)',
+              background: 'linear-gradient(135deg, #FC6246 0%, #FC6246 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1858,10 +1858,10 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
             <AlertTriangle size={16} />
           </div>
           <div>
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', margin: 0 }}>
+            <h4 style={{ fontSize: 13, fontWeight: 700, color: '#0B4670', margin: 0 }}>
               Control de Fechas por Líder de Dominio
             </h4>
-            <p style={{ fontSize: 11, color: '#64748b', margin: 0 }}>
+            <p style={{ fontSize: 11, color: '#7893A8', margin: 0 }}>
               Detección de desfases en etapas de Estimación, Re-estimación y Planificación comparadas contra la fecha de hoy
             </p>
           </div>
@@ -1871,7 +1871,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
         <div
           style={{
             display: 'inline-flex',
-            background: '#e2e8f0',
+            background: '#DCE6EE',
             padding: 3,
             borderRadius: 10,
             gap: 2,
@@ -1891,7 +1891,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
               border: 'none',
               cursor: 'pointer',
               background: activeTab === 'consolidado' ? '#ffffff' : 'transparent',
-              color: activeTab === 'consolidado' ? '#0f172a' : '#64748b',
+              color: activeTab === 'consolidado' ? '#0B4670' : '#7893A8',
               boxShadow: activeTab === 'consolidado' ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
               transition: 'all 0.15s ease',
             }}
@@ -1904,8 +1904,8 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 fontWeight: 700,
                 padding: '1px 6px',
                 borderRadius: 12,
-                background: activeTab === 'consolidado' ? '#0f172a' : '#cbd5e1',
-                color: activeTab === 'consolidado' ? '#ffffff' : '#475569',
+                background: activeTab === 'consolidado' ? '#0B4670' : '#C2D4E2',
+                color: activeTab === 'consolidado' ? '#ffffff' : '#3B5B75',
               }}
             >
               {allOutOfDateItems.length}
@@ -1926,7 +1926,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
               border: 'none',
               cursor: 'pointer',
               background: activeTab === 'estimacion' ? '#ffffff' : 'transparent',
-              color: activeTab === 'estimacion' ? '#d97706' : '#64748b',
+              color: activeTab === 'estimacion' ? '#d97706' : '#7893A8',
               boxShadow: activeTab === 'estimacion' ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
               transition: 'all 0.15s ease',
             }}
@@ -1962,12 +1962,12 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
               border: 'none',
               cursor: 'pointer',
               background: activeTab === 'reestimacion' ? '#ffffff' : 'transparent',
-              color: activeTab === 'reestimacion' ? '#7c3aed' : '#64748b',
+              color: activeTab === 'reestimacion' ? '#0B4670' : '#7893A8',
               boxShadow: activeTab === 'reestimacion' ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
               transition: 'all 0.15s ease',
             }}
           >
-            <RotateCcw size={13} style={{ color: '#7c3aed' }} />
+            <RotateCcw size={13} style={{ color: '#0B4670' }} />
             <span>Re-estimaciones</span>
             <span
               style={{
@@ -1975,9 +1975,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 fontWeight: 700,
                 padding: '1px 6px',
                 borderRadius: 12,
-                background: '#f5f3ff',
-                color: '#6d28d9',
-                border: '1px solid #ddd6fe',
+                background: '#E8F0F6',
+                color: '#0B4670',
+                border: '1px solid #C2D4E2',
               }}
             >
               {itemsReestimacion.length}
@@ -1998,7 +1998,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
               border: 'none',
               cursor: 'pointer',
               background: activeTab === 'planificacion' ? '#ffffff' : 'transparent',
-              color: activeTab === 'planificacion' ? '#e11d48' : '#64748b',
+              color: activeTab === 'planificacion' ? '#e11d48' : '#7893A8',
               boxShadow: activeTab === 'planificacion' ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
               transition: 'all 0.15s ease',
             }}
@@ -2029,8 +2029,8 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
         <div
           onClick={() => handleOpenCategory('consolidado')}
           style={{
-            background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-            border: '1px solid #e2e8f0',
+            background: 'linear-gradient(135deg, #ffffff 0%, #F3F7FA 100%)',
+            border: '1px solid #DCE6EE',
             borderRadius: 12,
             padding: '12px 16px',
             display: 'flex',
@@ -2040,18 +2040,18 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
             transition: 'all 0.15s',
           }}
-          onMouseEnter={e => (e.currentTarget.style.borderColor = '#94a3b8')}
-          onMouseLeave={e => (e.currentTarget.style.borderColor = '#e2e8f0')}
+          onMouseEnter={e => (e.currentTarget.style.borderColor = '#7893A8')}
+          onMouseLeave={e => (e.currentTarget.style.borderColor = '#DCE6EE')}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Total Desfases Detectados</span>
-            <AlertTriangle size={15} style={{ color: '#f97316' }} />
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Total Desfases Detectados</span>
+            <AlertTriangle size={15} style={{ color: '#FC6246' }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 4 }}>
-            <span style={{ fontSize: 22, fontWeight: 800, color: '#0f172a' }}>{allOutOfDateItems.length}</span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>iniciativas vs hoy</span>
+            <span style={{ fontSize: 22, fontWeight: 800, color: '#0B4670' }}>{allOutOfDateItems.length}</span>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>iniciativas vs hoy</span>
           </div>
-          <span style={{ fontSize: 10, color: '#3b82f6', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
+          <span style={{ fontSize: 10, color: '#FC6246', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
             <ExternalLink size={9} /> Ver todas
           </span>
         </div>
@@ -2088,8 +2088,8 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
         <div
           onClick={() => handleOpenCategory('reestimacion')}
           style={{
-            background: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)',
-            border: '1px solid #ddd6fe',
+            background: 'linear-gradient(135deg, #E8F0F6 0%, #E8F0F6 100%)',
+            border: '1px solid #C2D4E2',
             borderRadius: 12,
             padding: '12px 16px',
             display: 'flex',
@@ -2103,13 +2103,13 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: 11, fontWeight: 600, color: '#5b21b6' }}>Fecha Fin Re-estimación</span>
-            <RotateCcw size={15} style={{ color: '#7c3aed' }} />
+            <RotateCcw size={15} style={{ color: '#0B4670' }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 4 }}>
-            <span style={{ fontSize: 22, fontWeight: 800, color: '#6d28d9' }}>{itemsReestimacion.length}</span>
+            <span style={{ fontSize: 22, fontWeight: 800, color: '#0B4670' }}>{itemsReestimacion.length}</span>
             <span style={{ fontSize: 11, color: '#5b21b6', opacity: 0.8 }}>en Por Reestimar vs hoy</span>
           </div>
-          <span style={{ fontSize: 10, color: '#6d28d9', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
+          <span style={{ fontSize: 10, color: '#0B4670', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
             <ExternalLink size={9} /> Ver detalle de Re-estimaciones
           </span>
         </div>
@@ -2153,12 +2153,12 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <p style={{ fontSize: 10, color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
+              <p style={{ fontSize: 10, color: '#7893A8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
                 Distribución Comparativa por Líder de Dominio (Top 15 con más retrasos vs Hoy)
               </p>
             </div>
             {chartDataConsolidado.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 Excelente: No se registran líderes con iniciativas fuera de fecha con los filtros actuales.
               </div>
             ) : (
@@ -2166,7 +2166,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 <BarChart data={chartDataConsolidado} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
                   <Legend wrapperStyle={{ fontSize: 11, paddingTop: 6 }} />
                   <Bar dataKey="Estimación" stackId="a" fill="#f59e0b" radius={[0, 0, 0, 0]}>
@@ -2180,7 +2180,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                             <text
                               x={x + width + 8}
                               y={y + height / 2}
-                              fill="#0f172a"
+                              fill="#0B4670"
                               textAnchor="start"
                               dominantBaseline="central"
                               style={{ fontSize: 11, fontWeight: 700 }}
@@ -2193,7 +2193,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                       }}
                     />
                   </Bar>
-                  <Bar dataKey="Re-estimación" stackId="a" fill="#8b5cf6" radius={[0, 0, 0, 0]}>
+                  <Bar dataKey="Re-estimación" stackId="a" fill="#0B4670" radius={[0, 0, 0, 0]}>
                     <LabelList
                       content={(props: any) => {
                         const { index, x, y, width, height } = props;
@@ -2204,7 +2204,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                             <text
                               x={x + width + 8}
                               y={y + height / 2}
-                              fill="#0f172a"
+                              fill="#0B4670"
                               textAnchor="start"
                               dominantBaseline="central"
                               style={{ fontSize: 11, fontWeight: 700 }}
@@ -2228,7 +2228,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                             <text
                               x={x + width + 8}
                               y={y + height / 2}
-                              fill="#0f172a"
+                              fill="#0B4670"
                               textAnchor="start"
                               dominantBaseline="central"
                               style={{ fontSize: 11, fontWeight: 700 }}
@@ -2261,9 +2261,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                   gap: 6,
                   fontSize: 11,
                   fontWeight: 600,
-                  color: hiddenConsolidatedCols.size > 0 ? '#2563eb' : '#475569',
-                  background: hiddenConsolidatedCols.size > 0 ? '#eff6ff' : '#fff',
-                  border: hiddenConsolidatedCols.size > 0 ? '1px solid #bfdbfe' : '1px solid #cbd5e1',
+                  color: hiddenConsolidatedCols.size > 0 ? '#07698E' : '#3B5B75',
+                  background: hiddenConsolidatedCols.size > 0 ? '#E6F3F7' : '#fff',
+                  border: hiddenConsolidatedCols.size > 0 ? '1px solid #C2D4E2' : '1px solid #C2D4E2',
                   borderRadius: 6,
                   padding: '4px 10px',
                   cursor: 'pointer',
@@ -2271,7 +2271,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 }}
                 title="Ocultar / Mostrar columnas de la tabla"
               >
-                <Columns3 size={13} style={{ color: hiddenConsolidatedCols.size > 0 ? '#2563eb' : '#64748b' }} />
+                <Columns3 size={13} style={{ color: hiddenConsolidatedCols.size > 0 ? '#07698E' : '#7893A8' }} />
                 <span>Columnas ({CONSOLIDATED_COLUMNS.length - hiddenConsolidatedCols.size}/{CONSOLIDATED_COLUMNS.length})</span>
                 <ChevronDown size={11} />
               </button>
@@ -2289,20 +2289,20 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                       marginTop: 4,
                       width: 240,
                       background: '#fff',
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid #DCE6EE',
                       borderRadius: 10,
                       boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)',
                       zIndex: 50,
                       padding: 10,
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 6, marginBottom: 6, borderBottom: '1px solid #f1f5f9' }}>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: '#1e293b' }}>Columnas Visibles</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 6, marginBottom: 6, borderBottom: '1px solid #F3F7FA' }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#0B4670' }}>Columnas Visibles</span>
                       {hiddenConsolidatedCols.size > 0 && (
                         <button
                           type="button"
                           onClick={showAllConsolidatedCols}
-                          style={{ fontSize: 10, color: '#2563eb', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
+                          style={{ fontSize: 10, color: '#FC6246', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
                         >
                           Mostrar todas
                         </button>
@@ -2322,7 +2322,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                               borderRadius: 6,
                               fontSize: 11,
                               cursor: 'pointer',
-                              background: isVis ? 'transparent' : '#f8fafc',
+                              background: isVis ? 'transparent' : '#F3F7FA',
                               userSelect: 'none',
                             }}
                           >
@@ -2331,9 +2331,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                                 type="checkbox"
                                 checked={isVis}
                                 onChange={() => toggleConsolidatedCol(col.id)}
-                                style={{ cursor: 'pointer', accentColor: '#2563eb' }}
+                                style={{ cursor: 'pointer', accentColor: '#07698E' }}
                               />
-                              <span style={{ color: isVis ? '#1e293b' : '#94a3b8', textDecoration: isVis ? 'none' : 'line-through', fontWeight: isVis ? 500 : 400 }}>
+                              <span style={{ color: isVis ? '#0B4670' : '#7893A8', textDecoration: isVis ? 'none' : 'line-through', fontWeight: isVis ? 500 : 400 }}>
                                 {col.label}
                               </span>
                             </div>
@@ -2346,12 +2346,12 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                         );
                       })}
                     </div>
-                    <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#94a3b8' }}>
+                    <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px solid #F3F7FA', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7893A8' }}>
                       <span>{hiddenConsolidatedCols.size} columna(s) oculta(s)</span>
                       <button
                         type="button"
                         onClick={() => setShowConsolidatedColPicker(false)}
-                        style={{ fontSize: 10, background: '#f1f5f9', border: 'none', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', color: '#475569', fontWeight: 600 }}
+                        style={{ fontSize: 10, background: '#F3F7FA', border: 'none', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', color: '#3B5B75', fontWeight: 600 }}
                       >
                         Cerrar
                       </button>
@@ -2366,34 +2366,34 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
+                <tr style={{ background: '#F3F7FA' }}>
                   {!hiddenConsolidatedCols.has('lider') && (
-                    <th onClick={() => toggleSort('lider')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
+                    <th onClick={() => toggleSort('lider')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>Líder de Dominio <SortIcon field="lider" /></span>
                     </th>
                   )}
                   {!hiddenConsolidatedCols.has('estimacion') && (
-                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#b45309', borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#b45309', borderBottom: '2px solid #DCE6EE', whiteSpace: 'nowrap' }}>
                       Estimaciones
                     </th>
                   )}
                   {!hiddenConsolidatedCols.has('reestimacion') && (
-                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#6d28d9', borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#0B4670', borderBottom: '2px solid #DCE6EE', whiteSpace: 'nowrap' }}>
                       Re-estimaciones
                     </th>
                   )}
                   {!hiddenConsolidatedCols.has('planificacion') && (
-                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#be123c', borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#be123c', borderBottom: '2px solid #DCE6EE', whiteSpace: 'nowrap' }}>
                       Planificación
                     </th>
                   )}
                   {!hiddenConsolidatedCols.has('total') && (
-                    <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
+                    <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
                       <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>Total <SortIcon field="total" /></span>
                     </th>
                   )}
                   {!hiddenConsolidatedCols.has('accion') && (
-                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', whiteSpace: 'nowrap' }}>
                       Acción
                     </th>
                   )}
@@ -2404,7 +2404,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                   <tr>
                     <td
                       colSpan={CONSOLIDATED_COLUMNS.length - hiddenConsolidatedCols.size}
-                      style={{ padding: '24px 12px', textAlign: 'center', color: '#94a3b8', fontStyle: 'italic' }}
+                      style={{ padding: '24px 12px', textAlign: 'center', color: '#7893A8', fontStyle: 'italic' }}
                     >
                       No hay líderes de dominio con desfases en las columnas visibles.
                     </td>
@@ -2417,7 +2417,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                     const planBadges = getPlanificacionBadgeItems(row.itemsPlan);
 
                     return (
-                      <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                         {!hiddenConsolidatedCols.has('lider') && (
                           <td style={{ padding: '10px 12px' }}>
                             <ClickableCell label={optLabel(row.lider)} onClick={() => handleOpenCategory('consolidado', row.lider)} title={`Ver detalle de iniciativas de: ${optLabel(row.lider)}`} />
@@ -2461,7 +2461,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                                 <MotivosBadgesList badges={estBadges} />
                               </div>
                             ) : (
-                              <span style={{ color: '#cbd5e1' }}>—</span>
+                              <span style={{ color: '#C2D4E2' }}>—</span>
                             )}
                           </td>
                         )}
@@ -2480,7 +2480,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                                   borderRadius: 8,
                                   transition: 'background 0.12s',
                                 }}
-                                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#f5f3ff44')}
+                                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#E8F0F644')}
                                 onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'transparent')}
                                 title={`Ver re-estimaciones de ${optLabel(row.lider)}`}
                               >
@@ -2493,9 +2493,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                                     fontWeight: 800,
                                     padding: '2px 9px',
                                     borderRadius: 20,
-                                    background: '#f5f3ff',
-                                    color: '#6d28d9',
-                                    border: '1px solid #ddd6fe',
+                                    background: '#E8F0F6',
+                                    color: '#0B4670',
+                                    border: '1px solid #C2D4E2',
                                   }}
                                 >
                                   {row.reestimacionCount}
@@ -2503,7 +2503,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                                 <MotivosBadgesList badges={reestBadges} />
                               </div>
                             ) : (
-                              <span style={{ color: '#cbd5e1' }}>—</span>
+                              <span style={{ color: '#C2D4E2' }}>—</span>
                             )}
                           </td>
                         )}
@@ -2545,23 +2545,23 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                                 <MotivosBadgesList badges={planBadges} />
                               </div>
                             ) : (
-                              <span style={{ color: '#cbd5e1' }}>—</span>
+                              <span style={{ color: '#C2D4E2' }}>—</span>
                             )}
                           </td>
                         )}
                         {!hiddenConsolidatedCols.has('total') && (
                           <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
-                              <span style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>
+                              <span style={{ fontSize: 13, fontWeight: 800, color: '#0B4670' }}>
                                 {visibleTotal}
                               </span>
                               <span
                                 style={{
                                   fontSize: 10,
                                   fontWeight: 600,
-                                  color: '#475569',
-                                  backgroundColor: '#f1f5f9',
-                                  border: '1px solid #e2e8f0',
+                                  color: '#3B5B75',
+                                  backgroundColor: '#F3F7FA',
+                                  border: '1px solid #DCE6EE',
                                   padding: '2px 7px',
                                   borderRadius: 6,
                                 }}
@@ -2578,9 +2578,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                               style={{
                                 fontSize: 11,
                                 fontWeight: 600,
-                                color: '#2563eb',
-                                background: '#eff6ff',
-                                border: '1px solid #bfdbfe',
+                                color: '#FC6246',
+                                background: '#E6F3F7',
+                                border: '1px solid #C2D4E2',
                                 borderRadius: 6,
                                 padding: '4px 12px',
                                 cursor: 'pointer',
@@ -2596,7 +2596,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 )}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   {!hiddenConsolidatedCols.has('lider') && (
                     <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
                   )}
@@ -2613,7 +2613,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                   {!hiddenConsolidatedCols.has('reestimacion') && (
                     <td style={{ padding: '10px 12px', textAlign: 'center' }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-                        <span style={{ fontWeight: 800, color: '#6d28d9', fontSize: 13 }}>{itemsReestimacion.length}</span>
+                        <span style={{ fontWeight: 800, color: '#0B4670', fontSize: 13 }}>{itemsReestimacion.length}</span>
                         {itemsReestimacion.length > 0 && (
                           <MotivosBadgesList badges={getReestimacionBadgeItems(itemsReestimacion)} />
                         )}
@@ -2633,8 +2633,8 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                   {!hiddenConsolidatedCols.has('total') && (
                     <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
-                        <span style={{ fontWeight: 800, fontSize: 14, color: '#0f172a' }}>{consolidatedGrandTotal}</span>
-                        <span style={{ fontSize: 10, fontWeight: 600, color: '#475569', backgroundColor: '#e2e8f0', padding: '2px 7px', borderRadius: 6 }}>
+                        <span style={{ fontWeight: 800, fontSize: 14, color: '#0B4670' }}>{consolidatedGrandTotal}</span>
+                        <span style={{ fontSize: 10, fontWeight: 600, color: '#3B5B75', backgroundColor: '#DCE6EE', padding: '2px 7px', borderRadius: 6 }}>
                           Total general
                         </span>
                       </div>
@@ -2660,11 +2660,11 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas Por Estimar (Sin Fechas, en SLA o Vencidas) por Líder de Dominio
             </p>
             {chartDataEstimacion.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay iniciativas con estimaciones fuera de fecha o pendientes.
               </div>
             ) : (
@@ -2672,7 +2672,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 <BarChart data={chartDataEstimacion} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
                   <Bar dataKey="value" name="Por Estimar" fill="#f59e0b" radius={[0, 4, 4, 0]}>
                     <LabelList
@@ -2702,20 +2702,20 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th onClick={() => toggleSort('lider')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th onClick={() => toggleSort('lider')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>Líder de Dominio <SortIcon field="lider" /></span>
                   </th>
-                  <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>Iniciativas Por Estimar <SortIcon field="total" /></span>
                   </th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.estimacionCount > 0).map((row, idx) => (
-                  <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                     <td style={{ padding: '10px 12px' }}>
                       <ClickableCell label={optLabel(row.lider)} onClick={() => handleOpenCategory('estimacion', row.lider)} title={`Ver iniciativas de: ${optLabel(row.lider)}`} />
                     </td>
@@ -2753,7 +2753,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
@@ -2775,8 +2775,8 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
       {/* VISTA 3: RE-ESTIMACIONES */}
       {activeTab === 'reestimacion' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ background: '#f5f3ff', border: '1px solid #ede9fe', borderRadius: 8, padding: '8px 14px', fontSize: 11, color: '#5b21b6', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <RotateCcw size={15} style={{ flexShrink: 0, color: '#7c3aed' }} />
+          <div style={{ background: '#E8F0F6', border: '1px solid #E8F0F6', borderRadius: 8, padding: '8px 14px', fontSize: 11, color: '#5b21b6', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <RotateCcw size={15} style={{ flexShrink: 0, color: '#0B4670' }} />
             <span>
               <strong>Campos auditados:</strong> <code>Fecha Inicio Re-estimación</code> y <code>Fecha Fin Re-estimación</code>.
               Audita únicamente iniciativas en estado "Por Reestimar" con fechas vencidas respecto a la fecha de hoy.
@@ -2784,11 +2784,11 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas con Fecha Fin de Re-estimación Vencida por Líder de Dominio (Estado Por Reestimar)
             </p>
             {chartDataReestimacion.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#64748b', fontSize: 12, background: '#faf5ff', borderRadius: 8, border: '1px dashed #ddd6fe' }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12, background: '#faf5ff', borderRadius: 8, border: '1px dashed #C2D4E2' }}>
                 ✨ No se registran iniciativas con re-estimación fuera de fecha en este corte de datos.
               </div>
             ) : (
@@ -2796,9 +2796,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 <BarChart data={chartDataReestimacion} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
-                  <Bar dataKey="value" name="Re-estimaciones Vencidas" fill="#8b5cf6" radius={[0, 4, 4, 0]}>
+                  <Bar dataKey="value" name="Re-estimaciones Vencidas" fill="#0B4670" radius={[0, 4, 4, 0]}>
                     <LabelList
                       content={(props: any) => {
                         const { x, y, width, height, value } = props;
@@ -2807,7 +2807,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                           <text
                             x={x + width + 8}
                             y={y + height / 2}
-                            fill="#6d28d9"
+                            fill="#0B4670"
                             textAnchor="start"
                             dominantBaseline="central"
                             style={{ fontSize: 11, fontWeight: 700 }}
@@ -2826,36 +2826,36 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Líder de Dominio</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Re-estimaciones Vencidas</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Líder de Dominio</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Re-estimaciones Vencidas</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.reestimacionCount > 0).length === 0 ? (
                   <tr>
-                    <td colSpan={4} style={{ padding: '20px 12px', textAlign: 'center', color: '#94a3b8' }}>
+                    <td colSpan={4} style={{ padding: '20px 12px', textAlign: 'center', color: '#7893A8' }}>
                       Sin re-estimaciones atrasadas.
                     </td>
                   </tr>
                 ) : (
                   sortedSummary.filter(s => s.reestimacionCount > 0).map((row, idx) => (
-                    <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                       <td style={{ padding: '10px 12px' }}>
                         <ClickableCell label={optLabel(row.lider)} onClick={() => handleOpenCategory('reestimacion', row.lider)} title={`Ver re-estimaciones atrasadas de: ${optLabel(row.lider)}`} />
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
-                          <span style={{ fontWeight: 800, color: '#6d28d9', fontSize: 13 }}>
+                          <span style={{ fontWeight: 800, color: '#0B4670', fontSize: 13 }}>
                             {row.reestimacionCount}
                           </span>
                           <MotivosBadgesList badges={getReestimacionBadgeItems(row.itemsReest)} />
                         </div>
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'right' }}>
-                        <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#6d28d9', background: '#f5f3ff', padding: '2px 8px', borderRadius: 20 }}>
+                        <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#0B4670', background: '#E8F0F6', padding: '2px 8px', borderRadius: 20 }}>
                           {Math.round((row.reestimacionCount / (itemsReestimacion.length || 1)) * 100)}%
                         </span>
                       </td>
@@ -2865,9 +2865,9 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                           style={{
                             fontSize: 11,
                             fontWeight: 600,
-                            color: '#6d28d9',
-                            background: '#f5f3ff',
-                            border: '1px solid #ddd6fe',
+                            color: '#0B4670',
+                            background: '#E8F0F6',
+                            border: '1px solid #C2D4E2',
                             borderRadius: 6,
                             padding: '4px 12px',
                             cursor: 'pointer',
@@ -2881,17 +2881,17 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 )}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
-                      <span style={{ fontWeight: 800, fontSize: 13, color: '#6d28d9' }}>{itemsReestimacion.length}</span>
+                      <span style={{ fontWeight: 800, fontSize: 13, color: '#0B4670' }}>{itemsReestimacion.length}</span>
                       {itemsReestimacion.length > 0 && (
                         <MotivosBadgesList badges={getReestimacionBadgeItems(itemsReestimacion)} />
                       )}
                     </div>
                   </td>
-                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#6d28d9' }}>100%</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#0B4670' }}>100%</td>
                   <td />
                 </tr>
               </tfoot>
@@ -2912,11 +2912,11 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas en estado Por Planificar sin Fechas por Líder de Dominio
             </p>
             {chartDataPlanificacion.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay iniciativas en Por Planificar sin fechas.
               </div>
             ) : (
@@ -2924,7 +2924,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 <BarChart data={chartDataPlanificacion} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
                   <Bar dataKey="value" name="Por Planificar sin Fechas" fill="#f43f5e" radius={[0, 4, 4, 0]}>
                     <LabelList
@@ -2954,20 +2954,20 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th onClick={() => toggleSort('lider')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th onClick={() => toggleSort('lider')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>Líder de Dominio <SortIcon field="lider" /></span>
                   </th>
-                  <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>Por Planificar sin Fechas <SortIcon field="total" /></span>
                   </th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.planificacionCount > 0).map((row, idx) => (
-                  <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={row.lider} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                     <td style={{ padding: '10px 12px' }}>
                       <ClickableCell label={optLabel(row.lider)} onClick={() => handleOpenCategory('planificacion', row.lider)} title={`Ver iniciativas de: ${optLabel(row.lider)}`} />
                     </td>
@@ -3005,7 +3005,7 @@ export function ReporteLideresFueraFecha({ iniciativas, onOpenCustomPopup }: Rep
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
@@ -3115,23 +3115,23 @@ interface GrupoAMConfig {
 
 const AM_PALETTES = [
   {
-    headerBg: '#eff6ff',
-    headerBorder: '#bfdbfe',
-    headerText: '#1d4ed8',
-    badgeBg: '#dbeafe',
-    badgeText: '#2563eb',
-    barColor: '#2563eb',
-    barGradient: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-    barBorder: '#1d4ed8',
+    headerBg: '#E6F3F7',
+    headerBorder: '#C2D4E2',
+    headerText: '#0B4670',
+    badgeBg: '#E6F3F7',
+    badgeText: '#07698E',
+    barColor: '#07698E',
+    barGradient: 'linear-gradient(135deg, #07698E 0%, #07698E 100%)',
+    barBorder: '#0B4670',
   },
   {
-    headerBg: '#f1f5f9',
-    headerBorder: '#cbd5e1',
+    headerBg: '#F3F7FA',
+    headerBorder: '#C2D4E2',
     headerText: '#334155',
-    badgeBg: '#e2e8f0',
-    badgeText: '#475569',
-    barColor: '#475569',
-    barGradient: 'linear-gradient(135deg, #64748b 0%, #475569 100%)',
+    badgeBg: '#DCE6EE',
+    badgeText: '#3B5B75',
+    barColor: '#3B5B75',
+    barGradient: 'linear-gradient(135deg, #7893A8 0%, #3B5B75 100%)',
     barBorder: '#334155',
   },
 ];
@@ -3344,8 +3344,8 @@ function buildTimelineSegments(i: Iniciativa): TimelineSegment[] {
         start: fechaElim,
         end: fechaElim,
         isSingleDay: true,
-        color: '#ef4444',
-        gradient: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)',
+        color: '#FC6246',
+        gradient: 'linear-gradient(135deg, #FC6246 0%, #C93B22 100%)',
         borderColor: '#991b1b',
         textColor: '#ffffff',
         details: parts.join(' | '),
@@ -3402,9 +3402,9 @@ function buildTimelineSegments(i: Iniciativa): TimelineSegment[] {
       start,
       end,
       isSingleDay: start.getTime() === end.getTime(),
-      color: '#ea580c',
-      gradient: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
-      borderColor: '#c2410c',
+      color: '#E04D33',
+      gradient: 'linear-gradient(135deg, #FC6246 0%, #E04D33 100%)',
+      borderColor: '#C93B22',
       textColor: '#ffffff',
       details: parts.length > 0 ? parts.join(' | ') : undefined,
     });
@@ -3425,9 +3425,9 @@ function buildTimelineSegments(i: Iniciativa): TimelineSegment[] {
       start,
       end,
       isSingleDay: start.getTime() === end.getTime(),
-      color: '#10b981',
-      gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-      borderColor: '#047857',
+      color: '#00B8B2',
+      gradient: 'linear-gradient(135deg, #00B8B2 0%, #009994 100%)',
+      borderColor: '#007E7A',
       textColor: '#ffffff',
       details: i.planificacion_aprobada ? `Planificación aprobada: ${i.planificacion_aprobada}` : undefined,
     });
@@ -3452,8 +3452,8 @@ function buildTimelineSegments(i: Iniciativa): TimelineSegment[] {
       start,
       end,
       isSingleDay: start.getTime() === end.getTime(),
-      color: '#0284c7',
-      gradient: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+      color: '#FC6246',
+      gradient: 'linear-gradient(135deg, #07698E 0%, #0B4670 100%)',
       borderColor: '#075985',
       textColor: '#ffffff',
       details: parts.length > 0 ? parts.join(' | ') : undefined,
@@ -3473,8 +3473,8 @@ function buildTimelineSegments(i: Iniciativa): TimelineSegment[] {
       start: fechaElim,
       end: fechaElim,
       isSingleDay: true,
-      color: '#ef4444',
-      gradient: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)',
+      color: '#FC6246',
+      gradient: 'linear-gradient(135deg, #FC6246 0%, #C93B22 100%)',
       borderColor: '#991b1b',
       textColor: '#ffffff',
       details: parts.join(' | '),
@@ -3543,7 +3543,7 @@ function TimelineAMMultiSelect({
       className="no-drag"
       style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 6, zIndex: open ? 9500 : 20 }}
     >
-      <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Clasificación de la iniciativa:</span>
+      <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Clasificación de la iniciativa:</span>
       <div style={{ position: 'relative' }}>
         <button
           type="button"
@@ -3556,9 +3556,9 @@ function TimelineAMMultiSelect({
             padding: '4px 10px',
             fontSize: 11,
             borderRadius: 8,
-            border: hasSelection ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-            backgroundColor: hasSelection ? '#eff6ff' : '#ffffff',
-            color: hasSelection ? '#1d4ed8' : '#1e293b',
+            border: hasSelection ? '1px solid #FC6246' : '1px solid #C2D4E2',
+            backgroundColor: hasSelection ? '#E6F3F7' : '#ffffff',
+            color: hasSelection ? '#0B4670' : '#0B4670',
             fontWeight: hasSelection ? 600 : 400,
             maxWidth: 230,
             minWidth: 165,
@@ -3589,7 +3589,7 @@ function TimelineAMMultiSelect({
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  color: '#2563eb',
+                  color: '#FC6246',
                   padding: 1,
                   borderRadius: 4,
                 }}
@@ -3600,7 +3600,7 @@ function TimelineAMMultiSelect({
             <ChevronDown
               size={12}
               style={{
-                color: hasSelection ? '#2563eb' : '#64748b',
+                color: hasSelection ? '#FC6246' : '#7893A8',
                 transform: open ? 'rotate(180deg)' : 'none',
                 transition: 'transform 0.15s ease',
               }}
@@ -3617,7 +3617,7 @@ function TimelineAMMultiSelect({
               minWidth: 270,
               maxWidth: 340,
               backgroundColor: '#ffffff',
-              border: '1px solid #cbd5e1',
+              border: '1px solid #C2D4E2',
               borderRadius: 10,
               boxShadow: '0 12px 28px -4px rgba(15, 23, 42, 0.18), 0 4px 10px rgba(15, 23, 42, 0.08)',
               zIndex: 99999,
@@ -3627,9 +3627,9 @@ function TimelineAMMultiSelect({
             }}
           >
             {/* Buscador interno */}
-            <div style={{ padding: '8px 8px 6px 8px', borderBottom: '1px solid #f1f5f9', backgroundColor: '#f8fafc' }}>
+            <div style={{ padding: '8px 8px 6px 8px', borderBottom: '1px solid #F3F7FA', backgroundColor: '#F3F7FA' }}>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Search size={12} style={{ position: 'absolute', left: 8, color: '#94a3b8', pointerEvents: 'none' }} />
+                <Search size={12} style={{ position: 'absolute', left: 8, color: '#7893A8', pointerEvents: 'none' }} />
                 <input
                   type="text"
                   value={search}
@@ -3640,7 +3640,7 @@ function TimelineAMMultiSelect({
                     width: '100%',
                     padding: '4px 24px 4px 26px',
                     fontSize: 11,
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #C2D4E2',
                     borderRadius: 6,
                     outline: 'none',
                     backgroundColor: '#ffffff',
@@ -3656,7 +3656,7 @@ function TimelineAMMultiSelect({
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      color: '#94a3b8',
+                      color: '#7893A8',
                       padding: 2,
                       display: 'flex',
                     }}
@@ -3675,7 +3675,7 @@ function TimelineAMMultiSelect({
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: '#2563eb',
+                    color: '#FC6246',
                     fontWeight: 600,
                     cursor: 'pointer',
                   }}
@@ -3690,7 +3690,7 @@ function TimelineAMMultiSelect({
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: hasSelection ? '#dc2626' : '#94a3b8',
+                    color: hasSelection ? '#FC6246' : '#7893A8',
                     fontWeight: 600,
                     cursor: hasSelection ? 'pointer' : 'default',
                   }}
@@ -3703,7 +3703,7 @@ function TimelineAMMultiSelect({
             {/* Lista de checkboxes */}
             <div style={{ maxHeight: 250, overflowY: 'auto', padding: '4px 0' }}>
               {filteredOptions.length === 0 ? (
-                <div style={{ padding: '12px', textAlign: 'center', fontSize: 11, color: '#94a3b8' }}>
+                <div style={{ padding: '12px', textAlign: 'center', fontSize: 11, color: '#7893A8' }}>
                   Sin coincidencias
                 </div>
               ) : (
@@ -3719,14 +3719,14 @@ function TimelineAMMultiSelect({
                         gap: 8,
                         padding: '6px 10px',
                         fontSize: 11,
-                        color: isChecked ? '#1e40af' : '#1e293b',
-                        backgroundColor: isChecked ? '#eff6ff' : 'transparent',
+                        color: isChecked ? '#0B4670' : '#0B4670',
+                        backgroundColor: isChecked ? '#E6F3F7' : 'transparent',
                         fontWeight: isChecked ? 600 : 400,
                         cursor: 'pointer',
                         userSelect: 'none',
                       }}
                       onMouseEnter={e => {
-                        if (!isChecked) (e.currentTarget as HTMLElement).style.backgroundColor = '#f8fafc';
+                        if (!isChecked) (e.currentTarget as HTMLElement).style.backgroundColor = '#F3F7FA';
                       }}
                       onMouseLeave={e => {
                         if (!isChecked) (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
@@ -3737,7 +3737,7 @@ function TimelineAMMultiSelect({
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleItem(grpName)}
-                          style={{ cursor: 'pointer', accentColor: '#2563eb', flexShrink: 0 }}
+                          style={{ cursor: 'pointer', accentColor: '#07698E', flexShrink: 0 }}
                         />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {formatOptionLabel(grpName)}
@@ -3747,8 +3747,8 @@ function TimelineAMMultiSelect({
                         style={{
                           fontSize: 10,
                           fontWeight: 600,
-                          color: isChecked ? '#1d4ed8' : '#64748b',
-                          backgroundColor: isChecked ? '#dbeafe' : '#f1f5f9',
+                          color: isChecked ? '#0B4670' : '#7893A8',
+                          backgroundColor: isChecked ? '#E6F3F7' : '#F3F7FA',
                           padding: '1px 6px',
                           borderRadius: 10,
                           flexShrink: 0,
@@ -4242,11 +4242,11 @@ function TimelineIniciativasVP({
         style={{
           marginTop: 24,
           background: '#ffffff',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #DCE6EE',
           borderRadius: 14,
           padding: '36px 20px',
           textAlign: 'center',
-          color: '#64748b',
+          color: '#7893A8',
           boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
           display: 'flex',
           flexDirection: 'column',
@@ -4255,11 +4255,11 @@ function TimelineIniciativasVP({
           gap: 8,
         }}
       >
-        <Calendar size={28} style={{ color: '#2563eb', opacity: 0.7 }} />
-        <span style={{ fontSize: 13, fontWeight: 700, color: '#1e293b' }}>
+        <Calendar size={28} style={{ color: '#FC6246', opacity: 0.7 }} />
+        <span style={{ fontSize: 13, fontWeight: 700, color: '#0B4670' }}>
           Cargando cronograma interactivo...
         </span>
-        <span style={{ fontSize: 11, color: '#94a3b8' }}>
+        <span style={{ fontSize: 11, color: '#7893A8' }}>
           Preparando visualización por Columna AM y línea de HOY
         </span>
       </div>
@@ -4272,7 +4272,7 @@ function TimelineIniciativasVP({
       style={{
         marginTop: 24,
         background: '#ffffff',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DCE6EE',
         borderRadius: 14,
         overflow: 'hidden',
         boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
@@ -4282,8 +4282,8 @@ function TimelineIniciativasVP({
       <div
         style={{
           padding: '14px 20px',
-          background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
-          borderBottom: '1px solid #e2e8f0',
+          background: 'linear-gradient(135deg, #F3F7FA 0%, #F3F7FA 100%)',
+          borderBottom: '1px solid #DCE6EE',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -4297,21 +4297,21 @@ function TimelineIniciativasVP({
               width: 36,
               height: 36,
               borderRadius: 10,
-              background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-              border: '1px solid #bfdbfe',
+              background: 'linear-gradient(135deg, #E6F3F7 0%, #E6F3F7 100%)',
+              border: '1px solid #C2D4E2',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#2563eb',
+              color: '#FC6246',
             }}
           >
             <Calendar size={18} />
           </div>
           <div>
-            <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+            <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#0B4670' }}>
               Cronograma de Iniciativas por Columna AM (Requerimientos / Proyectos / Vacíos)
             </h4>
-            <p style={{ margin: '2px 0 0 0', fontSize: 11, color: '#64748b' }}>
+            <p style={{ margin: '2px 0 0 0', fontSize: 11, color: '#7893A8' }}>
               Agrupadas por tipo en columna AM con orientación hacia la fecha de HOY
             </p>
           </div>
@@ -4339,7 +4339,7 @@ function TimelineIniciativasVP({
             );
           })}
           {groupCountsAll.length > 6 && (
-            <span style={{ fontSize: 10, color: '#64748b', fontStyle: 'italic' }}>
+            <span style={{ fontSize: 10, color: '#7893A8', fontStyle: 'italic' }}>
               +{groupCountsAll.length - 6} más...
             </span>
           )}
@@ -4350,13 +4350,13 @@ function TimelineIniciativasVP({
               gap: 4,
               padding: '3px 8px',
               borderRadius: 16,
-              background: '#fef2f2',
-              color: '#b91c1c',
+              background: '#FFF1EE',
+              color: '#C93B22',
               fontWeight: 700,
-              border: '1px solid #fecaca',
+              border: '1px solid #FCA897',
             }}
           >
-            <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#ef4444' }} />
+            <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#FC6246' }} />
             HOY: {format(today, 'dd/MM/yyyy')}
           </span>
         </div>
@@ -4367,8 +4367,8 @@ function TimelineIniciativasVP({
         <div
           style={{
             padding: '9px 20px',
-            background: 'linear-gradient(90deg, #eff6ff 0%, #f0fdf4 100%)',
-            borderBottom: '1px solid #bfdbfe',
+            background: 'linear-gradient(90deg, #E6F3F7 0%, #E5F8F7 100%)',
+            borderBottom: '1px solid #C2D4E2',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -4385,15 +4385,15 @@ function TimelineIniciativasVP({
                 letterSpacing: '0.06em',
                 padding: '3px 8px',
                 borderRadius: 4,
-                background: '#0284c7',
+                background: '#07698E',
                 color: '#ffffff',
               }}
             >
               Filtro Activo
             </span>
-            <span style={{ fontSize: 12, fontWeight: 700, color: '#1e293b' }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: '#0B4670' }}>
               Mostrando iniciativas de:{' '}
-              <strong style={{ color: '#0284c7' }}>
+              <strong style={{ color: '#FC6246' }}>
                 {effectivePhases.map(p => {
                   if (p === 1) return 'Fase 1 (Estimación y Aprobación)';
                   if (p === 2) return 'Fase 2 (Planificación y Presupuesto)';
@@ -4402,7 +4402,7 @@ function TimelineIniciativasVP({
                 }).join(' + ')}
               </strong>
             </span>
-            <span style={{ fontSize: 11, color: '#64748b' }}>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>
               ({filteredRows.length} iniciativas en el cronograma)
             </span>
           </div>
@@ -4417,7 +4417,7 @@ function TimelineIniciativasVP({
                 padding: '4px 11px',
                 borderRadius: 6,
                 background: '#ffffff',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #C2D4E2',
                 color: '#334155',
                 fontSize: 11,
                 fontWeight: 700,
@@ -4426,11 +4426,11 @@ function TimelineIniciativasVP({
                 transition: 'all 0.15s ease',
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = '#94a3b8';
-                (e.currentTarget as HTMLElement).style.color = '#0f172a';
+                (e.currentTarget as HTMLElement).style.borderColor = '#7893A8';
+                (e.currentTarget as HTMLElement).style.color = '#0B4670';
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = '#cbd5e1';
+                (e.currentTarget as HTMLElement).style.borderColor = '#C2D4E2';
                 (e.currentTarget as HTMLElement).style.color = '#334155';
               }}
             >
@@ -4446,7 +4446,7 @@ function TimelineIniciativasVP({
         style={{
           padding: '10px 20px',
           background: '#ffffff',
-          borderBottom: '1px solid #f1f5f9',
+          borderBottom: '1px solid #F3F7FA',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -4468,7 +4468,7 @@ function TimelineIniciativasVP({
           >
             <Search
               size={13}
-              style={{ position: 'absolute', left: 10, color: '#94a3b8', pointerEvents: 'none' }}
+              style={{ position: 'absolute', left: 10, color: '#7893A8', pointerEvents: 'none' }}
             />
             <input
               type="text"
@@ -4479,10 +4479,10 @@ function TimelineIniciativasVP({
                 width: '100%',
                 padding: '5px 26px 5px 28px',
                 fontSize: 11,
-                border: '1px solid #cbd5e1',
+                border: '1px solid #C2D4E2',
                 borderRadius: 8,
                 outline: 'none',
-                backgroundColor: '#f8fafc',
+                backgroundColor: '#F3F7FA',
               }}
             />
             {searchTerm && (
@@ -4494,7 +4494,7 @@ function TimelineIniciativasVP({
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  color: '#94a3b8',
+                  color: '#7893A8',
                   padding: 2,
                   display: 'flex',
                 }}
@@ -4514,7 +4514,7 @@ function TimelineIniciativasVP({
 
           {/* Selector de Tipo de iniciativa */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Tipo de iniciativa:</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Tipo de iniciativa:</span>
             <select
               value={tipoIniciativaFilter}
               onChange={e => setTipoIniciativaFilter(e.target.value)}
@@ -4522,9 +4522,9 @@ function TimelineIniciativasVP({
                 padding: '4px 8px',
                 fontSize: 11,
                 borderRadius: 8,
-                border: tipoIniciativaFilter !== 'ALL' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                backgroundColor: tipoIniciativaFilter !== 'ALL' ? '#eff6ff' : '#ffffff',
-                color: tipoIniciativaFilter !== 'ALL' ? '#1d4ed8' : '#1e293b',
+                border: tipoIniciativaFilter !== 'ALL' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                backgroundColor: tipoIniciativaFilter !== 'ALL' ? '#E6F3F7' : '#ffffff',
+                color: tipoIniciativaFilter !== 'ALL' ? '#0B4670' : '#0B4670',
                 fontWeight: tipoIniciativaFilter !== 'ALL' ? 600 : 400,
                 cursor: 'pointer',
               }}
@@ -4540,7 +4540,7 @@ function TimelineIniciativasVP({
 
           {/* Selector de Proyecto SPO */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>SPO:</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>SPO:</span>
             <select
               value={spoFilter}
               onChange={e => setSpoFilter(e.target.value as 'ALL' | 'SI' | 'NO')}
@@ -4548,9 +4548,9 @@ function TimelineIniciativasVP({
                 padding: '4px 8px',
                 fontSize: 11,
                 borderRadius: 8,
-                border: spoFilter !== 'ALL' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                backgroundColor: spoFilter !== 'ALL' ? '#eff6ff' : '#ffffff',
-                color: spoFilter !== 'ALL' ? '#1d4ed8' : '#1e293b',
+                border: spoFilter !== 'ALL' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                backgroundColor: spoFilter !== 'ALL' ? '#E6F3F7' : '#ffffff',
+                color: spoFilter !== 'ALL' ? '#0B4670' : '#0B4670',
                 fontWeight: spoFilter !== 'ALL' ? 600 : 400,
                 cursor: 'pointer',
               }}
@@ -4563,7 +4563,7 @@ function TimelineIniciativasVP({
 
           {/* Selector de VP */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>VP:</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>VP:</span>
             <select
               value={selectedVP}
               onChange={e => setSelectedVP(e.target.value)}
@@ -4571,9 +4571,9 @@ function TimelineIniciativasVP({
                 padding: '4px 8px',
                 fontSize: 11,
                 borderRadius: 8,
-                border: '1px solid #cbd5e1',
+                border: '1px solid #C2D4E2',
                 backgroundColor: '#ffffff',
-                color: '#1e293b',
+                color: '#0B4670',
                 maxWidth: 190,
               }}
             >
@@ -4588,7 +4588,7 @@ function TimelineIniciativasVP({
 
           {/* Selector de Orden */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Orden:</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Orden:</span>
             <select
               value={sortOrder}
               onChange={e => setSortOrder(e.target.value as any)}
@@ -4596,9 +4596,9 @@ function TimelineIniciativasVP({
                 padding: '4px 8px',
                 fontSize: 11,
                 borderRadius: 8,
-                border: '1px solid #cbd5e1',
+                border: '1px solid #C2D4E2',
                 backgroundColor: '#ffffff',
-                color: '#1e293b',
+                color: '#0B4670',
               }}
             >
               <option value="recent">Fecha más reciente</option>
@@ -4610,7 +4610,7 @@ function TimelineIniciativasVP({
 
           {/* Selector de Período / Ventana Temporal */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>Período:</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Período:</span>
             <select
               value={periodFilter}
               onChange={e => setPeriodFilter(e.target.value as any)}
@@ -4618,9 +4618,9 @@ function TimelineIniciativasVP({
                 padding: '4px 8px',
                 fontSize: 11,
                 borderRadius: 8,
-                border: '1px solid #cbd5e1',
+                border: '1px solid #C2D4E2',
                 backgroundColor: '#ffffff',
-                color: '#1e293b',
+                color: '#0B4670',
               }}
             >
               <option value="all">Todo el período</option>
@@ -4637,7 +4637,7 @@ function TimelineIniciativasVP({
               alignItems: 'center',
               gap: 5,
               fontSize: 11,
-              color: '#475569',
+              color: '#3B5B75',
               cursor: 'pointer',
               userSelect: 'none',
             }}
@@ -4646,7 +4646,7 @@ function TimelineIniciativasVP({
               type="checkbox"
               checked={onlyWithDates}
               onChange={e => setOnlyWithDates(e.target.checked)}
-              style={{ cursor: 'pointer', accentColor: '#2563eb' }}
+              style={{ cursor: 'pointer', accentColor: '#07698E' }}
             />
             Solo con fechas
           </label>
@@ -4656,12 +4656,12 @@ function TimelineIniciativasVP({
             style={{
               fontSize: 10.5,
               fontWeight: 600,
-              color: '#64748b',
+              color: '#7893A8',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
-              backgroundColor: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              backgroundColor: '#F3F7FA',
+              border: '1px solid #DCE6EE',
               padding: '3px 8px',
               borderRadius: 6,
               userSelect: 'none',
@@ -4682,9 +4682,9 @@ function TimelineIniciativasVP({
               fontSize: 10,
               fontWeight: 600,
               borderRadius: 6,
-              border: showAllRows ? '1px solid #93c5fd' : '1px solid #cbd5e1',
-              backgroundColor: showAllRows ? '#eff6ff' : '#ffffff',
-              color: showAllRows ? '#1d4ed8' : '#475569',
+              border: showAllRows ? '1px solid #FC6246' : '1px solid #C2D4E2',
+              backgroundColor: showAllRows ? '#E6F3F7' : '#ffffff',
+              color: showAllRows ? '#0B4670' : '#3B5B75',
               cursor: 'pointer',
             }}
             title="Alternar entre ver las primeras 40 filas o todas las filas de cada grupo"
@@ -4699,9 +4699,9 @@ function TimelineIniciativasVP({
               fontSize: 10,
               fontWeight: 600,
               borderRadius: 6,
-              border: '1px solid #cbd5e1',
+              border: '1px solid #C2D4E2',
               backgroundColor: '#ffffff',
-              color: '#475569',
+              color: '#3B5B75',
               cursor: 'pointer',
             }}
             title="Expandir todos los grupos"
@@ -4716,9 +4716,9 @@ function TimelineIniciativasVP({
               fontSize: 10,
               fontWeight: 600,
               borderRadius: 6,
-              border: '1px solid #cbd5e1',
+              border: '1px solid #C2D4E2',
               backgroundColor: '#ffffff',
-              color: '#475569',
+              color: '#3B5B75',
               cursor: 'pointer',
             }}
             title="Colapsar todos los grupos"
@@ -4730,12 +4730,12 @@ function TimelineIniciativasVP({
 
       {/* Área del Timeline Gantt */}
       {sortedRows.length === 0 ? (
-        <div style={{ padding: '48px 20px', textAlign: 'center', color: '#94a3b8' }}>
+        <div style={{ padding: '48px 20px', textAlign: 'center', color: '#7893A8' }}>
           <Calendar size={32} style={{ margin: '0 auto 10px', opacity: 0.4 }} />
-          <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#475569' }}>
+          <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#3B5B75' }}>
             No se encontraron iniciativas con los filtros seleccionados
           </p>
-          <p style={{ margin: '4px 0 0 0', fontSize: 11, color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0 0', fontSize: 11, color: '#7893A8' }}>
             Prueba ajustando el filtro de Clasificación de la iniciativa, Tipo de iniciativa, SPO, término de búsqueda, VP o desmarcando "Solo con fechas".
           </p>
         </div>
@@ -4758,7 +4758,7 @@ function TimelineIniciativasVP({
               style={{
                 display: 'flex',
                 background: '#ffffff',
-                borderBottom: '2px solid #cbd5e1',
+                borderBottom: '2px solid #C2D4E2',
                 position: 'sticky',
                 top: 0,
                 zIndex: 35,
@@ -4773,9 +4773,9 @@ function TimelineIniciativasVP({
                   height: 74,
                   display: 'flex',
                   alignItems: 'stretch',
-                  borderRight: '1px solid #cbd5e1',
+                  borderRight: '1px solid #C2D4E2',
                   boxSizing: 'border-box',
-                  background: '#f8fafc',
+                  background: '#F3F7FA',
                   position: 'sticky',
                   left: 0,
                   zIndex: 40,
@@ -4791,7 +4791,7 @@ function TimelineIniciativasVP({
                     fontWeight: 700,
                     fontSize: 11,
                     color: '#334155',
-                    borderRight: '1px solid #e2e8f0',
+                    borderRight: '1px solid #DCE6EE',
                     boxSizing: 'border-box',
                     display: 'flex',
                     alignItems: 'center',
@@ -4799,7 +4799,7 @@ function TimelineIniciativasVP({
                   }}
                 >
                   <span>Iniciativa (Nombre completo)</span>
-                  <span style={{ fontSize: 10, color: '#94a3b8', fontWeight: 500 }}>
+                  <span style={{ fontSize: 10, color: '#7893A8', fontWeight: 500 }}>
                     ({sortedRows.length} en total)
                   </span>
                 </div>
@@ -4813,7 +4813,7 @@ function TimelineIniciativasVP({
                     fontSize: 11,
                     color: '#334155',
                     textAlign: 'center',
-                    borderRight: '1px solid #e2e8f0',
+                    borderRight: '1px solid #DCE6EE',
                     boxSizing: 'border-box',
                     display: 'flex',
                     alignItems: 'center',
@@ -4857,7 +4857,7 @@ function TimelineIniciativasVP({
                 }}
               >
                 {/* Tier 1: Años (24px) */}
-                <div style={{ position: 'relative', height: 24, width: '100%', background: '#0f172a', borderBottom: '1px solid #1e293b' }}>
+                <div style={{ position: 'relative', height: 24, width: '100%', background: '#0B4670', borderBottom: '1px solid #0B4670' }}>
                   {yearColumns.map((y, idx) => {
                     const isUpcoming = y.year > today.getFullYear();
                     return (
@@ -4875,7 +4875,7 @@ function TimelineIniciativasVP({
                           fontSize: 11,
                           letterSpacing: '0.05em',
                           color: '#ffffff',
-                          backgroundColor: isUpcoming ? '#059669' : '#0f172a',
+                          backgroundColor: isUpcoming ? '#009994' : '#0B4670',
                           borderRight: '1px solid #334155',
                           boxSizing: 'border-box',
                         }}
@@ -4887,7 +4887,7 @@ function TimelineIniciativasVP({
                 </div>
 
                 {/* Tier 2: Meses (28px) */}
-                <div style={{ position: 'relative', height: 28, width: '100%', background: '#1e293b', borderBottom: '1px solid #334155' }}>
+                <div style={{ position: 'relative', height: 28, width: '100%', background: '#0B4670', borderBottom: '1px solid #334155' }}>
                   {monthColumns.map((col, idx) => (
                     <div
                       key={idx}
@@ -4901,7 +4901,7 @@ function TimelineIniciativasVP({
                         justifyContent: 'center',
                         fontSize: 11,
                         fontWeight: 700,
-                        color: '#f8fafc',
+                        color: '#F3F7FA',
                         textTransform: 'capitalize',
                         borderRight: '1px solid #334155',
                         boxSizing: 'border-box',
@@ -4914,7 +4914,7 @@ function TimelineIniciativasVP({
                 </div>
 
                 {/* Tier 3: Días (Lunes / Hitos semanales) (22px) */}
-                <div style={{ position: 'relative', height: 22, width: '100%', background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>
+                <div style={{ position: 'relative', height: 22, width: '100%', background: '#F3F7FA', borderBottom: '1px solid #C2D4E2' }}>
                   {allMondays.map((m, idx) => (
                     <div
                       key={idx}
@@ -4928,8 +4928,8 @@ function TimelineIniciativasVP({
                         justifyContent: 'center',
                         fontSize: 9.5,
                         fontWeight: 600,
-                        color: '#64748b',
-                        borderRight: '1px solid #e2e8f0',
+                        color: '#7893A8',
+                        borderRight: '1px solid #DCE6EE',
                         boxSizing: 'border-box',
                       }}
                     >
@@ -4946,7 +4946,7 @@ function TimelineIniciativasVP({
                     top: 24,
                     bottom: 0,
                     width: 0,
-                    borderLeft: '2.5px dashed #dc2626',
+                    borderLeft: '2.5px dashed #FC6246',
                     boxShadow: '0 0 6px rgba(220, 38, 38, 0.8)',
                     zIndex: 38,
                     pointerEvents: 'none',
@@ -4966,7 +4966,7 @@ function TimelineIniciativasVP({
                     gap: 4,
                     padding: '3px 10px',
                     borderRadius: 14,
-                    backgroundColor: '#dc2626',
+                    backgroundColor: '#FC6246',
                     color: '#ffffff',
                     fontSize: 9.5,
                     fontWeight: 800,
@@ -5008,7 +5008,7 @@ function TimelineIniciativasVP({
                       width: 1,
                       top: 0,
                       bottom: 0,
-                      borderRight: '1px dashed #f1f5f9',
+                      borderRight: '1px dashed #F3F7FA',
                       boxSizing: 'border-box',
                     }}
                   />
@@ -5024,7 +5024,7 @@ function TimelineIniciativasVP({
                       width: `${col.widthPct}%`,
                       top: 0,
                       bottom: 0,
-                      borderRight: '1px solid #e2e8f0',
+                      borderRight: '1px solid #DCE6EE',
                       boxSizing: 'border-box',
                     }}
                   />
@@ -5050,7 +5050,7 @@ function TimelineIniciativasVP({
                     top: 0,
                     bottom: 0,
                     width: 0,
-                    borderLeft: '2.5px dashed #dc2626',
+                    borderLeft: '2.5px dashed #FC6246',
                     boxShadow: '0 0 6px rgba(220, 38, 38, 0.8), 0 0 12px rgba(239, 68, 68, 0.4)',
                     pointerEvents: 'none',
                   }}
@@ -5061,7 +5061,7 @@ function TimelineIniciativasVP({
                 const isCollapsed = Boolean(collapsedGroups[grp.key]);
 
                 return (
-                  <div key={grp.key} style={{ borderBottom: '1px solid #e2e8f0', position: 'relative', zIndex: 1 }}>
+                  <div key={grp.key} style={{ borderBottom: '1px solid #DCE6EE', position: 'relative', zIndex: 1 }}>
                     {/* ENCABEZADO DE GRUPO (ACCORDION) */}
                     <div
                       onClick={() => {
@@ -5137,7 +5137,7 @@ function TimelineIniciativasVP({
                         <div
                           style={{
                             padding: '10px 16px',
-                            color: '#94a3b8',
+                            color: '#7893A8',
                             fontSize: 11,
                             fontStyle: 'italic',
                             background: '#fafafa',
@@ -5188,9 +5188,9 @@ function TimelineIniciativasVP({
                             stageSubgroups.push({
                               etapaId,
                               label: getEtapaHumanLabel(etapaId as EtapaPipeline),
-                              color: '#64748b',
-                              bgColor: '#f1f5f9',
-                              textColor: '#475569',
+                              color: '#7893A8',
+                              bgColor: '#F3F7FA',
+                              textColor: '#3B5B75',
                               rows: list,
                             });
                           });
@@ -5285,11 +5285,11 @@ function TimelineIniciativasVP({
                                       display: 'flex',
                                       minHeight: 34,
                                       background: rowIdx % 2 === 0 ? 'rgba(255,255,255,0.85)' : 'rgba(252,252,253,0.85)',
-                                      borderBottom: '1px solid #f1f5f9',
+                                      borderBottom: '1px solid #F3F7FA',
                                       transition: 'background-color 0.15s ease',
                                     }}
                                     onMouseEnter={e => {
-                                      (e.currentTarget as HTMLElement).style.backgroundColor = '#f1f5f9';
+                                      (e.currentTarget as HTMLElement).style.backgroundColor = '#F3F7FA';
                                     }}
                                     onMouseLeave={e => {
                                       (e.currentTarget as HTMLElement).style.backgroundColor =
@@ -5308,7 +5308,7 @@ function TimelineIniciativasVP({
                                         left: 0,
                                         zIndex: 10,
                                         backgroundColor: rowIdx % 2 === 0 ? '#ffffff' : '#fcfcfd',
-                                        borderRight: '1px solid #cbd5e1',
+                                        borderRight: '1px solid #C2D4E2',
                                         boxShadow: '2px 0 5px rgba(0,0,0,0.03)',
                                       }}
                                     >
@@ -5319,7 +5319,7 @@ function TimelineIniciativasVP({
                                           minWidth: 360,
                                           maxWidth: 360,
                                           padding: '6px 12px',
-                                          borderRight: '1px solid #f1f5f9',
+                                          borderRight: '1px solid #F3F7FA',
                                           display: 'flex',
                                           alignItems: 'flex-start',
                                           gap: 6,
@@ -5335,7 +5335,7 @@ function TimelineIniciativasVP({
                                           style={{
                                             fontSize: 10.5,
                                             fontWeight: 700,
-                                            color: '#2563eb',
+                                            color: '#FC6246',
                                             cursor: 'pointer',
                                             flexShrink: 0,
                                             paddingTop: 1.5,
@@ -5354,7 +5354,7 @@ function TimelineIniciativasVP({
                                             style={{
                                               fontSize: 11,
                                               fontWeight: 600,
-                                              color: '#1e293b',
+                                              color: '#0B4670',
                                               cursor: 'pointer',
                                               whiteSpace: 'normal',
                                               wordBreak: 'break-word',
@@ -5373,7 +5373,7 @@ function TimelineIniciativasVP({
                                                   fontWeight: 700,
                                                   padding: '1px 6px',
                                                   borderRadius: 4,
-                                                  background: '#fee2e2',
+                                                  background: '#FFEAE6',
                                                   color: '#991b1b',
                                                   border: '1px solid #fca5a5',
                                                   display: 'inline-flex',
@@ -5398,9 +5398,9 @@ function TimelineIniciativasVP({
                                               fontWeight: 700,
                                               padding: '2px 6px',
                                               borderRadius: 5,
-                                              backgroundColor: '#f1f5f9',
-                                              color: '#475569',
-                                              border: '1px solid #e2e8f0',
+                                              backgroundColor: '#F3F7FA',
+                                              color: '#3B5B75',
+                                              border: '1px solid #DCE6EE',
                                               whiteSpace: 'nowrap',
                                               maxWidth: 72,
                                               overflow: 'hidden',
@@ -5419,7 +5419,7 @@ function TimelineIniciativasVP({
                                           minWidth: 85,
                                           maxWidth: 85,
                                           padding: '6px 4px',
-                                          borderRight: '1px solid #f1f5f9',
+                                          borderRight: '1px solid #F3F7FA',
                                           display: 'flex',
                                           alignItems: 'center',
                                           justifyContent: 'center',
@@ -5473,7 +5473,7 @@ function TimelineIniciativasVP({
                                             top: '50%',
                                             transform: 'translateY(-50%)',
                                             left: 16,
-                                            color: '#94a3b8',
+                                            color: '#7893A8',
                                             fontSize: 10,
                                             fontStyle: 'italic',
                                           }}
@@ -5558,8 +5558,8 @@ function TimelineIniciativasVP({
                                                     gap: 3,
                                                     padding: '1px 5px',
                                                     borderRadius: 10,
-                                                    backgroundColor: '#f1f5f9',
-                                                    border: '1px solid #cbd5e1',
+                                                    backgroundColor: '#F3F7FA',
+                                                    border: '1px solid #C2D4E2',
                                                     fontSize: 10,
                                                     fontWeight: 800,
                                                     color: '#334155',
@@ -5570,7 +5570,7 @@ function TimelineIniciativasVP({
                                                     zIndex: 10,
                                                   }}
                                                 >
-                                                  {isElimSeg && <span style={{ color: '#ef4444' }}>✕</span>}
+                                                  {isElimSeg && <span style={{ color: '#FC6246' }}>✕</span>}
                                                   {row.iniciativa.id}
                                                 </div>
                                               )}
@@ -5596,15 +5596,15 @@ function TimelineIniciativasVP({
                                 <div
                                   style={{
                                     padding: '8px 16px',
-                                    background: '#f8fafc',
-                                    borderBottom: '1px solid #e2e8f0',
+                                    background: '#F3F7FA',
+                                    borderBottom: '1px solid #DCE6EE',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
                                     gap: 12,
                                   }}
                                 >
-                                  <span style={{ fontSize: 11, color: '#64748b' }}>
+                                  <span style={{ fontSize: 11, color: '#7893A8' }}>
                                     Mostrando <strong>{visibleRows.length}</strong> de <strong>{grp.rows.length}</strong> {grp.tag.toLowerCase()}s
                                   </span>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -5619,9 +5619,9 @@ function TimelineIniciativasVP({
                                         fontSize: 11,
                                         fontWeight: 700,
                                         borderRadius: 6,
-                                        border: '1px solid #cbd5e1',
+                                        border: '1px solid #C2D4E2',
                                         background: '#ffffff',
-                                        color: '#2563eb',
+                                        color: '#FC6246',
                                         cursor: 'pointer',
                                       }}
                                     >
@@ -5638,9 +5638,9 @@ function TimelineIniciativasVP({
                                         fontSize: 11,
                                         fontWeight: 700,
                                         borderRadius: 6,
-                                        border: '1px solid #bfdbfe',
-                                        background: '#eff6ff',
-                                        color: '#1d4ed8',
+                                        border: '1px solid #C2D4E2',
+                                        background: '#E6F3F7',
+                                        color: '#0B4670',
                                         cursor: 'pointer',
                                       }}
                                     >
@@ -5666,19 +5666,19 @@ function TimelineIniciativasVP({
       <div
         style={{
           padding: '10px 20px',
-          background: '#f8fafc',
-          borderTop: '1px solid #e2e8f0',
+          background: '#F3F7FA',
+          borderTop: '1px solid #DCE6EE',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 10,
           fontSize: 11,
-          color: '#64748b',
+          color: '#7893A8',
         }}
       >
         <div>
-          Total iniciativas visibles: <strong style={{ color: '#0f172a' }}>{sortedRows.length}</strong>
+          Total iniciativas visibles: <strong style={{ color: '#0B4670' }}>{sortedRows.length}</strong>
           {groupedData.map(grp => (
             <span key={grp.key}>
               {' • '}
@@ -5688,7 +5688,7 @@ function TimelineIniciativasVP({
           {selectedVP !== 'TODAS' && ` (filtradas por VP: ${optLabel(selectedVP)})`}
         </div>
 
-        <div style={{ fontSize: 10, color: '#94a3b8' }}>
+        <div style={{ fontSize: 10, color: '#7893A8' }}>
           * Haz clic en los encabezados de grupo para expandir o colapsar. Clic en cualquier iniciativa para ver su detalle completo.
         </div>
       </div>
@@ -5701,8 +5701,8 @@ function TimelineIniciativasVP({
             left: tooltipData.x,
             top: tooltipData.y - 8,
             transform: 'translate(-50%, -100%)',
-            background: '#0f172a',
-            color: '#f8fafc',
+            background: '#0B4670',
+            color: '#F3F7FA',
             padding: '10px 14px',
             borderRadius: 8,
             fontSize: 11,
@@ -5728,19 +5728,19 @@ function TimelineIniciativasVP({
             <span style={{ fontWeight: 700, color: '#ffffff' }}>
               {tooltipData.seg.stageName}
             </span>
-            <span style={{ color: '#94a3b8', fontSize: 10 }}>
+            <span style={{ color: '#7893A8', fontSize: 10 }}>
               (#{tooltipData.iniciativa.id})
             </span>
           </div>
 
-          <div style={{ color: '#cbd5e1', fontWeight: 600, marginBottom: 6, fontSize: 11 }}>
+          <div style={{ color: '#C2D4E2', fontWeight: 600, marginBottom: 6, fontSize: 11 }}>
             {tooltipData.iniciativa.titulo}
           </div>
 
           {/* Fechas */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 10 }}>
             {tooltipData.seg.stageKey === 'eliminada' ? (
-              <div style={{ padding: '6px 8px', background: 'rgba(239, 68, 68, 0.25)', border: '1px solid #ef4444', borderRadius: 6, display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <div style={{ padding: '6px 8px', background: 'rgba(239, 68, 68, 0.25)', border: '1px solid #FC6246', borderRadius: 6, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <div style={{ color: '#fca5a5', fontWeight: 800 }}>
                   ✕ Iniciativa Eliminada el {format(tooltipData.seg.start, 'dd/MM/yyyy')}
                 </div>
@@ -5754,18 +5754,18 @@ function TimelineIniciativasVP({
             ) : (
               <>
                 <div>
-                  <span style={{ color: '#94a3b8' }}>Inicio:</span>{' '}
+                  <span style={{ color: '#7893A8' }}>Inicio:</span>{' '}
                   <strong style={{ color: '#ffffff' }}>
                     {format(tooltipData.seg.start, 'dd/MM/yyyy')}
                   </strong>{' '}
-                  <span style={{ color: '#94a3b8' }}>➔ Fin:</span>{' '}
+                  <span style={{ color: '#7893A8' }}>➔ Fin:</span>{' '}
                   <strong style={{ color: '#ffffff' }}>
                     {format(tooltipData.seg.end, 'dd/MM/yyyy')}
                   </strong>
                 </div>
 
                 <div>
-                  <span style={{ color: '#94a3b8' }}>Duración:</span>{' '}
+                  <span style={{ color: '#7893A8' }}>Duración:</span>{' '}
                   <span style={{ color: '#38bdf8', fontWeight: 600 }}>
                     {Math.max(1, differenceInCalendarDays(tooltipData.seg.end, tooltipData.seg.start) + 1)} días calendario
                   </span>
@@ -5774,7 +5774,7 @@ function TimelineIniciativasVP({
                 {/* Relación con HOY */}
                 <div style={{ marginTop: 2, paddingTop: 4, borderTop: '1px solid #334155' }}>
                   {tooltipData.seg.end < today ? (
-                    <span style={{ color: '#94a3b8' }}>
+                    <span style={{ color: '#7893A8' }}>
                       ✓ Concluida ({differenceInCalendarDays(today, tooltipData.seg.end)} días atrás vs HOY)
                     </span>
                   ) : tooltipData.seg.start <= today && tooltipData.seg.end >= today ? (
@@ -5791,12 +5791,12 @@ function TimelineIniciativasVP({
             )}
 
             {tooltipData.seg.details && (
-              <div style={{ color: '#e2e8f0', marginTop: 4, fontStyle: 'italic' }}>
+              <div style={{ color: '#DCE6EE', marginTop: 4, fontStyle: 'italic' }}>
                 {tooltipData.seg.details}
               </div>
             )}
 
-            <div style={{ marginTop: 4, paddingTop: 4, borderTop: '1px solid #334155', color: '#94a3b8', fontSize: 10 }}>
+            <div style={{ marginTop: 4, paddingTop: 4, borderTop: '1px solid #334155', color: '#7893A8', fontSize: 10 }}>
               <div>Columna AM: <span style={{ color: '#ffffff', fontWeight: 600 }}>{tooltipData.iniciativa.proyecto_o_req || '(Vacío / Por regularizar)'}</span></div>
               <div>VP: <span style={{ color: '#ffffff', fontWeight: 500 }}>{optLabel(tooltipData.iniciativa.vp_solicitante)}</span></div>
               {tooltipData.iniciativa.lider_dominio && (
@@ -5925,13 +5925,13 @@ function exportReportToHTML(
   <title>${escapeHtml(reportTitle)} - ${escapeHtml(vpFiltrosTexto)}</title>
   <style>
     :root {
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --bg: #f8fafc;
-      --border: #e2e8f0;
-      --border-dark: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #64748b;
+      --primary: #07698E;
+      --primary-dark: #0B4670;
+      --bg: #F3F7FA;
+      --border: #DCE6EE;
+      --border-dark: #C2D4E2;
+      --text: #0B4670;
+      --text-muted: #7893A8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -5998,7 +5998,7 @@ function exportReportToHTML(
     .top-filter-title {
       font-size: 13px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0B4670;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -6009,7 +6009,7 @@ function exportReportToHTML(
       gap: 10px;
     }
     .filter-box {
-      background: #f8fafc;
+      background: #F3F7FA;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
@@ -6021,14 +6021,14 @@ function exportReportToHTML(
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: #7893A8;
       margin-bottom: 2px;
     }
     /* Filtros de Fecha interactivos (Reporte VP) */
     .df-section {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #F3F7FA;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -6048,16 +6048,16 @@ function exportReportToHTML(
     .df-title {
       font-size: 11.5px;
       font-weight: 700;
-      color: #0f172a;
+      color: #0B4670;
     }
     .df-badge {
       font-size: 10px;
       font-weight: 700;
-      color: #0284c7;
+      color: #07698E;
       background: #e0f2fe;
       padding: 1px 7px;
       border-radius: 10px;
-      border: 1px solid #bae6fd;
+      border: 1px solid #C2D4E2;
     }
     .df-header-actions {
       display: flex;
@@ -6071,9 +6071,9 @@ function exportReportToHTML(
       padding: 4px 10px;
       font-size: 11px;
       font-weight: 600;
-      color: #0284c7;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
+      color: #07698E;
+      background: #F3F7FA;
+      border: 1px solid #C2D4E2;
       border-radius: 6px;
       cursor: pointer;
       font-family: inherit;
@@ -6089,7 +6089,7 @@ function exportReportToHTML(
       padding: 4px 8px;
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: #7893A8;
       background: transparent;
       border: none;
       border-radius: 6px;
@@ -6097,7 +6097,7 @@ function exportReportToHTML(
       font-family: inherit;
     }
     .df-btn-clear:hover {
-      color: #ef4444;
+      color: #FC6246;
     }
     .df-quick-bar {
       display: flex;
@@ -6105,8 +6105,8 @@ function exportReportToHTML(
       flex-wrap: wrap;
       gap: 8px;
       padding: 8px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #F3F7FA;
+      border: 1px solid #DCE6EE;
       border-radius: 8px;
       margin-top: 4px;
       margin-bottom: 4px;
@@ -6126,31 +6126,31 @@ function exportReportToHTML(
       padding: 3px 8px;
       border-radius: 6px;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #C2D4E2;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
       transition: all 0.15s ease;
     }
     .df-quick-group.active {
       background: #e0f2fe;
-      border: 1.5px solid #0284c7;
+      border: 1.5px solid #07698E;
     }
     .df-quick-select {
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
-      color: #0f172a;
+      color: #0B4670;
       padding: 2px 6px;
       border-radius: 4px;
-      border: 1px solid #94a3b8;
+      border: 1px solid #7893A8;
       background: #ffffff;
       cursor: pointer;
       outline: none;
     }
     .df-quick-btn-sub {
       font-family: inherit;
-      background: #f1f5f9;
+      background: #F3F7FA;
       color: #334155;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #C2D4E2;
       border-radius: 4px;
       padding: 2px 8px;
       font-size: 10.5px;
@@ -6159,9 +6159,9 @@ function exportReportToHTML(
       transition: all 0.15s ease;
     }
     .df-quick-group.active .df-quick-btn-sub {
-      background: #0284c7;
+      background: #07698E;
       color: #ffffff;
-      border-color: #0284c7;
+      border-color: #07698E;
     }
     .df-quick-btn {
       display: inline-flex;
@@ -6172,7 +6172,7 @@ function exportReportToHTML(
       font-weight: 600;
       color: #334155;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #C2D4E2;
       border-radius: 6px;
       cursor: pointer;
       font-family: inherit;
@@ -6180,17 +6180,17 @@ function exportReportToHTML(
       transition: all 0.15s ease;
     }
     .df-quick-btn:hover {
-      background: #f1f5f9;
+      background: #F3F7FA;
     }
     .df-quick-btn.active {
       background: #e0f2fe !important;
-      border: 1.5px solid #0284c7 !important;
-      color: #0284c7 !important;
+      border: 1.5px solid #07698E !important;
+      color: #07698E !important;
       font-weight: 700;
     }
     .df-quick-btn.active-green {
       background: #dcfce7 !important;
-      border: 1.5px solid #16a34a !important;
+      border: 1.5px solid #00B8B2 !important;
       color: #15803d !important;
       font-weight: 700;
     }
@@ -6210,15 +6210,15 @@ function exportReportToHTML(
       align-items: center;
       gap: 8px;
       padding: 6px 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #F3F7FA;
+      border: 1px solid #DCE6EE;
       border-radius: 8px;
       flex-wrap: wrap;
     }
     .df-row-num {
       font-size: 10px;
       font-weight: 700;
-      color: #64748b;
+      color: #7893A8;
       width: 18px;
     }
     .df-field-group {
@@ -6230,16 +6230,16 @@ function exportReportToHTML(
     }
     .df-label {
       font-size: 10px;
-      color: #64748b;
+      color: #7893A8;
       font-weight: 600;
     }
     .df-select, .df-input-date {
       font-family: inherit;
       font-size: 11px;
-      color: #0f172a;
+      color: #0B4670;
       padding: 3px 7px;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #C2D4E2;
       border-radius: 6px;
       outline: none;
     }
@@ -6260,7 +6260,7 @@ function exportReportToHTML(
       justify-content: center;
       width: 24px;
       height: 24px;
-      color: #94a3b8;
+      color: #7893A8;
       background: transparent;
       border: none;
       border-radius: 4px;
@@ -6269,19 +6269,19 @@ function exportReportToHTML(
       font-weight: bold;
     }
     .df-btn-remove:hover {
-      color: #ef4444;
-      background: #fee2e2;
+      color: #FC6246;
+      background: #FFEAE6;
     }
     .df-empty-hint {
       font-size: 11px;
-      color: #94a3b8;
+      color: #7893A8;
       font-style: italic;
       padding: 2px 0;
     }
     .filter-select {
       font-size: 11.5px;
       font-weight: 700;
-      color: #0284c7;
+      color: #07698E;
       background: transparent;
       border: none;
       outline: none;
@@ -6291,7 +6291,7 @@ function exportReportToHTML(
       padding: 0;
     }
     .filter-select option {
-      color: #0f172a;
+      color: #0B4670;
       background: #ffffff;
       font-weight: 500;
     }
@@ -6307,7 +6307,7 @@ function exportReportToHTML(
     .report-card-title {
       font-size: 15px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0B4670;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -6320,13 +6320,13 @@ function exportReportToHTML(
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
-      background: #f8fafc;
+      background: #F3F7FA;
       border: 1px solid var(--border);
       border-radius: 8px;
       margin-bottom: 16px;
       font-size: 12px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0B4670;
     }
 
     /* 4 Phase Cards (Filtros dinámicos interactivos) */
@@ -6368,29 +6368,29 @@ function exportReportToHTML(
     .am-ms-wrap { position: relative; display: inline-flex; align-items: center; gap: 6px; z-index: 60; }
     .am-ms-btn {
       display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 4px 10px; font-size: 11px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #ffffff; color: #1e293b; font-weight: 500; min-width: 170px; max-width: 230px;
+      padding: 4px 10px; font-size: 11px; border-radius: 8px; border: 1px solid #C2D4E2;
+      background: #ffffff; color: #0B4670; font-weight: 500; min-width: 170px; max-width: 230px;
       cursor: pointer; font-family: inherit; text-align: left;
     }
-    .am-ms-btn.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    .am-ms-btn.active { border-color: #07698E; background: #E6F3F7; color: #0B4670; font-weight: 600; }
     .tl-select-filter {
-      padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #ffffff; color: #1e293b; font-weight: 400; cursor: pointer; font-family: inherit;
+      padding: 4px 8px; font-size: 11px; border-radius: 8px; border: 1px solid #C2D4E2;
+      background: #ffffff; color: #0B4670; font-weight: 400; cursor: pointer; font-family: inherit;
     }
-    .tl-select-filter.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    .tl-select-filter.active { border-color: #07698E; background: #E6F3F7; color: #0B4670; font-weight: 600; }
     .am-ms-drop {
       position: absolute; top: calc(100% + 4px); right: 0; min-width: 270px; max-width: 340px;
-      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+      background: #ffffff; border: 1px solid #C2D4E2; border-radius: 10px;
       box-shadow: 0 12px 28px -4px rgba(15,23,42,0.18), 0 4px 10px rgba(15,23,42,0.08);
       z-index: 9999; display: none; flex-direction: column; overflow: hidden;
     }
     .am-ms-drop.open { display: flex; }
     .am-ms-opt {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 10px; font-size: 11px; color: #1e293b; cursor: pointer; user-select: none;
+      padding: 6px 10px; font-size: 11px; color: #0B4670; cursor: pointer; user-select: none;
     }
-    .am-ms-opt:hover { background: #f8fafc; }
-    .am-ms-opt.checked { background: #eff6ff; color: #1e40af; font-weight: 600; }
+    .am-ms-opt:hover { background: #F3F7FA; }
+    .am-ms-opt.checked { background: #E6F3F7; color: #0B4670; font-weight: 600; }
     .phase-card {
       background: #ffffff;
       border-radius: 12px;
@@ -6416,19 +6416,19 @@ function exportReportToHTML(
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35), 0 8px 18px rgba(0,0,0,0.06);
     }
     .phase-card-2 {
-      border: 1px solid #bfdbfe;
+      border: 1px solid #C2D4E2;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .phase-card-2.active {
-      border-color: #2563eb;
+      border-color: #07698E;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 8px 18px rgba(0,0,0,0.06);
     }
     .phase-card-3 {
-      border: 1px solid #a7f3d0;
+      border: 1px solid #80DDD9;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .phase-card-3.active {
-      border-color: #059669;
+      border-color: #009994;
       box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.35), 0 8px 18px rgba(0,0,0,0.06);
     }
     .phase-card-obs {
@@ -6457,18 +6457,18 @@ function exportReportToHTML(
     .phase-title {
       font-size: 13.5px;
       font-weight: 800;
-      color: #1e293b;
+      color: #0B4670;
       margin: 0 0 2px 0;
     }
     .phase-desc {
       font-size: 10.5px;
-      color: #64748b;
+      color: #7893A8;
       margin: 0 0 8px 0;
     }
     .phase-count {
       font-size: 28px;
       font-weight: 900;
-      color: #0f172a;
+      color: #0B4670;
       margin-bottom: 10px;
       line-height: 1;
     }
@@ -6483,24 +6483,24 @@ function exportReportToHTML(
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      color: #475569;
+      color: #3B5B75;
     }
     .phase-footer {
       padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #F3F7FA;
     }
     .action-row {
       display: flex;
       justify-content: space-between;
       font-size: 10px;
       font-weight: 700;
-      color: #64748b;
+      color: #7893A8;
       margin-bottom: 5px;
     }
     .progress-bar-container {
       height: 6px;
       width: 100%;
-      background: #f1f5f9;
+      background: #F3F7FA;
       border-radius: 4px;
       overflow: hidden;
       display: flex;
@@ -6535,12 +6535,12 @@ function exportReportToHTML(
     .strat-card-title {
       font-size: 13.5px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0B4670;
       margin: 0 0 3px 0;
     }
     .strat-card-sub {
       font-size: 11px;
-      color: #64748b;
+      color: #7893A8;
       margin: 0 0 12px 0;
     }
 
@@ -6554,11 +6554,11 @@ function exportReportToHTML(
     }
     .timeline-header {
       padding: 12px 18px;
-      background: #f8fafc;
+      background: #F3F7FA;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
       font-weight: 800;
-      color: #0f172a;
+      color: #0B4670;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -6566,8 +6566,8 @@ function exportReportToHTML(
       gap: 10px;
     }
     .filter-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-      border-bottom: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #E6F3F7 0%, #E5F8F7 100%);
+      border-bottom: 1px solid #C2D4E2;
       padding: 8px 16px;
       display: flex;
       align-items: center;
@@ -6592,8 +6592,8 @@ function exportReportToHTML(
       font-size: 11px;
     }
     .timeline-table th {
-      background: #f8fafc;
-      color: #475569;
+      background: #F3F7FA;
+      color: #3B5B75;
       font-weight: 700;
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
@@ -6602,11 +6602,11 @@ function exportReportToHTML(
     }
     .timeline-table td {
       padding: 8px 10px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #F3F7FA;
       vertical-align: middle;
     }
     .timeline-table tr:hover td {
-      background: #f8fafc;
+      background: #F3F7FA;
     }
     .gantt-cell {
       position: relative;
@@ -6649,9 +6649,9 @@ function exportReportToHTML(
       gap: 3px;
       padding: 1px 6px;
       border-radius: 4px;
-      background-color: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
+      background-color: #F3F7FA;
+      border: 1px solid #C2D4E2;
+      color: #0B4670;
       font-size: 9.5px;
       font-weight: 800;
       white-space: nowrap;
@@ -6671,7 +6671,7 @@ function exportReportToHTML(
     .ms-btn-text {
       font-size: 11.5px;
       font-weight: 700;
-      color: #0284c7;
+      color: #07698E;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -6709,11 +6709,11 @@ function exportReportToHTML(
       user-select: none;
     }
     .ms-item:hover {
-      background: #f1f5f9;
+      background: #F3F7FA;
     }
     .ms-item input[type="checkbox"] {
       cursor: pointer;
-      accent-color: #0284c7;
+      accent-color: #07698E;
     }
     .ms-actions {
       display: flex;
@@ -6722,7 +6722,7 @@ function exportReportToHTML(
       border-bottom: 1px solid var(--border);
       margin-bottom: 4px;
       font-size: 10.5px;
-      color: #0284c7;
+      color: #07698E;
       font-weight: 700;
       cursor: pointer;
     }
@@ -6776,7 +6776,7 @@ function exportReportToHTML(
       flex: 1;
       font-size: 12px;
       color: #334155;
-      background: #f8fafc;
+      background: #F3F7FA;
     }
     .detail-modal-footer {
       padding: 12px 20px;
@@ -6788,25 +6788,25 @@ function exportReportToHTML(
     .dm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .dm-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .dm-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .dm-fields-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px; background: #f8fafc; border-top: 1px solid #f1f5f9; }
-    .dm-narrative-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #f1f5f9; background: rgba(248,250,252,0.4); }
-    .dm-narrative-cell { padding: 12px; border-bottom: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9; display: flex; flex-direction: column; }
-    .dm-sec-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
-    .dm-sec-card.is-current { border-color: #93c5fd; box-shadow: 0 0 0 2px #dbeafe; }
-    .dm-sec-card.is-done { border-color: #a7f3d0; }
+    .dm-fields-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px; background: #F3F7FA; border-top: 1px solid #F3F7FA; }
+    .dm-narrative-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #F3F7FA; background: rgba(248,250,252,0.4); }
+    .dm-narrative-cell { padding: 12px; border-bottom: 1px solid #F3F7FA; border-right: 1px solid #F3F7FA; display: flex; flex-direction: column; }
+    .dm-sec-card { background: #ffffff; border: 1px solid #DCE6EE; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+    .dm-sec-card.is-current { border-color: #07698E; box-shadow: 0 0 0 2px #E6F3F7; }
+    .dm-sec-card.is-done { border-color: #80DDD9; }
     .dm-sec-btn { width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: transparent; border: none; cursor: pointer; text-align: left; font-family: inherit; transition: background 0.15s; }
-    .dm-sec-btn:hover { background: #f8fafc; }
+    .dm-sec-btn:hover { background: #F3F7FA; }
     .dm-sec-btn.is-current { background: rgba(239,246,255,0.4); }
     .dm-sec-btn.is-current:hover { background: rgba(239,246,255,0.8); }
-    .dm-field-box { background: #ffffff; padding: 9px 10px; border-radius: 8px; border: 1px solid #f1f5f9; display: flex; flex-direction: column; justify-content: flex-start; }
+    .dm-field-box { background: #ffffff; padding: 9px 10px; border-radius: 8px; border: 1px solid #F3F7FA; display: flex; flex-direction: column; justify-content: flex-start; }
     .dm-field-box.span-full { grid-column: 1 / -1; }
-    .dm-tab-btn { font-size: 11.5px; padding: 6px 14px; border-radius: 7px; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; background: transparent; color: #475569; font-family: inherit; }
-    .dm-tab-btn:hover { background: #f1f5f9; }
-    .dm-tab-btn.active { background: #2563eb; color: #ffffff; box-shadow: 0 1px 2px rgba(37,99,235,0.25); }
+    .dm-tab-btn { font-size: 11.5px; padding: 6px 14px; border-radius: 7px; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; background: transparent; color: #3B5B75; font-family: inherit; }
+    .dm-tab-btn:hover { background: #F3F7FA; }
+    .dm-tab-btn.active { background: #07698E; color: #ffffff; box-shadow: 0 1px 2px rgba(37,99,235,0.25); }
     .dm-raw-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: left; }
-    .dm-raw-table th { background: #f1f5f9; padding: 9px 14px; font-size: 10px; text-transform: uppercase; font-weight: 700; color: #64748b; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 2; }
-    .dm-raw-table td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: top; word-break: break-word; }
-    .dm-raw-table tr:hover td { background: #f8fafc; }
+    .dm-raw-table th { background: #F3F7FA; padding: 9px 14px; font-size: 10px; text-transform: uppercase; font-weight: 700; color: #7893A8; border-bottom: 1px solid #DCE6EE; position: sticky; top: 0; z-index: 2; }
+    .dm-raw-table td { padding: 9px 14px; border-bottom: 1px solid #F3F7FA; vertical-align: top; word-break: break-word; }
+    .dm-raw-table tr:hover td { background: #F3F7FA; }
     @media (max-width: 900px) {
       .dm-grid-2, .dm-grid-3, .dm-fields-grid, .dm-narrative-grid { grid-template-columns: 1fr; }
       .dm-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -6832,19 +6832,19 @@ function exportReportToHTML(
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: #7893A8;
       margin-bottom: 4px;
     }
     .modal-box-val {
       font-size: 14px;
       font-weight: 700;
-      color: #0f172a;
+      color: #0B4670;
     }
 
     /* Enlace de ID para ver detalle */
     .id-link {
       font-weight: 800;
-      color: #0284c7;
+      color: #07698E;
       text-decoration: none;
       cursor: pointer;
       display: inline-flex;
@@ -6856,7 +6856,7 @@ function exportReportToHTML(
     }
     .id-link:hover {
       background: #e0f2fe;
-      color: #0369a1;
+      color: #0B4670;
       text-decoration: underline;
     }
 
@@ -6897,7 +6897,7 @@ function exportReportToHTML(
     #tooltip {
       position: fixed;
       display: none;
-      background: #0f172a;
+      background: #0B4670;
       color: #ffffff;
       padding: 8px 12px;
       border-radius: 6px;
@@ -6911,7 +6911,7 @@ function exportReportToHTML(
     @media print {
       body { background: white; padding: 0; }
       .no-print { display: none !important; }
-      .phase-card, .strat-card, .timeline-container, .top-filter-bar, .report-card { box-shadow: none; border-color: #cbd5e1; }
+      .phase-card, .strat-card, .timeline-container, .top-filter-bar, .report-card { box-shadow: none; border-color: #C2D4E2; }
       .timeline-table th, .timeline-table td { font-size: 9.5px; padding: 4px 6px; }
     }
   </style>
@@ -6943,12 +6943,12 @@ function exportReportToHTML(
     <div class="top-filter-header">
       <div class="top-filter-title">
         <span>🔍 Filtros del Reporte</span>
-        <span id="top-counter-badge" style="font-size: 11px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+        <span id="top-counter-badge" style="font-size: 11px; font-weight: 700; color: #07698E; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
           ${dataFiltered.length} iniciativas
         </span>
       </div>
       <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 11px; color: #64748b;">Generado: <strong>${escapeHtml(fechaGeneracion)}</strong></span>
+        <span style="font-size: 11px; color: #7893A8;">Generado: <strong>${escapeHtml(fechaGeneracion)}</strong></span>
       </div>
     </div>
     <div class="filter-inputs-grid">
@@ -6957,7 +6957,7 @@ function exportReportToHTML(
         <div class="filter-box-label">VP Solicitante</div>
         <div class="ms-btn" onclick="toggleMsDropdown('vp')">
           <span class="ms-btn-text" id="ms-text-vp">Todas</span>
-          <span style="font-size: 9px; color: #64748b;">▼</span>
+          <span style="font-size: 9px; color: #7893A8;">▼</span>
         </div>
         <div class="ms-dropdown" id="ms-drop-vp"></div>
       </div>
@@ -6966,7 +6966,7 @@ function exportReportToHTML(
         <div class="filter-box-label">Institución</div>
         <div class="ms-btn" onclick="toggleMsDropdown('institucion')">
           <span class="ms-btn-text" id="ms-text-institucion">Todos</span>
-          <span style="font-size: 9px; color: #64748b;">▼</span>
+          <span style="font-size: 9px; color: #7893A8;">▼</span>
         </div>
         <div class="ms-dropdown" id="ms-drop-institucion"></div>
       </div>
@@ -6975,7 +6975,7 @@ function exportReportToHTML(
         <div class="filter-box-label">IT BP</div>
         <div class="ms-btn" onclick="toggleMsDropdown('itbp')">
           <span class="ms-btn-text" id="ms-text-itbp">Todos</span>
-          <span style="font-size: 9px; color: #64748b;">▼</span>
+          <span style="font-size: 9px; color: #7893A8;">▼</span>
         </div>
         <div class="ms-dropdown" id="ms-drop-itbp"></div>
       </div>
@@ -6984,7 +6984,7 @@ function exportReportToHTML(
         <div class="filter-box-label">Estado</div>
         <div class="ms-btn" onclick="toggleMsDropdown('estado')">
           <span class="ms-btn-text" id="ms-text-estado">Todos</span>
-          <span style="font-size: 9px; color: #64748b;">▼</span>
+          <span style="font-size: 9px; color: #7893A8;">▼</span>
         </div>
         <div class="ms-dropdown" id="ms-drop-estado"></div>
       </div>
@@ -6993,7 +6993,7 @@ function exportReportToHTML(
         <div class="filter-box-label">Líder de Dominio</div>
         <div class="ms-btn" onclick="toggleMsDropdown('lider')">
           <span class="ms-btn-text" id="ms-text-lider">Todos</span>
-          <span style="font-size: 9px; color: #64748b;">▼</span>
+          <span style="font-size: 9px; color: #7893A8;">▼</span>
         </div>
         <div class="ms-dropdown" id="ms-drop-lider"></div>
       </div>
@@ -7020,7 +7020,7 @@ function exportReportToHTML(
           <span>Filtros Rápidos:</span>
         </div>
         <div class="df-quick-group" id="qg-reg-months">
-          <span style="font-size: 11px; font-weight: 600; color: #475569;">📥 Registradas últimos</span>
+          <span style="font-size: 11px; font-weight: 600; color: #3B5B75;">📥 Registradas últimos</span>
           <select id="df-quick-months" class="df-quick-select" onchange="applyQuickDateFilter('reg_months', this.value)">
             <option value="1">1 mes</option>
             <option value="2">2 meses</option>
@@ -7058,7 +7058,7 @@ function exportReportToHTML(
     <div class="section-header">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span>📊 PIPELINE ESTADÍSTICO DE INICIATIVAS</span>
-        <span style="font-size: 10.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+        <span style="font-size: 10.5px; font-weight: 700; color: #07698E; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
           ${dataFiltered.length} iniciativas
         </span>
       </div>
@@ -7073,15 +7073,15 @@ function exportReportToHTML(
       <div class="timeline-header">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span>Cronograma de Iniciativas (Timeline Gantt)</span>
-          <span id="timeline-count-badge" style="font-size: 11px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+          <span id="timeline-count-badge" style="font-size: 11px; font-weight: 700; color: #07698E; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
             ${dataFiltered.length} iniciativas
           </span>
-          <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: #475569; background: #f1f5f9; padding: 2px 8px; border-radius: 12px; border: 1px solid #cbd5e1;">✋ Clic y arrastra para moverte</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: #3B5B75; background: #F3F7FA; padding: 2px 8px; border-radius: 12px; border: 1px solid #C2D4E2;">✋ Clic y arrastra para moverte</span>
         </div>
         <div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
           <div id="am-multiselect-wrap" class="am-ms-wrap"></div>
           <div style="display: inline-flex; align-items: center; gap: 5px;">
-            <span style="font-size: 11px; font-weight: 600; color: #64748b;">Tipo de iniciativa:</span>
+            <span style="font-size: 11px; font-weight: 600; color: #7893A8;">Tipo de iniciativa:</span>
             <select id="filter-tipo-iniciativa" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
               <option value="ALL">Todos</option>
               <option value="Regulatoria">Regulatoria</option>
@@ -7091,7 +7091,7 @@ function exportReportToHTML(
             </select>
           </div>
           <div style="display: inline-flex; align-items: center; gap: 5px;">
-            <span style="font-size: 11px; font-weight: 600; color: #64748b;">SPO:</span>
+            <span style="font-size: 11px; font-weight: 600; color: #7893A8;">SPO:</span>
             <select id="filter-spo" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
               <option value="ALL">Todos</option>
               <option value="SI">Sí</option>
@@ -7099,16 +7099,16 @@ function exportReportToHTML(
             </select>
           </div>
           <input type="text" id="filter-search" placeholder="🔍 Buscar ID, título..." style="font-size: 11px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; width: 180px;">
-          <button id="btn-clear-filters" style="display: none; background: #f1f5f9; border: 1px solid var(--border); color: #475569; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Restablecer</button>
+          <button id="btn-clear-filters" style="display: none; background: #F3F7FA; border: 1px solid var(--border); color: #3B5B75; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Restablecer</button>
         </div>
       </div>
 
       <div class="filter-banner" id="active-filter-banner" style="display: none;">
         <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: #0284c7; color: white;">Filtro Activo</span>
-          <span style="font-size: 12px; font-weight: 700; color: #1e293b;" id="filter-banner-text"></span>
+          <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: #07698E; color: white;">Filtro Activo</span>
+          <span style="font-size: 12px; font-weight: 700; color: #0B4670;" id="filter-banner-text"></span>
         </div>
-        <button style="background: white; border: 1px solid #cbd5e1; color: #475569; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Ver todas las fases</button>
+        <button style="background: white; border: 1px solid #C2D4E2; color: #3B5B75; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Ver todas las fases</button>
       </div>
 
       <div class="timeline-body">
@@ -7136,19 +7136,19 @@ function exportReportToHTML(
     <div class="detail-modal-card" onclick="event.stopPropagation()">
       <div class="detail-modal-header">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 32px; height: 32px; border-radius: 8px; background: #0284c7; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: #07698E; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">
             TI
           </div>
           <div>
-            <h3 style="font-size: 14px; font-weight: 800; color: #0f172a; margin: 0;">Detalle Completo de la Iniciativa</h3>
-            <p style="font-size: 11px; color: #64748b; margin: 0;">Todos los campos, registros y enlaces del archivo Excel</p>
+            <h3 style="font-size: 14px; font-weight: 800; color: #0B4670; margin: 0;">Detalle Completo de la Iniciativa</h3>
+            <p style="font-size: 11px; color: #7893A8; margin: 0;">Todos los campos, registros y enlaces del archivo Excel</p>
           </div>
         </div>
-        <button onclick="closeDetailModal()" style="background: none; border: none; font-size: 18px; color: #64748b; cursor: pointer; padding: 4px 8px; border-radius: 6px;">✕</button>
+        <button onclick="closeDetailModal()" style="background: none; border: none; font-size: 18px; color: #7893A8; cursor: pointer; padding: 4px 8px; border-radius: 6px;">✕</button>
       </div>
       <div class="detail-modal-body" id="detail-modal-content"></div>
       <div class="detail-modal-footer">
-        <button onclick="closeDetailModal()" style="padding: 7px 16px; background: #f1f5f9; color: #334155; border: 1px solid var(--border-dark); border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;">
+        <button onclick="closeDetailModal()" style="padding: 7px 16px; background: #F3F7FA; color: #334155; border: 1px solid var(--border-dark); border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;">
           Cerrar
         </button>
       </div>
@@ -7262,8 +7262,8 @@ function exportReportToHTML(
     }
 
     const AM_PALETTES = [
-      { headerBg: '#eff6ff', headerBorder: '#bfdbfe', headerText: '#1d4ed8' },
-      { headerBg: '#f1f5f9', headerBorder: '#cbd5e1', headerText: '#334155' }
+      { headerBg: '#E6F3F7', headerBorder: '#C2D4E2', headerText: '#0B4670' },
+      { headerBg: '#F3F7FA', headerBorder: '#C2D4E2', headerText: '#334155' }
     ];
 
     function getGroupAMStyle(key, idx) {
@@ -7474,11 +7474,11 @@ function exportReportToHTML(
 
     function dmFormatValueHtml(val) {
       if (val === null || val === undefined || val === '' || val === '—') {
-        return '<span style="color:#cbd5e1;font-style:italic;font-weight:400;">—</span>';
+        return '<span style="color:#C2D4E2;font-style:italic;font-weight:400;">—</span>';
       }
       const str = String(val).trim();
       if (!str || str === '—') {
-        return '<span style="color:#cbd5e1;font-style:italic;font-weight:400;">—</span>';
+        return '<span style="color:#C2D4E2;font-style:italic;font-weight:400;">—</span>';
       }
       if (/^https?:\\/\\//i.test(str)) {
         const parts = str.split(/\\s+/).filter(Boolean);
@@ -7486,7 +7486,7 @@ function exportReportToHTML(
           if (/^https?:\\/\\//i.test(p)) {
             const safeUrl = dmEsc(p);
             const shortUrl = p.length > 55 ? p.slice(0, 52) + '…' : p;
-            return \`<a href="\${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;word-break:break-all;">\${dmEsc(shortUrl)} ↗</a>\`;
+            return \`<a href="\${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#07698E;text-decoration:underline;word-break:break-all;">\${dmEsc(shortUrl)} ↗</a>\`;
           }
           return dmEsc(p);
         }).join('<br/>');
@@ -7499,10 +7499,10 @@ function exportReportToHTML(
       if (norm.includes('costo') && (norm.includes('dólares') || norm.includes('dolares') || norm.includes('usd'))) {
         return {
           badge: 'USD',
-          bg: 'linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%)',
+          bg: 'linear-gradient(135deg,#E5F8F7 0%,#DCF6F5 100%)',
           border: '#6ee7b7',
           labelColor: '#065f46',
-          badgeBg: '#d1fae5',
+          badgeBg: '#DCF6F5',
           badgeColor: '#065f46',
           badgeBorder: '#6ee7b7',
           valStyle: 'color:#064e3b;font-weight:800;font-family:monospace;font-size:13px;'
@@ -7511,12 +7511,12 @@ function exportReportToHTML(
       if (norm.includes('costo') && (norm.includes('soles') || norm.includes('pen'))) {
         return {
           badge: 'PEN',
-          bg: 'linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%)',
-          border: '#93c5fd',
-          labelColor: '#1e40af',
-          badgeBg: '#dbeafe',
-          badgeColor: '#1e40af',
-          badgeBorder: '#93c5fd',
+          bg: 'linear-gradient(135deg,#E6F3F7 0%,#E6F3F7 100%)',
+          border: '#07698E',
+          labelColor: '#0B4670',
+          badgeBg: '#E6F3F7',
+          badgeColor: '#0B4670',
+          badgeBorder: '#07698E',
           valStyle: 'color:#172554;font-weight:800;font-family:monospace;font-size:13px;'
         };
       }
@@ -7547,10 +7547,10 @@ function exportReportToHTML(
       if (norm.includes('tiempo estimado') || (norm.includes('duración') && norm.includes('meses'))) {
         return {
           badge: 'Duración',
-          bg: 'linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%)',
+          bg: 'linear-gradient(135deg,#E8F0F6 0%,#E8F0F6 100%)',
           border: '#c4b5fd',
           labelColor: '#5b21b6',
-          badgeBg: '#ede9fe',
+          badgeBg: '#E8F0F6',
           badgeColor: '#5b21b6',
           badgeBorder: '#c4b5fd',
           valStyle: 'color:#2e1065;font-weight:800;font-family:monospace;font-size:13px;'
@@ -7842,7 +7842,7 @@ function exportReportToHTML(
       if (btn) {
         const prev = btn.innerHTML;
         btn.innerHTML = '✓ ¡Copiado!';
-        btn.style.color = '#059669';
+        btn.style.color = '#009994';
         setTimeout(() => { btn.innerHTML = prev; btn.style.color = '#334155'; }, 1800);
       }
     }
@@ -7856,8 +7856,8 @@ function exportReportToHTML(
       navigator.clipboard.writeText(String(item.value ?? ''));
       if (btn) {
         btn.innerHTML = '✓';
-        btn.style.color = '#059669';
-        setTimeout(() => { btn.innerHTML = '📋'; btn.style.color = '#94a3b8'; }, 1400);
+        btn.style.color = '#009994';
+        setTimeout(() => { btn.innerHTML = '📋'; btn.style.color = '#7893A8'; }, 1400);
       }
     }
 
@@ -7887,25 +7887,25 @@ function exportReportToHTML(
       // Stepper HTML
       let stepperHtml = '<div style="overflow-x:auto;padding-bottom:4px;"><div style="display:flex;align-items:center;gap:4px;min-width:max-content;">';
       if (isRegistroIncompleto) {
-        stepperHtml += '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:10px;font-weight:700;margin-right:8px;">⚠️ Registro Incompleto <span style="color:#f87171;font-weight:400;">— Subsanar para retomar flujo</span></div>';
+        stepperHtml += '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#FFF1EE;border:1px solid #FCA897;color:#C93B22;font-size:10px;font-weight:700;margin-right:8px;">⚠️ Registro Incompleto <span style="color:#f87171;font-weight:400;">— Subsanar para retomar flujo</span></div>';
       }
       if (isPorReestimar) {
         stepperHtml += '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:10px;font-weight:700;margin-right:8px;">🔄 Por Reestimar <span style="color:#d97706;font-weight:400;">— Requiere ajuste en estimación</span></div>';
       }
       if (isEliminada) {
-        stepperHtml += '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:10px;font-weight:700;margin-right:8px;">🗑️ Eliminada <span style="color:#ef4444;font-weight:400;">— Fuera de pipeline activo</span></div>';
+        stepperHtml += '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#FFF1EE;border:1px solid #FCA897;color:#991b1b;font-size:10px;font-weight:700;margin-right:8px;">🗑️ Eliminada <span style="color:#FC6246;font-weight:400;">— Fuera de pipeline activo</span></div>';
       }
       DM_PIPELINE_STEPS.forEach((step, idx) => {
         const isDone = !isLateralStage && idx < currentPipelineIndex;
         const isCurrent = !isLateralStage && idx === currentPipelineIndex;
         const circleStyle = isDone
-          ? 'background:#10b981;color:#ffffff;'
+          ? 'background:#00B8B2;color:#ffffff;'
           : isCurrent
-          ? 'background:#2563eb;color:#ffffff;box-shadow:0 0 0 3px #bfdbfe;transform:scale(1.1);'
+          ? 'background:#07698E;color:#ffffff;box-shadow:0 0 0 3px #C2D4E2;transform:scale(1.1);'
           : isLateralStage
-          ? 'background:#f1f5f9;color:#cbd5e1;'
-          : 'background:#e2e8f0;color:#94a3b8;';
-        const labelColor = isCurrent ? '#2563eb' : isDone ? '#059669' : '#94a3b8';
+          ? 'background:#F3F7FA;color:#C2D4E2;'
+          : 'background:#DCE6EE;color:#7893A8;';
+        const labelColor = isCurrent ? '#07698E' : isDone ? '#009994' : '#7893A8';
         stepperHtml += \`
           <div style="display:flex;flex-direction:column;align-items:center;">
             <div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;\${circleStyle}">
@@ -7915,7 +7915,7 @@ function exportReportToHTML(
           </div>
         \`;
         if (idx < DM_PIPELINE_STEPS.length - 1) {
-          stepperHtml += \`<div style="height:2px;width:24px;margin:0 2px;margin-top:-10px;border-radius:999px;background:\${isDone ? '#34d399' : '#e2e8f0'};"></div>\`;
+          stepperHtml += \`<div style="height:2px;width:24px;margin:0 2px;margin-top:-10px;border-radius:999px;background:\${isDone ? '#34d399' : '#DCE6EE'};"></div>\`;
         }
       });
       stepperHtml += '</div></div>';
@@ -7936,8 +7936,8 @@ function exportReportToHTML(
         }
         return \`
           <div class="dm-field-box \${extraClass}">
-            <span style="font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:2px;">\${dmEsc(f.label)}</span>
-            <div style="font-size:11.5px;color:#1e293b;font-weight:500;line-height:1.45;word-break:break-word;">\${dmFormatValueHtml(f.value)}</div>
+            <span style="font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:2px;">\${dmEsc(f.label)}</span>
+            <div style="font-size:11.5px;color:#0B4670;font-weight:500;line-height:1.45;word-break:break-word;">\${dmFormatValueHtml(f.value)}</div>
           </div>
         \`;
       };
@@ -7952,17 +7952,17 @@ function exportReportToHTML(
           tab1Html += \`
             <div class="dm-sec-card">
               <button type="button" class="dm-sec-btn" onclick="dmToggleNarrative()">
-                <span style="font-size:11px;color:#64748b;display:inline-block;transition:transform 0.15s;\${dmState.narrativeOpen ? 'transform:rotate(90deg);' : ''}">›</span>
+                <span style="font-size:11px;color:#7893A8;display:inline-block;transition:transform 0.15s;\${dmState.narrativeOpen ? 'transform:rotate(90deg);' : ''}">›</span>
                 <span style="font-size:13px;">📄</span>
-                <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;flex:1;">Descripción y Contexto de la Iniciativa</span>
-                <span style="font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#64748b;">\${narrativeFields.length} campo\${narrativeFields.length !== 1 ? 's' : ''}</span>
+                <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#3B5B75;flex:1;">Descripción y Contexto de la Iniciativa</span>
+                <span style="font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;background:#F3F7FA;color:#7893A8;">\${narrativeFields.length} campo\${narrativeFields.length !== 1 ? 's' : ''}</span>
               </button>
               \${dmState.narrativeOpen ? \`
                 <div class="dm-narrative-grid">
                   \${narrativeFields.map(nf => \`
                     <div class="dm-narrative-cell">
-                      <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;margin-bottom:4px;">\${dmEsc(nf.label)}</span>
-                      <div style="font-size:12px;color:#1e293b;line-height:1.5;max-height:190px;overflow-y:auto;padding-right:4px;">\${dmFormatValueHtml(nf.value)}</div>
+                      <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#7893A8;margin-bottom:4px;">\${dmEsc(nf.label)}</span>
+                      <div style="font-size:12px;color:#0B4670;line-height:1.5;max-height:190px;overflow-y:auto;padding-right:4px;">\${dmFormatValueHtml(nf.value)}</div>
                     </div>
                   \`).join('')}
                 </div>
@@ -7979,11 +7979,11 @@ function exportReportToHTML(
             tab1Html += \`
               <div class="dm-sec-card">
                 <button type="button" class="dm-sec-btn" onclick="dmToggleRegistro()">
-                  <span style="font-size:11px;color:#64748b;display:inline-block;transition:transform 0.15s;\${dmState.registroOpen ? 'transform:rotate(90deg);' : ''}">›</span>
+                  <span style="font-size:11px;color:#7893A8;display:inline-block;transition:transform 0.15s;\${dmState.registroOpen ? 'transform:rotate(90deg);' : ''}">›</span>
                   <span style="font-size:13px;">📋</span>
-                  <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;flex:1;">\${dmEsc(registroSec.title)}</span>
-                  <span style="font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#64748b;">\${validReg.length} campos</span>
-                  <span style="font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#ecfdf5;color:#059669;">✓ Completado</span>
+                  <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#3B5B75;flex:1;">\${dmEsc(registroSec.title)}</span>
+                  <span style="font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;background:#F3F7FA;color:#7893A8;">\${validReg.length} campos</span>
+                  <span style="font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#E5F8F7;color:#009994;">✓ Completado</span>
                 </button>
                 \${dmState.registroOpen ? \`
                   <div class="dm-fields-grid">
@@ -8010,11 +8010,11 @@ function exportReportToHTML(
             tab1Html += \`
               <div class="dm-sec-card \${isCurEst ? 'is-current' : isDoneEst ? 'is-done' : ''}">
                 <button type="button" class="dm-sec-btn \${isCurEst ? 'is-current' : ''}" onclick="dmToggleEstimacion()">
-                  <span style="font-size:11px;color:#64748b;display:inline-block;transition:transform 0.15s;\${dmState.estimacionOpen ? 'transform:rotate(90deg);' : ''}">›</span>
+                  <span style="font-size:11px;color:#7893A8;display:inline-block;transition:transform 0.15s;\${dmState.estimacionOpen ? 'transform:rotate(90deg);' : ''}">›</span>
                   <span style="font-size:13px;">💲</span>
-                  <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;flex:1;">\${dmEsc(estSec.title)}</span>
-                  <span style="font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#64748b;">\${validEst.length} campos</span>
-                  \${isCurEst ? '<span style="font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#dbeafe;color:#1d4ed8;">◉ EN CURSO</span>' : isDoneEst ? '<span style="font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#ecfdf5;color:#059669;">✓ Completado</span>' : ''}
+                  <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#3B5B75;flex:1;">\${dmEsc(estSec.title)}</span>
+                  <span style="font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;background:#F3F7FA;color:#7893A8;">\${validEst.length} campos</span>
+                  \${isCurEst ? '<span style="font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#E6F3F7;color:#0B4670;">◉ EN CURSO</span>' : isDoneEst ? '<span style="font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#E5F8F7;color:#009994;">✓ Completado</span>' : ''}
                 </button>
                 \${dmState.estimacionOpen ? \`
                   <div class="dm-fields-grid">
@@ -8038,29 +8038,29 @@ function exportReportToHTML(
           const isOpen = dmState.openSections[sec.title] !== undefined ? dmState.openSections[sec.title] : true;
           const safeTitleJs = sec.title.replace(/'/g, "\\\\'");
           const badgeHtml = isCur
-            ? '<span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:#dbeafe;color:#1d4ed8;white-space:nowrap;">◉ EN CURSO</span>'
+            ? '<span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:#E6F3F7;color:#0B4670;white-space:nowrap;">◉ EN CURSO</span>'
             : isDone
-            ? '<span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:#ecfdf5;color:#059669;">✓</span>'
-            : '<span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:#f1f5f9;color:#94a3b8;">—</span>';
+            ? '<span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:#E5F8F7;color:#009994;">✓</span>'
+            : '<span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:#F3F7FA;color:#7893A8;">—</span>';
 
           tab1Html += \`
             <div class="dm-sec-card \${isCur ? 'is-current' : isDone ? 'is-done' : ''}">
               <button type="button" class="dm-sec-btn \${isCur ? 'is-current' : ''}" onclick="dmToggleSection('\${safeTitleJs}')">
-                <span style="font-size:11px;color:\${isCur ? '#2563eb' : '#64748b'};display:inline-block;transition:transform 0.15s;\${isOpen ? 'transform:rotate(90deg);' : ''}">›</span>
+                <span style="font-size:11px;color:\${isCur ? '#07698E' : '#7893A8'};display:inline-block;transition:transform 0.15s;\${isOpen ? 'transform:rotate(90deg);' : ''}">›</span>
                 <span style="font-size:12px;">\${sec.icon}</span>
-                <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;flex:1;line-height:1.2;">\${dmEsc(sec.title)}</span>
-                <span style="font-size:8.5px;font-weight:600;padding:1px 6px;border-radius:999px;background:#f1f5f9;color:#64748b;">\${displayFields.length}</span>
+                <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#3B5B75;flex:1;line-height:1.2;">\${dmEsc(sec.title)}</span>
+                <span style="font-size:8.5px;font-weight:600;padding:1px 6px;border-radius:999px;background:#F3F7FA;color:#7893A8;">\${displayFields.length}</span>
                 \${badgeHtml}
               </button>
               \${isOpen ? \`
-                <div style="border-top:1px solid #f1f5f9;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+                <div style="border-top:1px solid #F3F7FA;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
                   \${displayFields.map(f => {
                     const hl = dmGetHighlight(f.label);
                     if (hl) return renderFieldBox(f);
                     return \`
-                      <div style="padding-top:6px;border-top:1px solid #f8fafc;">
-                        <span style="font-size:9.5px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:2px;">\${dmEsc(f.label)}</span>
-                        <div style="font-size:11.5px;color:#1e293b;font-weight:500;line-height:1.45;word-break:break-word;">\${dmFormatValueHtml(f.value)}</div>
+                      <div style="padding-top:6px;border-top:1px solid #F3F7FA;">
+                        <span style="font-size:9.5px;font-weight:600;color:#7893A8;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:2px;">\${dmEsc(f.label)}</span>
+                        <div style="font-size:11.5px;color:#0B4670;font-weight:500;line-height:1.45;word-break:break-word;">\${dmFormatValueHtml(f.value)}</div>
                       </div>
                     \`;
                   }).join('')}
@@ -8081,10 +8081,10 @@ function exportReportToHTML(
           : allRawEntries;
 
         tab2Html = \`
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,0.03);">
-            <div style="padding:10px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#475569;">
+          <div style="background:#ffffff;border:1px solid #DCE6EE;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,0.03);">
+            <div style="padding:10px 14px;background:#F3F7FA;border-bottom:1px solid #DCE6EE;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#3B5B75;">
               <span style="font-weight:600;">Mostrando \${filteredRaw.length} de \${allRawEntries.length} campos del registro</span>
-              \${q ? \`<span style="color:#2563eb;font-weight:600;">Filtrado por: "\${dmEsc(dmState.fieldSearch)}"</span>\` : ''}
+              \${q ? \`<span style="color:#07698E;font-weight:600;">Filtrado por: "\${dmEsc(dmState.fieldSearch)}"</span>\` : ''}
             </div>
             <div style="max-height:420px;overflow-y:auto;">
               <table class="dm-raw-table">
@@ -8104,9 +8104,9 @@ function exportReportToHTML(
                           <span>\${dmEsc(item.key)}</span>
                           \${hl ? \`<span style="margin-left:6px;font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px;background:\${hl.badgeBg};color:\${hl.badgeColor};border:1px solid \${hl.badgeBorder};text-transform:uppercase;">★ \${hl.badge}</span>\` : ''}
                         </td>
-                        <td style="\${hl ? hl.valStyle : 'color:#1e293b;'}line-height:1.45;">\${dmFormatValueHtml(item.value)}</td>
+                        <td style="\${hl ? hl.valStyle : 'color:#0B4670;'}line-height:1.45;">\${dmFormatValueHtml(item.value)}</td>
                         <td style="text-align:center;">
-                          <button type="button" onclick="dmCopyField(\${idx}, this)" title="Copiar valor" style="background:none;border:none;cursor:pointer;color:#94a3b8;font-size:13px;padding:3px 6px;border-radius:5px;">📋</button>
+                          <button type="button" onclick="dmCopyField(\${idx}, this)" title="Copiar valor" style="background:none;border:none;cursor:pointer;color:#7893A8;font-size:13px;padding:3px 6px;border-radius:5px;">📋</button>
                         </td>
                       </tr>
                     \`;
@@ -8121,18 +8121,18 @@ function exportReportToHTML(
       content.innerHTML = \`
         <div style="display:flex;flex-direction:column;gap:16px;">
           <!-- Cabecera de la Iniciativa -->
-          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #DCE6EE;">
             <div style="display:flex;align-items:flex-start;gap:12px;flex:1;min-width:260px;">
-              <div style="background:#2563eb;color:#ffffff;font-family:monospace;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;flex-shrink:0;margin-top:2px;">
+              <div style="background:#07698E;color:#ffffff;font-family:monospace;font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;flex-shrink:0;margin-top:2px;">
                 ID: \${String(ini.id).padStart(4, '0')}
               </div>
               <div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <h2 style="font-size:15.5px;font-weight:800;color:#0f172a;margin:0;line-height:1.35;">\${dmEsc(ini.titulo || 'Sin Título')}</h2>
+                  <h2 style="font-size:15.5px;font-weight:800;color:#0B4670;margin:0;line-height:1.35;">\${dmEsc(ini.titulo || 'Sin Título')}</h2>
                   <span class="detail-badge-pill \${phaseClass}">\${dmEsc(getEtapaLabel(ini.etapa_actual))}</span>
-                  \${ini.sub_estado ? \`<span style="font-size:10.5px;font-weight:700;background:#f1f5f9;color:#475569;padding:2px 7px;border-radius:4px;">\${dmEsc(ini.sub_estado)}</span>\` : ''}
+                  \${ini.sub_estado ? \`<span style="font-size:10.5px;font-weight:700;background:#F3F7FA;color:#3B5B75;padding:2px 7px;border-radius:4px;">\${dmEsc(ini.sub_estado)}</span>\` : ''}
                 </div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#64748b;margin-top:4px;align-items:center;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#7893A8;margin-top:4px;align-items:center;">
                   <span>Institución: <strong style="color:#334155;">\${dmEsc(ini.institucion || '—')}</strong></span>
                   <span>•</span>
                   <span>Solicitante: <strong style="color:#334155;">\${dmEsc(ini.usuario_negocio || '—')}</strong></span>
@@ -8144,7 +8144,7 @@ function exportReportToHTML(
                 </div>
               </div>
             </div>
-            <button type="button" onclick="dmCopyAll(this)" style="font-size:11.5px;font-weight:600;color:#334155;background:#ffffff;border:1px solid #e2e8f0;padding:6px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,0.03);flex-shrink:0;">
+            <button type="button" onclick="dmCopyAll(this)" style="font-size:11.5px;font-weight:600;color:#334155;background:#ffffff;border:1px solid #DCE6EE;padding:6px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,0.03);flex-shrink:0;">
               📋 Copiar todo
             </button>
           </div>
@@ -8164,34 +8164,34 @@ function exportReportToHTML(
                 <span style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">★ CAMPOS PRIORITARIOS</span>
               </div>
               <div class="dm-grid-4">
-                <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #a7f3d0;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">
+                <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #80DDD9;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;">
                     <span>Costo USD</span>
-                    <span style="font-size:8px;padding:1px 4px;border-radius:4px;background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;">USD</span>
+                    <span style="font-size:8px;padding:1px 4px;border-radius:4px;background:#DCF6F5;color:#065f46;border:1px solid #80DDD9;">USD</span>
                   </div>
-                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#064e3b;margin-top:4px;">\${dmFmtMoneyUSD(ini.costo_usd) || '<span style="color:#cbd5e1;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
+                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#064e3b;margin-top:4px;">\${dmFmtMoneyUSD(ini.costo_usd) || '<span style="color:#C2D4E2;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
                 </div>
-                <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #bfdbfe;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">
+                <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #C2D4E2;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;">
                     <span>Costo Soles</span>
-                    <span style="font-size:8px;padding:1px 4px;border-radius:4px;background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe;">PEN</span>
+                    <span style="font-size:8px;padding:1px 4px;border-radius:4px;background:#E6F3F7;color:#0B4670;border:1px solid #C2D4E2;">PEN</span>
                   </div>
-                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#172554;margin-top:4px;">\${dmFmtMoneyPEN(ini.costo_soles) || '<span style="color:#cbd5e1;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
+                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#172554;margin-top:4px;">\${dmFmtMoneyPEN(ini.costo_soles) || '<span style="color:#C2D4E2;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
                 </div>
-                <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #ddd6fe;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">
+                <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #C2D4E2;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;">
                     <span>Tiempo Estimado</span>
-                    <span style="font-size:10px;color:#7c3aed;">🕒</span>
+                    <span style="font-size:10px;color:#0B4670;">🕒</span>
                   </div>
-                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#2e1065;margin-top:4px;">\${tiempoVal ? dmEsc(tiempoVal) : '<span style="color:#cbd5e1;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
+                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#2e1065;margin-top:4px;">\${tiempoVal ? dmEsc(tiempoVal) : '<span style="color:#C2D4E2;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
                 </div>
                 <div style="background:#ffffff;padding:8px;border-radius:8px;border:1px solid #fde68a;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;">
                     <span>Fechas Estimación</span>
                     <span style="font-size:10px;color:#d97706;">📅</span>
                   </div>
                   <div style="font-size:10px;font-weight:700;font-family:monospace;color:#451a03;margin-top:4px;line-height:1.3;">
-                    \${(ini.fecha_inicio_estimacion || ini.fecha_fin_estimacion) ? \`\${dmFmtDate(ini.fecha_inicio_estimacion) || '—'} <span style="color:#f59e0b;">→</span> \${dmFmtDate(ini.fecha_fin_estimacion) || '—'}\` : '<span style="color:#cbd5e1;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}
+                    \${(ini.fecha_inicio_estimacion || ini.fecha_fin_estimacion) ? \`\${dmFmtDate(ini.fecha_inicio_estimacion) || '—'} <span style="color:#f59e0b;">→</span> \${dmFmtDate(ini.fecha_fin_estimacion) || '—'}\` : '<span style="color:#C2D4E2;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}
                   </div>
                 </div>
               </div>
@@ -8201,32 +8201,32 @@ function exportReportToHTML(
             <div style="background:linear-gradient(135deg,rgba(20,184,166,0.10) 0%,rgba(240,253,250,0.6) 60%,rgba(236,253,245,0.4) 100%);border:1px solid #99f6e4;border-radius:12px;padding:12px;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(153,246,228,0.7);">
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="padding:3px 6px;border-radius:6px;background:#0d9488;color:#ffffff;font-size:11px;font-weight:800;">📅</span>
+                  <span style="padding:3px 6px;border-radius:6px;background:#00B8B2;color:#ffffff;font-size:11px;font-weight:800;">📅</span>
                   <span style="font-size:11px;font-weight:800;color:#134e4a;text-transform:uppercase;letter-spacing:0.04em;">5 · Planificación Clave</span>
                 </div>
                 <span style="font-size:9px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ccfbf1;color:#115e59;border:1px solid #5eead4;">★ CRONOGRAMA</span>
               </div>
               <div class="dm-grid-2">
                 <div style="background:#ffffff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;">
                     <span>Fecha Inicio Planificada</span>
-                    <span style="font-size:10px;color:#0d9488;">📅</span>
+                    <span style="font-size:10px;color:#00B8B2;">📅</span>
                   </div>
-                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#042f2e;margin-top:4px;">\${dmFmtDate(ini.fecha_inicio_planificada) || '<span style="color:#cbd5e1;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
+                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#042f2e;margin-top:4px;">\${dmFmtDate(ini.fecha_inicio_planificada) || '<span style="color:#C2D4E2;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
                 </div>
                 <div style="background:#ffffff;padding:8px 10px;border-radius:8px;border:1px solid #99f6e4;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#7893A8;text-transform:uppercase;">
                     <span>Fecha Fin Planificada</span>
-                    <span style="font-size:10px;color:#0d9488;">🗓️</span>
+                    <span style="font-size:10px;color:#00B8B2;">🗓️</span>
                   </div>
-                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#042f2e;margin-top:4px;">\${dmFmtDate(ini.fecha_fin_planificada) || '<span style="color:#cbd5e1;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
+                  <div style="font-size:12px;font-weight:800;font-family:monospace;color:#042f2e;margin-top:4px;">\${dmFmtDate(ini.fecha_fin_planificada) || '<span style="color:#C2D4E2;font-style:italic;font-weight:400;font-family:sans-serif;">—</span>'}</div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Selector de Pestañas y Buscador interno -->
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#ffffff;padding:8px 10px;border-radius:10px;border:1px solid #e2e8f0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#ffffff;padding:8px 10px;border-radius:10px;border:1px solid #DCE6EE;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <button type="button" class="dm-tab-btn \${dmState.activeTab === 'secciones' && !dmState.fieldSearch.trim() ? 'active' : ''}" onclick="dmSetTab('secciones')">
                 🗂️ Vista Estructurada por Secciones
@@ -8236,9 +8236,9 @@ function exportReportToHTML(
               </button>
             </div>
             <div style="position:relative;min-width:240px;">
-              <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;">🔍</span>
-              <input id="dm-search-input" type="text" value="\${dmEsc(dmState.fieldSearch)}" oninput="dmSetSearch(this.value)" placeholder="Filtrar campos o valores…" style="width:100%;padding:6px 26px 6px 28px;font-size:11.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;outline:none;color:#334155;" />
-              \${dmState.fieldSearch ? '<button type="button" onclick="dmSetSearch(\\'\\')" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94a3b8;font-size:12px;">✕</button>' : ''}
+              <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#7893A8;pointer-events:none;">🔍</span>
+              <input id="dm-search-input" type="text" value="\${dmEsc(dmState.fieldSearch)}" oninput="dmSetSearch(this.value)" placeholder="Filtrar campos o valores…" style="width:100%;padding:6px 26px 6px 28px;font-size:11.5px;background:#F3F7FA;border:1px solid #DCE6EE;border-radius:7px;outline:none;color:#334155;" />
+              \${dmState.fieldSearch ? '<button type="button" onclick="dmSetSearch(\\'\\')" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#7893A8;font-size:12px;">✕</button>' : ''}
             </div>
           </div>
 
@@ -8401,17 +8401,17 @@ function exportReportToHTML(
         if (!textEl) return;
         if (set.size === 0) {
           textEl.innerText = 'Ninguno';
-          textEl.style.color = '#ef4444';
+          textEl.style.color = '#FC6246';
         } else if (set.size === totalCount) {
           textEl.innerText = 'Todos (' + totalCount + ')';
-          textEl.style.color = '#0284c7';
+          textEl.style.color = '#07698E';
         } else if (set.size === 1) {
           const val = Array.from(set)[0];
           textEl.innerText = isState ? getEtapaLabel(val) : val;
-          textEl.style.color = '#0284c7';
+          textEl.style.color = '#07698E';
         } else {
           textEl.innerText = set.size + ' seleccionados';
-          textEl.style.color = '#0284c7';
+          textEl.style.color = '#07698E';
         }
       };
 
@@ -8754,40 +8754,40 @@ function exportReportToHTML(
         : \`\${selArr.length} grupos seleccionados\`;
 
       wrap.innerHTML = \`
-        <span style="font-size: 11px; font-weight: 600; color: #64748b;">Clasificación de la iniciativa:</span>
+        <span style="font-size: 11px; font-weight: 600; color: #7893A8;">Clasificación de la iniciativa:</span>
         <div style="position: relative;">
           <button type="button" class="am-ms-btn \${hasSel ? 'active' : ''}" onclick="toggleAMDropdown(event)" title="\${hasSel ? dmEsc(selArr.map(formatAMOptLabel).join(', ')) : 'Filtrar por una o más cabeceras de Clasificación de la iniciativa'}">
             <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">\${dmEsc(triggerText)}</span>
             <span style="display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;">
-              \${hasSel ? '<span role="button" onclick="clearAMGroups(event)" title="Limpiar selección" style="color:#2563eb;font-weight:700;padding:0 2px;">✕</span>' : ''}
-              <span style="font-size: 10px; color: \${hasSel ? '#2563eb' : '#64748b'};">\${amDropdownOpen ? '▴' : '▾'}</span>
+              \${hasSel ? '<span role="button" onclick="clearAMGroups(event)" title="Limpiar selección" style="color:#07698E;font-weight:700;padding:0 2px;">✕</span>' : ''}
+              <span style="font-size: 10px; color: \${hasSel ? '#07698E' : '#7893A8'};">\${amDropdownOpen ? '▴' : '▾'}</span>
             </span>
           </button>
           <div id="am-ms-drop" class="am-ms-drop \${amDropdownOpen ? 'open' : ''}" onclick="event.stopPropagation()">
-            <div style="padding: 8px 8px 6px 8px; border-bottom: 1px solid #f1f5f9; background: #f8fafc;">
+            <div style="padding: 8px 8px 6px 8px; border-bottom: 1px solid #F3F7FA; background: #F3F7FA;">
               <div style="position: relative; display: flex; align-items: center;">
-                <span style="position: absolute; left: 8px; font-size: 11px; color: #94a3b8; pointer-events: none;">🔍</span>
-                <input id="am-ms-search" type="text" value="\${dmEsc(amSearchQuery)}" oninput="setAMSearch(this.value)" placeholder="Buscar cabecera..." style="width: 100%; padding: 4px 22px 4px 24px; font-size: 11px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; background: #ffffff;" />
-                \${amSearchQuery ? '<button type="button" onclick="setAMSearch(\\'\\')" style="position:absolute;right:5px;background:none;border:none;cursor:pointer;color:#94a3b8;font-size:11px;">✕</button>' : ''}
+                <span style="position: absolute; left: 8px; font-size: 11px; color: #7893A8; pointer-events: none;">🔍</span>
+                <input id="am-ms-search" type="text" value="\${dmEsc(amSearchQuery)}" oninput="setAMSearch(this.value)" placeholder="Buscar cabecera..." style="width: 100%; padding: 4px 22px 4px 24px; font-size: 11px; border: 1px solid #C2D4E2; border-radius: 6px; outline: none; background: #ffffff;" />
+                \${amSearchQuery ? '<button type="button" onclick="setAMSearch(\\'\\')" style="position:absolute;right:5px;background:none;border:none;cursor:pointer;color:#7893A8;font-size:11px;">✕</button>' : ''}
               </div>
               <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px; font-size: 10px;">
-                <button type="button" onclick="selectAllAMGroups()" style="background:none;border:none;padding:0;color:#2563eb;font-weight:600;cursor:pointer;">Seleccionar todos (\${allOpts.length})</button>
-                <button type="button" onclick="clearAMGroups(event)" \${hasSel ? '' : 'disabled'} style="background:none;border:none;padding:0;color:\${hasSel ? '#dc2626' : '#94a3b8'};font-weight:600;cursor:\${hasSel ? 'pointer' : 'default'};">Limpiar (\${selectedAMGroups.size})</button>
+                <button type="button" onclick="selectAllAMGroups()" style="background:none;border:none;padding:0;color:#07698E;font-weight:600;cursor:pointer;">Seleccionar todos (\${allOpts.length})</button>
+                <button type="button" onclick="clearAMGroups(event)" \${hasSel ? '' : 'disabled'} style="background:none;border:none;padding:0;color:\${hasSel ? '#FC6246' : '#7893A8'};font-weight:600;cursor:\${hasSel ? 'pointer' : 'default'};">Limpiar (\${selectedAMGroups.size})</button>
               </div>
             </div>
             <div style="max-height: 250px; overflow-y: auto; padding: 4px 0;">
               \${filteredOpts.length === 0
-                ? '<div style="padding:12px;text-align:center;font-size:11px;color:#94a3b8;">Sin coincidencias</div>'
+                ? '<div style="padding:12px;text-align:center;font-size:11px;color:#7893A8;">Sin coincidencias</div>'
                 : filteredOpts.map(([grpName, count]) => {
                     const isChk = selectedAMGroups.has(grpName);
                     const safeGrp = grpName.replace(/'/g, "\\\\'");
                     return \`
                       <label class="am-ms-opt \${isChk ? 'checked' : ''}">
                         <span style="display:flex;align-items:center;gap:7px;min-width:0;">
-                          <input type="checkbox" \${isChk ? 'checked' : ''} onchange="toggleAMGroup('\${safeGrp}')" style="cursor:pointer;accent-color:#2563eb;flex-shrink:0;" />
+                          <input type="checkbox" \${isChk ? 'checked' : ''} onchange="toggleAMGroup('\${safeGrp}')" style="cursor:pointer;accent-color:#07698E;flex-shrink:0;" />
                           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">\${dmEsc(formatAMOptLabel(grpName))}</span>
                         </span>
-                        <span style="font-size:10px;font-weight:600;color:\${isChk ? '#1d4ed8' : '#64748b'};background:\${isChk ? '#dbeafe' : '#f1f5f9'};padding:1px 6px;border-radius:10px;flex-shrink:0;">\${count}</span>
+                        <span style="font-size:10px;font-weight:600;color:\${isChk ? '#0B4670' : '#7893A8'};background:\${isChk ? '#E6F3F7' : '#F3F7FA'};padding:1px 6px;border-radius:10px;flex-shrink:0;">\${count}</span>
                       </label>
                     \`;
                   }).join('')}
@@ -8952,7 +8952,7 @@ function exportReportToHTML(
               <span>IT: \${a1.it} · Neg: \${a1.neg}</span>
             </div>
             <div class="progress-bar-container">
-              <div style="width: \${a1.itPct}%; background: #2563eb;"></div>
+              <div style="width: \${a1.itPct}%; background: #07698E;"></div>
               <div style="width: \${a1.negPct}%; background: #f59e0b;"></div>
             </div>
             <div style="text-align: center;">
@@ -8970,38 +8970,38 @@ function exportReportToHTML(
         <div class="phase-card phase-card-2 \${isF2Active ? 'active' : ''}" onclick="togglePhase(2, event)" title="Haz clic para seleccionar estados de Fase 2 (Ctrl+clic para selección múltiple)">
           <div>
             <div class="phase-top">
-              <span class="phase-pill" style="color: #1d4ed8; background: #dbeafe;">FASE 2</span>
-              <span style="font-size: 11px; font-weight: 700; color: #1d4ed8;">\${Math.round((f2.length / total) * 100)}%</span>
+              <span class="phase-pill" style="color: #0B4670; background: #E6F3F7;">FASE 2</span>
+              <span style="font-size: 11px; font-weight: 700; color: #0B4670;">\${Math.round((f2.length / total) * 100)}%</span>
             </div>
             <h4 class="phase-title">Planificación y Presupuesto</h4>
             <p class="phase-desc">Por planificar, aprobar planif. y habilitar presupuesto</p>
             <div class="phase-count">\${f2.length}</div>
             <div class="subetapa-list">
               <div class="subetapa-item">
-                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2563eb;"></span>Por planificar</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #07698E;"></span>Por planificar</span>
                 <strong>\${f2.filter(i => i.etapa_actual === 'por_planificar').length}</strong>
               </div>
               <div class="subetapa-item">
-                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2563eb;"></span>Por aprobar planificación</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #07698E;"></span>Por aprobar planificación</span>
                 <strong>\${f2.filter(i => ['aprobar_planificacion', 'por_aprobar_planificacion'].includes(i.etapa_actual)).length}</strong>
               </div>
               <div class="subetapa-item">
-                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2563eb;"></span>Habilitar presupuesto</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #07698E;"></span>Habilitar presupuesto</span>
                 <strong>\${f2.filter(i => i.etapa_actual === 'por_habilitar_presupuesto').length}</strong>
               </div>
             </div>
           </div>
-          <div class="phase-footer" style="border-top: 1px solid #bfdbfe;">
+          <div class="phase-footer" style="border-top: 1px solid #C2D4E2;">
             <div class="action-row">
               <span>Siguiente acción</span>
               <span>IT: \${a2.it} · Neg: \${a2.neg}</span>
             </div>
             <div class="progress-bar-container">
-              <div style="width: \${a2.itPct}%; background: #2563eb;"></div>
+              <div style="width: \${a2.itPct}%; background: #07698E;"></div>
               <div style="width: \${a2.negPct}%; background: #f59e0b;"></div>
             </div>
             <div style="text-align: center;">
-              <span class="filter-btn-pill" style="background: \${isF2Active ? '#1d4ed8' : '#eff6ff'}; color: \${isF2Active ? '#ffffff' : '#1d4ed8'};">
+              <span class="filter-btn-pill" style="background: \${isF2Active ? '#0B4670' : '#E6F3F7'}; color: \${isF2Active ? '#ffffff' : '#0B4670'};">
                 \${isF2Active ? '✓ Filtrando en cronograma' : '🔍 Clic para seleccionar estados'}
               </span>
             </div>
@@ -9015,34 +9015,34 @@ function exportReportToHTML(
         <div class="phase-card phase-card-3 \${isF3Active ? 'active' : ''}" onclick="togglePhase(3, event)" title="Haz clic para seleccionar estados de Fase 3 (Ctrl+clic para selección múltiple)">
           <div>
             <div class="phase-top">
-              <span class="phase-pill" style="color: #047857; background: #d1fae5;">FASE 3</span>
-              <span style="font-size: 11px; font-weight: 700; color: #059669;">\${Math.round((f3.length / total) * 100)}%</span>
+              <span class="phase-pill" style="color: #007E7A; background: #DCF6F5;">FASE 3</span>
+              <span style="font-size: 11px; font-weight: 700; color: #009994;">\${Math.round((f3.length / total) * 100)}%</span>
             </div>
             <h4 class="phase-title">Planificadas e Implementadas</h4>
             <p class="phase-desc">Iniciativas en ejecución, planificadas e implementadas</p>
             <div class="phase-count">\${f3.length}</div>
             <div class="subetapa-list">
               <div class="subetapa-item">
-                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #059669;"></span>Planificadas</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009994;"></span>Planificadas</span>
                 <strong>\${f3.filter(i => ['planificadas', 'planificada', 'en_ejecucion', 'por_iniciar'].includes(i.etapa_actual)).length}</strong>
               </div>
               <div class="subetapa-item">
-                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #059669;"></span>Implementadas</span>
+                <span style="display: flex; align-items: center; gap: 5px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009994;"></span>Implementadas</span>
                 <strong>\${f3.filter(i => ['implementadas', 'implementada', 'terminado'].includes(i.etapa_actual)).length}</strong>
               </div>
             </div>
           </div>
-          <div class="phase-footer" style="border-top: 1px solid #d1fae5;">
+          <div class="phase-footer" style="border-top: 1px solid #DCF6F5;">
             <div class="action-row">
               <span>Siguiente acción</span>
               <span>IT: \${a3.it} · Neg: \${a3.neg}</span>
             </div>
             <div class="progress-bar-container">
-              <div style="width: \${a3.itPct}%; background: #10b981;"></div>
+              <div style="width: \${a3.itPct}%; background: #00B8B2;"></div>
               <div style="width: \${a3.negPct}%; background: #f59e0b;"></div>
             </div>
             <div style="text-align: center;">
-              <span class="filter-btn-pill" style="background: \${isF3Active ? '#059669' : '#ecfdf5'}; color: \${isF3Active ? '#ffffff' : '#047857'};">
+              <span class="filter-btn-pill" style="background: \${isF3Active ? '#009994' : '#E5F8F7'}; color: \${isF3Active ? '#ffffff' : '#007E7A'};">
                 \${isF3Active ? '✓ Filtrando en cronograma' : '🔍 Clic para seleccionar estados'}
               </span>
             </div>
@@ -9094,7 +9094,7 @@ function exportReportToHTML(
       container.className = 'phase-grid cols-' + Math.max(1, visibleCount);
       container.innerHTML = visibleCount > 0 ? \`
         \${cardsHtml.join('')}
-        <div style="grid-column: 1 / -1; margin-top: -4px; margin-bottom: 6px; font-size: 11px; color: #64748b; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+        <div style="grid-column: 1 / -1; margin-top: -4px; margin-bottom: 6px; font-size: 11px; color: #7893A8; font-weight: 500; display: flex; align-items: center; gap: 6px;">
           <span>💡</span>
           <span>
             Haz clic en un rectángulo de fase para seleccionar automáticamente sus estados en el filtro superior.
@@ -9366,37 +9366,37 @@ function exportReportToHTML(
         monthHeaderContainer.innerHTML = \`
           <div style="position: relative; width: 100%; height: 74px; display: flex; flex-direction: column; overflow: hidden;">
             <!-- Tier 1: Años (24px) -->
-            <div style="position: relative; height: 24px; width: 100%; background: #0f172a; border-bottom: 1px solid #1e293b;">
+            <div style="position: relative; height: 24px; width: 100%; background: #0B4670; border-bottom: 1px solid #0B4670;">
               \${years.map(y => \`
-                <div style="position: absolute; left: \${y.leftPct}%; width: \${y.widthPct}%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; letter-spacing: 0.05em; color: #ffffff; background-color: \${y.year > currentYear ? '#059669' : '#0f172a'}; border-right: 1px solid #334155; box-sizing: border-box;">
+                <div style="position: absolute; left: \${y.leftPct}%; width: \${y.widthPct}%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; letter-spacing: 0.05em; color: #ffffff; background-color: \${y.year > currentYear ? '#009994' : '#0B4670'}; border-right: 1px solid #334155; box-sizing: border-box;">
                   \${y.year}
                 </div>
               \`).join('')}
             </div>
 
             <!-- Tier 2: Meses (28px) -->
-            <div style="position: relative; height: 28px; width: 100%; background: #1e293b; border-bottom: 1px solid #334155;">
+            <div style="position: relative; height: 28px; width: 100%; background: #0B4670; border-bottom: 1px solid #334155;">
               \${months.map(m => \`
-                <div style="position: absolute; left: \${m.leftPct}%; width: \${m.widthPct}%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #f8fafc; text-transform: capitalize; border-right: 1px solid #334155; box-sizing: border-box; letter-spacing: 0.02em;">
+                <div style="position: absolute; left: \${m.leftPct}%; width: \${m.widthPct}%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #F3F7FA; text-transform: capitalize; border-right: 1px solid #334155; box-sizing: border-box; letter-spacing: 0.02em;">
                   \${m.label}
                 </div>
               \`).join('')}
             </div>
 
             <!-- Tier 3: Días (Lunes / Hitos semanales) (22px) -->
-            <div style="position: relative; height: 22px; width: 100%; background: #f8fafc; border-bottom: 1px solid #cbd5e1;">
+            <div style="position: relative; height: 22px; width: 100%; background: #F3F7FA; border-bottom: 1px solid #C2D4E2;">
               \${allMondays.map(m => \`
-                <div style="position: absolute; left: \${m.leftPct}%; width: \${m.widthPct}%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; color: #64748b; border-right: 1px solid #e2e8f0; box-sizing: border-box;">
+                <div style="position: absolute; left: \${m.leftPct}%; width: \${m.widthPct}%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; color: #7893A8; border-right: 1px solid #DCE6EE; box-sizing: border-box;">
                   \${m.dayNumber}
                 </div>
               \`).join('')}
             </div>
 
             <!-- Línea vertical de HOY en la cabecera (Alto Contraste) -->
-            <div style="position: absolute; left: \${todayLeftPct}%; top: 24px; bottom: 0; width: 0; border-left: 2.5px dashed #dc2626; box-shadow: 0 0 6px rgba(220, 38, 38, 0.8); z-index: 38; pointer-events: none;"></div>
+            <div style="position: absolute; left: \${todayLeftPct}%; top: 24px; bottom: 0; width: 0; border-left: 2.5px dashed #FC6246; box-shadow: 0 0 6px rgba(220, 38, 38, 0.8); z-index: 38; pointer-events: none;"></div>
 
             <!-- Badge de HOY flotante en la cabecera -->
-            <div style="position: absolute; left: \${todayLeftPct}%; top: 2px; transform: translateX(-50%); z-index: 50; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 14px; background-color: #dc2626; color: #ffffff; font-size: 9.5px; font-weight: 800; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.6), 0 0 0 2px #ffffff; white-space: nowrap; pointer-events: none;">
+            <div style="position: absolute; left: \${todayLeftPct}%; top: 2px; transform: translateX(-50%); z-index: 50; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 14px; background-color: #FC6246; color: #ffffff; font-size: 9.5px; font-weight: 800; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.6), 0 0 0 2px #ffffff; white-space: nowrap; pointer-events: none;">
               <span>📍 HOY</span>
               <span style="font-weight: 600; opacity: 0.95;">(\${fmtDate(now)})</span>
             </div>
@@ -9407,7 +9407,7 @@ function exportReportToHTML(
       // 2. Renderizar Filas de iniciativas agrupadas en Secciones AM
       const tbody = document.getElementById('timeline-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 24px; color: #94a3b8;">No hay iniciativas que coincidan con los filtros seleccionados.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 24px; color: #7893A8;">No hay iniciativas que coincidan con los filtros seleccionados.</td></tr>';
         return;
       }
 
@@ -9452,7 +9452,7 @@ function exportReportToHTML(
               start: dElim,
               end: dElim,
               label: '✕ #' + i.id,
-              bg: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)',
+              bg: 'linear-gradient(135deg, #FC6246 0%, #C93B22 100%)',
               border: '#991b1b',
               tooltip: \`<b>[Eliminada]</b> #\${i.id}<br>Fecha: \${fmtDate(dElim)}<br>\${i.motivo_eliminacion ? 'Motivo: ' + i.motivo_eliminacion : ''}\`
             });
@@ -9489,8 +9489,8 @@ function exportReportToHTML(
               start: st,
               end: en,
               label: '#' + i.id,
-              bg: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-              border: '#047857',
+              bg: 'linear-gradient(135deg, #00B8B2 0%, #009994 100%)',
+              border: '#007E7A',
               tooltip: \`<b>[Planificada]</b> #\${i.id}<br>\${fmtDate(st)} - \${fmtDate(en)}<br>\${i.planificacion_aprobada ? 'Aprobada: ' + i.planificacion_aprobada : ''}\`
             });
           }
@@ -9510,35 +9510,35 @@ function exportReportToHTML(
 
         return \`
           <tr>
-            <td style="font-weight: 800; color: #475569; text-align: center;">
+            <td style="font-weight: 800; color: #3B5B75; text-align: center;">
               <span class="id-link" onclick="if(window._tlHasMoved) return; openDetailModal('\${i.id}')" title="Clic para ver detalle completo">
                 #\${i.id}
               </span>
             </td>
             <td>
-              <div style="font-weight: 700; color: #0f172a; max-width: 280px; word-break: break-word; cursor: pointer;" onclick="if(window._tlHasMoved) return; openDetailModal('\${i.id}')" title="Clic para ver detalle completo">
+              <div style="font-weight: 700; color: #0B4670; max-width: 280px; word-break: break-word; cursor: pointer;" onclick="if(window._tlHasMoved) return; openDetailModal('\${i.id}')" title="Clic para ver detalle completo">
                 \${i.titulo || 'Sin Título'}
               </div>
               \${isElim ? \`
                 <div style="margin-top: 2px;">
-                  <span style="font-size: 9.5px; font-weight: 700; color: #991b1b; background: #fee2e2; border: 1px solid #fca5a5; padding: 1px 5px; border-radius: 4px;">
+                  <span style="font-size: 9.5px; font-weight: 700; color: #991b1b; background: #FFEAE6; border: 1px solid #fca5a5; padding: 1px 5px; border-radius: 4px;">
                     ✕ Eliminada: \${fmtDate(i.fecha_eliminacion)}
                   </span>
                 </div>
               \` : ''}
             </td>
             <td>
-              <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #f1f5f9; color: #334155;">
+              <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #F3F7FA; color: #334155;">
                 \${getEtapaLabel(i.etapa_actual)}
               </span>
             </td>
-            <td style="font-family: monospace; color: #64748b;">\${startDisplay}</td>
-            <td style="font-family: monospace; color: #64748b;">\${endDisplay}</td>
+            <td style="font-family: monospace; color: #7893A8;">\${startDisplay}</td>
+            <td style="font-family: monospace; color: #7893A8;">\${endDisplay}</td>
             <td class="gantt-cell">
               <!-- Línea vertical de HOY (Alto Contraste) -->
-              <div style="position: absolute; left: \${todayLeftPct}%; top: 0; bottom: 0; width: 0; border-left: 2.5px dashed #dc2626; box-shadow: 0 0 6px rgba(220, 38, 38, 0.8), 0 0 12px rgba(239, 68, 68, 0.4); z-index: 25; pointer-events: none;"></div>
+              <div style="position: absolute; left: \${todayLeftPct}%; top: 0; bottom: 0; width: 0; border-left: 2.5px dashed #FC6246; box-shadow: 0 0 6px rgba(220, 38, 38, 0.8), 0 0 12px rgba(239, 68, 68, 0.4); z-index: 25; pointer-events: none;"></div>
 
-              \${segments.length === 0 ? '<span style="font-size: 10px; color: #94a3b8; font-style: italic; position: relative; z-index: 2;">Sin fechas</span>' : ''}
+              \${segments.length === 0 ? '<span style="font-size: 10px; color: #7893A8; font-style: italic; position: relative; z-index: 2;">Sin fechas</span>' : ''}
               \${segments.map((seg, sIdx) => {
                 const left = Math.max(0, ((seg.start.getTime() - rangeMin) / totalDuration) * 100);
                 const right = Math.min(100, ((seg.end.getTime() - rangeMin) / totalDuration) * 100);
@@ -9849,14 +9849,14 @@ function DashboardEstadisticoVP({
                   </span>
                 </div>
 
-                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#1e293b', margin: '0 0 2px 0' }}>
+                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#0B4670', margin: '0 0 2px 0' }}>
                   Estimación y Aprobación
                 </h4>
-                <p style={{ fontSize: 10.5, color: '#64748b', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: 10.5, color: '#7893A8', margin: '0 0 8px 0' }}>
                   Por estimar, aprobar estimación y reestimar
                 </p>
 
-                <div style={{ fontSize: 28, fontWeight: 900, color: '#0f172a', marginBottom: 10, lineHeight: 1 }}>
+                <div style={{ fontSize: 28, fontWeight: 900, color: '#0B4670', marginBottom: 10, lineHeight: 1 }}>
                   {fase1.length}
                 </div>
 
@@ -9864,28 +9864,28 @@ function DashboardEstadisticoVP({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minHeight: 48, marginBottom: 12 }}>
                   {getSubEtapas(fase1).length > 0 ? (
                     getSubEtapas(fase1).map(s => (
-                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#475569' }}>
+                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#3B5B75' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                           <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#f59e0b', flexShrink: 0 }} />
                           {s.label}
                         </span>
-                        <strong style={{ color: '#0f172a' }}>{s.count}</strong>
+                        <strong style={{ color: '#0B4670' }}>{s.count}</strong>
                       </div>
                     ))
                   ) : (
-                    <span style={{ fontSize: 11, color: '#94a3b8', fontStyle: 'italic' }}>Sin iniciativas en esta fase</span>
+                    <span style={{ fontSize: 11, color: '#7893A8', fontStyle: 'italic' }}>Sin iniciativas en esta fase</span>
                   )}
                 </div>
               </div>
 
               {/* Siguiente acción footer + indicador interactivo */}
               <div style={{ paddingTop: 10, borderTop: '1px solid #fef3c7' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#64748b', marginBottom: 5 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#7893A8', marginBottom: 5 }}>
                   <span>Siguiente acción</span>
                   <span>IT: {f1Action.it} · Neg: {f1Action.neg}</span>
                 </div>
-                <div style={{ height: 6, width: '100%', background: '#f1f5f9', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
-                  <div style={{ width: `${f1Action.itPct}%`, background: '#3b82f6' }} title={`IT: ${f1Action.it}`} />
+                <div style={{ height: 6, width: '100%', background: '#F3F7FA', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
+                  <div style={{ width: `${f1Action.itPct}%`, background: '#07698E' }} title={`IT: ${f1Action.it}`} />
                   <div style={{ width: `${f1Action.negPct}%`, background: '#f59e0b' }} title={`Negocio: ${f1Action.neg}`} />
                 </div>
                 <div style={{ textAlign: 'center' }}>
@@ -9917,8 +9917,8 @@ function DashboardEstadisticoVP({
               onClick={e => onSelectPhase && onSelectPhase(2, e.ctrlKey || e.metaKey)}
               style={{
                 background: '#ffffff',
-                border: isSelected ? '2px solid #2563eb' : '1px solid #bfdbfe',
-                borderTop: '4px solid #2563eb',
+                border: isSelected ? '2px solid #07698E' : '1px solid #C2D4E2',
+                borderTop: '4px solid #07698E',
                 borderRadius: 12,
                 padding: '14px 16px',
                 display: 'flex',
@@ -9941,27 +9941,27 @@ function DashboardEstadisticoVP({
                       fontWeight: 800,
                       textTransform: 'uppercase',
                       letterSpacing: '0.06em',
-                      color: '#1d4ed8',
-                      background: '#dbeafe',
+                      color: '#0B4670',
+                      background: '#E6F3F7',
                       padding: '2px 8px',
                       borderRadius: 4,
                     }}
                   >
                     FASE 2
                   </span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#2563eb' }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#FC6246' }}>
                     {Math.round((fase2.length / total) * 100)}%
                   </span>
                 </div>
 
-                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#1e293b', margin: '0 0 2px 0' }}>
+                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#0B4670', margin: '0 0 2px 0' }}>
                   Planificación y Presupuesto
                 </h4>
-                <p style={{ fontSize: 10.5, color: '#64748b', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: 10.5, color: '#7893A8', margin: '0 0 8px 0' }}>
                   Por planificar, aprobar plan y habilitar presupuesto
                 </p>
 
-                <div style={{ fontSize: 28, fontWeight: 900, color: '#0f172a', marginBottom: 10, lineHeight: 1 }}>
+                <div style={{ fontSize: 28, fontWeight: 900, color: '#0B4670', marginBottom: 10, lineHeight: 1 }}>
                   {fase2.length}
                 </div>
 
@@ -9969,28 +9969,28 @@ function DashboardEstadisticoVP({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minHeight: 48, marginBottom: 12 }}>
                   {getSubEtapas(fase2).length > 0 ? (
                     getSubEtapas(fase2).map(s => (
-                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#475569' }}>
+                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#3B5B75' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0 }} />
+                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#07698E', flexShrink: 0 }} />
                           {s.label}
                         </span>
-                        <strong style={{ color: '#0f172a' }}>{s.count}</strong>
+                        <strong style={{ color: '#0B4670' }}>{s.count}</strong>
                       </div>
                     ))
                   ) : (
-                    <span style={{ fontSize: 11, color: '#94a3b8', fontStyle: 'italic' }}>Sin iniciativas en esta fase</span>
+                    <span style={{ fontSize: 11, color: '#7893A8', fontStyle: 'italic' }}>Sin iniciativas en esta fase</span>
                   )}
                 </div>
               </div>
 
               {/* Siguiente acción footer + indicador interactivo */}
-              <div style={{ paddingTop: 10, borderTop: '1px solid #dbeafe' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#64748b', marginBottom: 5 }}>
+              <div style={{ paddingTop: 10, borderTop: '1px solid #E6F3F7' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#7893A8', marginBottom: 5 }}>
                   <span>Siguiente acción</span>
                   <span>IT: {f2Action.it} · Neg: {f2Action.neg}</span>
                 </div>
-                <div style={{ height: 6, width: '100%', background: '#f1f5f9', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
-                  <div style={{ width: `${f2Action.itPct}%`, background: '#3b82f6' }} title={`IT: ${f2Action.it}`} />
+                <div style={{ height: 6, width: '100%', background: '#F3F7FA', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
+                  <div style={{ width: `${f2Action.itPct}%`, background: '#07698E' }} title={`IT: ${f2Action.it}`} />
                   <div style={{ width: `${f2Action.negPct}%`, background: '#f59e0b' }} title={`Negocio: ${f2Action.neg}`} />
                 </div>
                 <div style={{ textAlign: 'center' }}>
@@ -10000,8 +10000,8 @@ function DashboardEstadisticoVP({
                       fontWeight: 700,
                       padding: '2px 8px',
                       borderRadius: 12,
-                      background: isSelected ? '#2563eb' : '#eff6ff',
-                      color: isSelected ? '#ffffff' : '#1d4ed8',
+                      background: isSelected ? '#07698E' : '#E6F3F7',
+                      color: isSelected ? '#ffffff' : '#0B4670',
                       display: 'inline-block',
                       transition: 'all 0.15s ease',
                     }}
@@ -10022,8 +10022,8 @@ function DashboardEstadisticoVP({
               onClick={e => onSelectPhase && onSelectPhase(3, e.ctrlKey || e.metaKey)}
               style={{
                 background: '#ffffff',
-                border: isSelected ? '2px solid #059669' : '1px solid #a7f3d0',
-                borderTop: '4px solid #059669',
+                border: isSelected ? '2px solid #009994' : '1px solid #80DDD9',
+                borderTop: '4px solid #009994',
                 borderRadius: 12,
                 padding: '14px 16px',
                 display: 'flex',
@@ -10046,27 +10046,27 @@ function DashboardEstadisticoVP({
                       fontWeight: 800,
                       textTransform: 'uppercase',
                       letterSpacing: '0.06em',
-                      color: '#047857',
-                      background: '#d1fae5',
+                      color: '#007E7A',
+                      background: '#DCF6F5',
                       padding: '2px 8px',
                       borderRadius: 4,
                     }}
                   >
                     FASE 3
                   </span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#059669' }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#009994' }}>
                     {Math.round((fase3.length / total) * 100)}%
                   </span>
                 </div>
 
-                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#1e293b', margin: '0 0 2px 0' }}>
+                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#0B4670', margin: '0 0 2px 0' }}>
                   Planificadas e Implementadas
                 </h4>
-                <p style={{ fontSize: 10.5, color: '#64748b', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: 10.5, color: '#7893A8', margin: '0 0 8px 0' }}>
                   Iniciativas en ejecución, planificadas e implementadas
                 </p>
 
-                <div style={{ fontSize: 28, fontWeight: 900, color: '#0f172a', marginBottom: 10, lineHeight: 1 }}>
+                <div style={{ fontSize: 28, fontWeight: 900, color: '#0B4670', marginBottom: 10, lineHeight: 1 }}>
                   {fase3.length}
                 </div>
 
@@ -10074,28 +10074,28 @@ function DashboardEstadisticoVP({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minHeight: 48, marginBottom: 12 }}>
                   {getSubEtapas(fase3).length > 0 ? (
                     getSubEtapas(fase3).map(s => (
-                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#475569' }}>
+                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#3B5B75' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#059669', flexShrink: 0 }} />
+                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#009994', flexShrink: 0 }} />
                           {s.label}
                         </span>
-                        <strong style={{ color: '#0f172a' }}>{s.count}</strong>
+                        <strong style={{ color: '#0B4670' }}>{s.count}</strong>
                       </div>
                     ))
                   ) : (
-                    <span style={{ fontSize: 11, color: '#94a3b8', fontStyle: 'italic' }}>Sin iniciativas en esta fase</span>
+                    <span style={{ fontSize: 11, color: '#7893A8', fontStyle: 'italic' }}>Sin iniciativas en esta fase</span>
                   )}
                 </div>
               </div>
 
               {/* Siguiente acción footer + indicador interactivo */}
-              <div style={{ paddingTop: 10, borderTop: '1px solid #d1fae5' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#64748b', marginBottom: 5 }}>
+              <div style={{ paddingTop: 10, borderTop: '1px solid #DCF6F5' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#7893A8', marginBottom: 5 }}>
                   <span>Siguiente acción</span>
                   <span>IT: {f3Action.it} · Neg: {f3Action.neg}</span>
                 </div>
-                <div style={{ height: 6, width: '100%', background: '#f1f5f9', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
-                  <div style={{ width: `${f3Action.itPct}%`, background: '#10b981' }} title={`IT: ${f3Action.it}`} />
+                <div style={{ height: 6, width: '100%', background: '#F3F7FA', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
+                  <div style={{ width: `${f3Action.itPct}%`, background: '#00B8B2' }} title={`IT: ${f3Action.it}`} />
                   <div style={{ width: `${f3Action.negPct}%`, background: '#f59e0b' }} title={`Negocio: ${f3Action.neg}`} />
                 </div>
                 <div style={{ textAlign: 'center' }}>
@@ -10105,8 +10105,8 @@ function DashboardEstadisticoVP({
                       fontWeight: 700,
                       padding: '2px 8px',
                       borderRadius: 12,
-                      background: isSelected ? '#059669' : '#ecfdf5',
-                      color: isSelected ? '#ffffff' : '#047857',
+                      background: isSelected ? '#009994' : '#E5F8F7',
+                      color: isSelected ? '#ffffff' : '#007E7A',
                       display: 'inline-block',
                       transition: 'all 0.15s ease',
                     }}
@@ -10164,14 +10164,14 @@ function DashboardEstadisticoVP({
                   </span>
                 </div>
 
-                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#1e293b', margin: '0 0 2px 0' }}>
+                <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#0B4670', margin: '0 0 2px 0' }}>
                   Con Observaciones
                 </h4>
-                <p style={{ fontSize: 10.5, color: '#64748b', margin: '0 0 8px 0' }}>
+                <p style={{ fontSize: 10.5, color: '#7893A8', margin: '0 0 8px 0' }}>
                   Registros incompletos y registros eliminados
                 </p>
 
-                <div style={{ fontSize: 28, fontWeight: 900, color: '#0f172a', marginBottom: 10, lineHeight: 1 }}>
+                <div style={{ fontSize: 28, fontWeight: 900, color: '#0B4670', marginBottom: 10, lineHeight: 1 }}>
                   {faseObs.length}
                 </div>
 
@@ -10179,27 +10179,27 @@ function DashboardEstadisticoVP({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minHeight: 48, marginBottom: 12 }}>
                   {getSubEtapas(faseObs).length > 0 ? (
                     getSubEtapas(faseObs).map(s => (
-                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#475569' }}>
+                      <div key={s.etapa} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#3B5B75' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                           <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#e11d48', flexShrink: 0 }} />
                           {s.label}
                         </span>
-                        <strong style={{ color: '#0f172a' }}>{s.count}</strong>
+                        <strong style={{ color: '#0B4670' }}>{s.count}</strong>
                       </div>
                     ))
                   ) : (
-                    <span style={{ fontSize: 11, color: '#94a3b8', fontStyle: 'italic' }}>Sin iniciativas observadas</span>
+                    <span style={{ fontSize: 11, color: '#7893A8', fontStyle: 'italic' }}>Sin iniciativas observadas</span>
                   )}
                 </div>
               </div>
 
               {/* Siguiente acción footer + indicador interactivo */}
               <div style={{ paddingTop: 10, borderTop: '1px solid #ffe4e6' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#64748b', marginBottom: 5 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#7893A8', marginBottom: 5 }}>
                   <span>Siguiente acción</span>
                   <span>{fObsAction.neg > 0 ? `Por regularizar (${fObsAction.neg})` : 'Revisión'}</span>
                 </div>
-                <div style={{ height: 6, width: '100%', background: '#f1f5f9', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
+                <div style={{ height: 6, width: '100%', background: '#F3F7FA', borderRadius: 4, overflow: 'hidden', display: 'flex', marginBottom: 8 }}>
                   <div style={{ width: '100%', background: '#e11d48' }} title={`Observadas: ${faseObs.length}`} />
                 </div>
                 <div style={{ textAlign: 'center' }}>
@@ -10224,7 +10224,7 @@ function DashboardEstadisticoVP({
         })()}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#64748b', marginTop: -4, padding: '0 4px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#7893A8', marginTop: -4, padding: '0 4px' }}>
         <span>💡</span>
         <span>
           Haz clic en un rectángulo de fase para seleccionar automáticamente sus estados en el filtro superior.
@@ -10258,21 +10258,21 @@ function SectionHeaderToggle({ title, badge, isOpen, onToggle, actions }: Sectio
         justifyContent: 'space-between',
         gap: 10,
         padding: '11px 16px',
-        background: '#f8fafc',
-        borderBottom: isOpen ? '1px solid #f1f5f9' : 'none',
+        background: '#F3F7FA',
+        borderBottom: isOpen ? '1px solid #F3F7FA' : 'none',
         cursor: 'pointer',
         userSelect: 'none',
         transition: 'all 0.15s ease',
       }}
-      onMouseEnter={e => (e.currentTarget.style.background = '#f1f5f9')}
-      onMouseLeave={e => (e.currentTarget.style.background = '#f8fafc')}
+      onMouseEnter={e => (e.currentTarget.style.background = '#F3F7FA')}
+      onMouseLeave={e => (e.currentTarget.style.background = '#F3F7FA')}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <span
           style={{
             display: 'flex',
             alignItems: 'center',
-            color: '#0284c7',
+            color: '#FC6246',
             transition: 'transform 0.15s ease',
           }}
         >
@@ -10296,7 +10296,7 @@ function SectionHeaderToggle({ title, badge, isOpen, onToggle, actions }: Sectio
             background: 'none',
             border: 'none',
             fontSize: 11,
-            color: '#64748b',
+            color: '#7893A8',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -10400,14 +10400,14 @@ function ReporteVP({
   if (totalPool.length === 0) {
     const isNoVpSelected = macro.vp_solicitantes.length === 0;
     return (
-      <div style={{ textAlign: 'center', padding: '56px 24px', background: '#ffffff', borderRadius: 14, border: '1.5px dashed #cbd5e1', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
+      <div style={{ textAlign: 'center', padding: '56px 24px', background: '#ffffff', borderRadius: 14, border: '1.5px dashed #C2D4E2', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
         {isNoVpSelected ? (
           <>
-            <Users size={42} style={{ color: '#3b82f6', margin: '0 auto 14px' }} />
-            <h4 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>
+            <Users size={42} style={{ color: '#FC6246', margin: '0 auto 14px' }} />
+            <h4 style={{ fontSize: 16, fontWeight: 700, color: '#0B4670', marginBottom: 6 }}>
               Ninguna Vicepresidencia seleccionada
             </h4>
-            <p style={{ fontSize: 13, color: '#64748b', maxWidth: 480, margin: '0 auto 16px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13, color: '#7893A8', maxWidth: 480, margin: '0 auto 16px', lineHeight: 1.5 }}>
               Para una mejor experiencia y evitar abrumar la pantalla, selecciona una o más Vicepresidencias en el combo selector superior <strong>"VP Solicitante"</strong> (puedes marcar varias a la vez).
             </p>
             {onOpenVPSelector && (
@@ -10423,7 +10423,7 @@ function ReporteVP({
                   alignItems: 'center',
                   gap: 8,
                   padding: '9px 20px',
-                  backgroundColor: '#2563eb',
+                  backgroundColor: '#07698E',
                   color: '#ffffff',
                   borderRadius: 8,
                   border: 'none',
@@ -10434,8 +10434,8 @@ function ReporteVP({
                   marginTop: 6,
                   transition: 'all 0.15s ease',
                 }}
-                onMouseOver={e => (e.currentTarget.style.backgroundColor = '#1d4ed8')}
-                onMouseOut={e => (e.currentTarget.style.backgroundColor = '#2563eb')}
+                onMouseOver={e => (e.currentTarget.style.backgroundColor = '#0B4670')}
+                onMouseOut={e => (e.currentTarget.style.backgroundColor = '#07698E')}
               >
                 <ChevronDown size={14} />
                 <span>selecciona alguna VP</span>
@@ -10444,11 +10444,11 @@ function ReporteVP({
           </>
         ) : (
           <>
-            <Building2 size={36} style={{ color: '#94a3b8', margin: '0 auto 12px' }} />
-            <h4 style={{ fontSize: 15, fontWeight: 700, color: '#1e293b', marginBottom: 6 }}>
+            <Building2 size={36} style={{ color: '#7893A8', margin: '0 auto 12px' }} />
+            <h4 style={{ fontSize: 15, fontWeight: 700, color: '#0B4670', marginBottom: 6 }}>
               No se encontraron iniciativas
             </h4>
-            <p style={{ fontSize: 13, color: '#64748b', maxWidth: 450, margin: '0 auto' }}>
+            <p style={{ fontSize: 13, color: '#7893A8', maxWidth: 450, margin: '0 auto' }}>
               No hay iniciativas que coincidan con los filtros seleccionados en la cabecera. Intenta ajustar o limpiar los filtros.
             </p>
           </>
@@ -10465,7 +10465,7 @@ function ReporteVP({
       <div
         style={{
           background: '#ffffff',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #DCE6EE',
           borderRadius: 12,
           overflow: 'hidden',
           boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
@@ -10474,7 +10474,7 @@ function ReporteVP({
         <SectionHeaderToggle
           title="Pipeline Estadístico de Iniciativas"
           badge={
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#0284c7', background: '#e0f2fe', padding: '2px 8px', borderRadius: 12 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#FC6246', background: '#e0f2fe', padding: '2px 8px', borderRadius: 12 }}>
               {totalPool.length} iniciativa{totalPool.length === 1 ? '' : 's'}
             </span>
           }
@@ -10499,7 +10499,7 @@ function ReporteVP({
       <div
         style={{
           background: '#ffffff',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #DCE6EE',
           borderRadius: 12,
           overflow: 'hidden',
           boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
@@ -10508,7 +10508,7 @@ function ReporteVP({
         <SectionHeaderToggle
           title="Cronograma de Iniciativas (Timeline Gantt)"
           badge={
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#0284c7', background: '#e0f2fe', padding: '2px 8px', borderRadius: 12 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#FC6246', background: '#e0f2fe', padding: '2px 8px', borderRadius: 12 }}>
               {iniciativas.length} iniciativa{iniciativas.length === 1 ? '' : 's'}
             </span>
           }
@@ -10553,7 +10553,7 @@ function ReporteEstados({
   }, [iniciativas]);
 
   if (data.length === 0)
-    return <div style={{ textAlign: 'center', color: '#94a3b8', fontSize: 13, padding: '40px 0' }}>Sin datos disponibles.</div>;
+    return <div style={{ textAlign: 'center', color: '#7893A8', fontSize: 13, padding: '40px 0' }}>Sin datos disponibles.</div>;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -10561,7 +10561,7 @@ function ReporteEstados({
         <BarChart data={data.map(d => ({ name: d.label, value: d.total, color: d.color }))} layout="vertical" margin={{ top: 0, right: 65, left: 8, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
           <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-          <YAxis dataKey="name" type="category" width={170} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+          <YAxis dataKey="name" type="category" width={170} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
           <Tooltip content={<ReportTooltip />} />
           <Bar dataKey="value" name="Iniciativas" radius={[0, 6, 6, 0]}>
             {data.map((e, i) => <Cell key={i} fill={e.color} />)}
@@ -10573,7 +10573,7 @@ function ReporteEstados({
                   <text
                     x={x + width + 8}
                     y={y + height / 2}
-                    fill="#0f172a"
+                    fill="#0B4670"
                     textAnchor="start"
                     dominantBaseline="central"
                     style={{ fontSize: 11, fontWeight: 700 }}
@@ -10611,18 +10611,18 @@ function ReporteEstados({
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
           <thead>
-            <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Estado / Etapa</th>
-              <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Iniciativas</th>
-              <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Tipo</th>
+            <tr style={{ background: '#F3F7FA' }}>
+              <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Estado / Etapa</th>
+              <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Iniciativas</th>
+              <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+              <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Tipo</th>
             </tr>
           </thead>
           <tbody>
             {data.map((row, idx) => {
               const nav = buildNavFilters(macro, { etapas: [row.id] });
               return (
-                <tr key={row.id} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                <tr key={row.id} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                   <td style={{ padding: '8px 12px' }}>
                     <span
                       onClick={() => onNavigate(nav)}
@@ -10639,14 +10639,14 @@ function ReporteEstados({
                       {row.label}
                     </span>
                   </td>
-                  <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0f172a' }}>{row.total}</td>
+                  <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0B4670' }}>{row.total}</td>
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>
-                    <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#3b82f6', background: '#eff6ff', padding: '1px 8px', borderRadius: 20 }}>{row.pct}%</span>
+                    <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#FC6246', background: '#E6F3F7', padding: '1px 8px', borderRadius: 20 }}>{row.pct}%</span>
                   </td>
                   <td style={{ padding: '8px 12px' }}>
                     {row.isTerminal
-                      ? <span style={{ fontSize: 10, color: '#ef4444', fontWeight: 600, background: '#fef2f2', padding: '2px 8px', borderRadius: 20, border: '1px solid #fecaca' }}>Terminal</span>
-                      : <span style={{ fontSize: 10, color: '#0284c7', fontWeight: 600, background: '#f0f9ff', padding: '2px 8px', borderRadius: 20, border: '1px solid #bae6fd' }}>Operativa</span>
+                      ? <span style={{ fontSize: 10, color: '#FC6246', fontWeight: 600, background: '#FFF1EE', padding: '2px 8px', borderRadius: 20, border: '1px solid #FCA897' }}>Terminal</span>
+                      : <span style={{ fontSize: 10, color: '#FC6246', fontWeight: 600, background: '#F3F7FA', padding: '2px 8px', borderRadius: 20, border: '1px solid #C2D4E2' }}>Operativa</span>
                     }
                   </td>
                 </tr>
@@ -10654,10 +10654,10 @@ function ReporteEstados({
             })}
           </tbody>
           <tfoot>
-            <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+            <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
               <td style={{ padding: '8px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
-              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0f172a' }}>{iniciativas.length}</td>
-              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: '#3b82f6' }}>100%</td>
+              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0B4670' }}>{iniciativas.length}</td>
+              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: '#FC6246' }}>100%</td>
               <td />
             </tr>
           </tfoot>
@@ -10732,17 +10732,17 @@ function ReporteITBP({
       : sortDir === 'asc' ? <ChevronUp size={12} /> : <ChevronDown size={12} />;
 
   if (data.length === 0)
-    return <div style={{ textAlign: 'center', color: '#94a3b8', fontSize: 13, padding: '40px 0' }}>Sin datos disponibles.</div>;
+    return <div style={{ textAlign: 'center', color: '#7893A8', fontSize: 13, padding: '40px 0' }}>Sin datos disponibles.</div>;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
-        <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Iniciativas por IT BP (top 20)</p>
+        <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Iniciativas por IT BP (top 20)</p>
         <ResponsiveContainer width="100%" height={Math.max(220, sorted.slice(0, 20).length * 36 + 40)}>
           <BarChart data={stackedData} layout="vertical" margin={{ top: 0, right: 65, left: 8, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
             <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-            <YAxis dataKey="name" type="category" width={160} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+            <YAxis dataKey="name" type="category" width={160} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
             <Tooltip content={<ReportTooltip />} />
             {topEtapas.map((e, etapaIdx) => (
               <Bar key={e.id} dataKey={e.label} stackId="a" fill={e.color} radius={[0, 2, 2, 0]}>
@@ -10760,7 +10760,7 @@ function ReporteITBP({
                       <text
                         x={x + width + 8}
                         y={y + height / 2}
-                        fill="#0f172a"
+                        fill="#0B4670"
                         textAnchor="start"
                         dominantBaseline="central"
                         style={{ fontSize: 11, fontWeight: 700 }}
@@ -10780,28 +10780,28 @@ function ReporteITBP({
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
           <thead>
-            <tr style={{ background: '#f8fafc' }}>
-              <th onClick={() => toggleSort('bp')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
+            <tr style={{ background: '#F3F7FA' }}>
+              <th onClick={() => toggleSort('bp')} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>IT BP <SortIcon field="bp" /></span>
               </th>
-              <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
+              <th onClick={() => toggleSort('total')} style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' }}>
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>Total <SortIcon field="total" /></span>
               </th>
-              <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap' }}>% del Total</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap' }}>Distribución por Etapa</th>
+              <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', whiteSpace: 'nowrap' }}>% del Total</th>
+              <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', whiteSpace: 'nowrap' }}>Distribución por Etapa</th>
             </tr>
           </thead>
           <tbody>
             {sorted.map((row, idx) => {
               const base = buildNavFilters(macro, { it_bps: [row.bp] });
               return (
-                <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                   <td style={{ padding: '8px 12px' }}>
                     <ClickableCell label={optLabel(row.bp)} onClick={() => onNavigate(base)} title={`Ver iniciativas de: ${optLabel(row.bp)}`} />
                   </td>
-                  <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: '#0f172a' }}>{row.total}</td>
+                  <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: '#0B4670' }}>{row.total}</td>
                   <td style={{ padding: '8px 12px', textAlign: 'right' }}>
-                    <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#3b82f6', background: '#eff6ff', padding: '1px 8px', borderRadius: 20 }}>{row.pct}%</span>
+                    <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#FC6246', background: '#E6F3F7', padding: '1px 8px', borderRadius: 20 }}>{row.pct}%</span>
                   </td>
                   <td style={{ padding: '8px 12px' }}>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
@@ -10815,10 +10815,10 @@ function ReporteITBP({
             })}
           </tbody>
           <tfoot>
-            <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+            <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
               <td style={{ padding: '8px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
-              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0f172a' }}>{iniciativas.length}</td>
-              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: '#3b82f6' }}>100%</td>
+              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0B4670' }}>{iniciativas.length}</td>
+              <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, color: '#FC6246' }}>100%</td>
               <td />
             </tr>
           </tfoot>
@@ -11157,17 +11157,17 @@ export function ReportePendientesBP({
   }, [selectedModalData, modalSearch, modalStageFilter, bpModalSortField, bpModalSortDir]);
 
   const TABS_CONFIG = [
-    { id: 'consolidado' as PendingBPTab, label: 'Consolidado General', count: allPendingItems.length, color: '#8b5cf6', bg: '#f5f3ff' },
-    { id: 'por_aprobar_estimacion' as PendingBPTab, label: 'Por Aprobar Estimación', count: itemsEstimacion.length, color: '#8b5cf6', bg: '#f5f3ff' },
+    { id: 'consolidado' as PendingBPTab, label: 'Consolidado General', count: allPendingItems.length, color: '#0B4670', bg: '#E8F0F6' },
+    { id: 'por_aprobar_estimacion' as PendingBPTab, label: 'Por Aprobar Estimación', count: itemsEstimacion.length, color: '#0B4670', bg: '#E8F0F6' },
     { id: 'por_habilitar_presupuesto' as PendingBPTab, label: 'Por Habilitar Presupuesto', count: itemsPresupuesto.length, color: '#06b6d4', bg: '#ecfeff' },
-    { id: 'aprobar_planificacion' as PendingBPTab, label: 'Aprobar Planificación', count: itemsPlanificacion.length, color: '#10b981', bg: '#ecfdf5' },
+    { id: 'aprobar_planificacion' as PendingBPTab, label: 'Aprobar Planificación', count: itemsPlanificacion.length, color: '#00B8B2', bg: '#E5F8F7' },
     { id: 'mover_etapa' as PendingBPTab, label: 'Por Mover de Etapa', count: itemsMoverEtapa.length, color: '#d97706', bg: '#fffbeb' },
   ];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       {/* Sub-navegación por pestañas */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, borderBottom: '1px solid #e2e8f0', paddingBottom: 12 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, borderBottom: '1px solid #DCE6EE', paddingBottom: 12 }}>
         {TABS_CONFIG.map(tab => {
           const isActive = activeTab === tab.id;
           return (
@@ -11180,9 +11180,9 @@ export function ReportePendientesBP({
                 gap: 8,
                 padding: '8px 16px',
                 borderRadius: 10,
-                border: isActive ? `1.5px solid ${tab.color}` : '1.5px solid #e2e8f0',
+                border: isActive ? `1.5px solid ${tab.color}` : '1.5px solid #DCE6EE',
                 background: isActive ? tab.bg : '#ffffff',
-                color: isActive ? tab.color : '#64748b',
+                color: isActive ? tab.color : '#7893A8',
                 fontWeight: isActive ? 800 : 600,
                 fontSize: 12,
                 cursor: 'pointer',
@@ -11197,8 +11197,8 @@ export function ReportePendientesBP({
                   fontWeight: 800,
                   padding: '2px 7px',
                   borderRadius: 20,
-                  background: isActive ? tab.color : '#f1f5f9',
-                  color: isActive ? '#ffffff' : '#64748b',
+                  background: isActive ? tab.color : '#F3F7FA',
+                  color: isActive ? '#ffffff' : '#7893A8',
                 }}
               >
                 {tab.count}
@@ -11214,7 +11214,7 @@ export function ReportePendientesBP({
           onClick={() => setActiveTab('consolidado')}
           style={{
             background: '#ffffff',
-            border: activeTab === 'consolidado' ? '1.5px solid #8b5cf6' : '1px solid #e2e8f0',
+            border: activeTab === 'consolidado' ? '1.5px solid #0B4670' : '1px solid #DCE6EE',
             borderRadius: 14,
             padding: '14px 18px',
             display: 'flex',
@@ -11224,21 +11224,21 @@ export function ReportePendientesBP({
             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
           }}
         >
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Total Pendientes BPs
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-            <span style={{ fontSize: 24, fontWeight: 900, color: '#8b5cf6' }}>{allPendingItems.length}</span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>iniciativas</span>
+            <span style={{ fontSize: 24, fontWeight: 900, color: '#0B4670' }}>{allPendingItems.length}</span>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>iniciativas</span>
           </div>
-          <span style={{ fontSize: 10, color: '#8b5cf6', fontWeight: 600 }}>En fases de aprobación</span>
+          <span style={{ fontSize: 10, color: '#0B4670', fontWeight: 600 }}>En fases de aprobación</span>
         </div>
 
         <div
           onClick={() => setActiveTab('por_aprobar_estimacion')}
           style={{
             background: '#ffffff',
-            border: activeTab === 'por_aprobar_estimacion' ? '1.5px solid #8b5cf6' : '1px solid #e2e8f0',
+            border: activeTab === 'por_aprobar_estimacion' ? '1.5px solid #0B4670' : '1px solid #DCE6EE',
             borderRadius: 14,
             padding: '14px 18px',
             display: 'flex',
@@ -11248,21 +11248,21 @@ export function ReportePendientesBP({
             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
           }}
         >
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Por Aprobar Estimación
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-            <span style={{ fontSize: 24, fontWeight: 900, color: '#7c3aed' }}>{itemsEstimacion.length}</span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>iniciativas</span>
+            <span style={{ fontSize: 24, fontWeight: 900, color: '#0B4670' }}>{itemsEstimacion.length}</span>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>iniciativas</span>
           </div>
-          <span style={{ fontSize: 10, color: '#7c3aed', fontWeight: 600 }}>Esperando aprobación técnica</span>
+          <span style={{ fontSize: 10, color: '#0B4670', fontWeight: 600 }}>Esperando aprobación técnica</span>
         </div>
 
         <div
           onClick={() => setActiveTab('por_habilitar_presupuesto')}
           style={{
             background: '#ffffff',
-            border: activeTab === 'por_habilitar_presupuesto' ? '1.5px solid #06b6d4' : '1px solid #e2e8f0',
+            border: activeTab === 'por_habilitar_presupuesto' ? '1.5px solid #06b6d4' : '1px solid #DCE6EE',
             borderRadius: 14,
             padding: '14px 18px',
             display: 'flex',
@@ -11272,12 +11272,12 @@ export function ReportePendientesBP({
             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
           }}
         >
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Por Habilitar Presupuesto
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
             <span style={{ fontSize: 24, fontWeight: 900, color: '#0891b2' }}>{itemsPresupuesto.length}</span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>iniciativas</span>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>iniciativas</span>
           </div>
           <span style={{ fontSize: 10, color: '#0891b2', fontWeight: 600 }}>Esperando asignación fondos</span>
         </div>
@@ -11286,7 +11286,7 @@ export function ReportePendientesBP({
           onClick={() => setActiveTab('aprobar_planificacion')}
           style={{
             background: '#ffffff',
-            border: activeTab === 'aprobar_planificacion' ? '1.5px solid #10b981' : '1px solid #e2e8f0',
+            border: activeTab === 'aprobar_planificacion' ? '1.5px solid #00B8B2' : '1px solid #DCE6EE',
             borderRadius: 14,
             padding: '14px 18px',
             display: 'flex',
@@ -11296,21 +11296,21 @@ export function ReportePendientesBP({
             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
           }}
         >
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Aprobar Planificación
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-            <span style={{ fontSize: 24, fontWeight: 900, color: '#059669' }}>{itemsPlanificacion.length}</span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>iniciativas</span>
+            <span style={{ fontSize: 24, fontWeight: 900, color: '#009994' }}>{itemsPlanificacion.length}</span>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>iniciativas</span>
           </div>
-          <span style={{ fontSize: 10, color: '#059669', fontWeight: 600 }}>Esperando visto bueno plan</span>
+          <span style={{ fontSize: 10, color: '#009994', fontWeight: 600 }}>Esperando visto bueno plan</span>
         </div>
 
         <div
           onClick={() => setActiveTab('mover_etapa')}
           style={{
             background: '#ffffff',
-            border: activeTab === 'mover_etapa' ? '1.5px solid #d97706' : '1px solid #e2e8f0',
+            border: activeTab === 'mover_etapa' ? '1.5px solid #d97706' : '1px solid #DCE6EE',
             borderRadius: 14,
             padding: '14px 18px',
             display: 'flex',
@@ -11320,12 +11320,12 @@ export function ReportePendientesBP({
             boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
           }}
         >
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#7893A8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Por Mover de Etapa
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
             <span style={{ fontSize: 24, fontWeight: 900, color: '#d97706' }}>{itemsMoverEtapa.length}</span>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>iniciativas</span>
+            <span style={{ fontSize: 11, color: '#7893A8' }}>iniciativas</span>
           </div>
           <span style={{ fontSize: 10, color: '#d97706', fontWeight: 600 }}>Con datos completos sin avanzar</span>
         </div>
@@ -11336,11 +11336,11 @@ export function ReportePendientesBP({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Gráfico de Barras Apiladas */}
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Distribución de Iniciativas Pendientes por IT BP (Top 15)
             </p>
             {chartDataConsolidado.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay iniciativas pendientes de BPs en los datos filtrados.
               </div>
             ) : (
@@ -11348,11 +11348,11 @@ export function ReportePendientesBP({
                 <BarChart data={chartDataConsolidado} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
-                  <Bar dataKey="Por Aprobar Est." stackId="a" fill="#8b5cf6" />
+                  <Bar dataKey="Por Aprobar Est." stackId="a" fill="#0B4670" />
                   <Bar dataKey="Hab. Presupuesto" stackId="a" fill="#06b6d4" />
-                  <Bar dataKey="Aprobar Planif." stackId="a" fill="#10b981" />
+                  <Bar dataKey="Aprobar Planif." stackId="a" fill="#00B8B2" />
                   <Bar dataKey="Por Mover Etapa" stackId="a" fill="#f59e0b" radius={[0, 4, 4, 0]}>
                     <LabelList
                       content={(props: any) => {
@@ -11379,19 +11379,19 @@ export function ReportePendientesBP({
             )}
             {/* Legend */}
             <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 8 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#475569' }}>
-                <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#8b5cf6' }} />
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#3B5B75' }}>
+                <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#0B4670' }} />
                 Por Aprobar Estimación
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#475569' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#3B5B75' }}>
                 <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#06b6d4' }} />
                 Por Habilitar Presupuesto
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#475569' }}>
-                <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#10b981' }} />
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#3B5B75' }}>
+                <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#00B8B2' }} />
                 Aprobar Planificación
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#475569' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#3B5B75' }}>
                 <span style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#f59e0b' }} />
                 Por Mover de Etapa
               </span>
@@ -11402,39 +11402,39 @@ export function ReportePendientesBP({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th onClick={() => toggleSort('bp')} style={{ padding: '10px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th onClick={() => toggleSort('bp')} style={{ padding: '10px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>IT BP <SortIcon field="bp" /></span>
                   </th>
-                  <th onClick={() => toggleSort('est')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('est')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>Por Aprobar Est. <SortIcon field="est" /></span>
                   </th>
-                  <th onClick={() => toggleSort('presup')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('presup')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>Hab. Presupuesto <SortIcon field="presup" /></span>
                   </th>
-                  <th onClick={() => toggleSort('plan')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('plan')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>Aprobar Planif. <SortIcon field="plan" /></span>
                   </th>
-                  <th onClick={() => toggleSort('mover')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('mover')} style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>Mover Etapa <SortIcon field="mover" /></span>
                   </th>
-                  <th onClick={() => toggleSort('total')} style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+                  <th onClick={() => toggleSort('total')} style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE', cursor: 'pointer', userSelect: 'none' }}>
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>Total Pendientes <SortIcon field="total" /></span>
                   </th>
-                  <th style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                  <th style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.totalCount > 0).length === 0 ? (
                   <tr>
-                    <td colSpan={8} style={{ padding: '30px 12px', textAlign: 'center', color: '#94a3b8' }}>
+                    <td colSpan={8} style={{ padding: '30px 12px', textAlign: 'center', color: '#7893A8' }}>
                       Sin pendientes por parte de los IT BPs.
                     </td>
                   </tr>
                 ) : (
                   sortedSummary.filter(s => s.totalCount > 0).map((row, idx) => (
-                    <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                       <td style={{ padding: '10px 12px' }}>
                         <ClickableCell
                           label={optLabel(row.bp)}
@@ -11452,9 +11452,9 @@ export function ReportePendientesBP({
                               gap: 4,
                               padding: '2px 8px',
                               borderRadius: 20,
-                              background: '#f5f3ff',
-                              color: '#7c3aed',
-                              border: '1px solid #ddd6fe',
+                              background: '#E8F0F6',
+                              color: '#0B4670',
+                              border: '1px solid #C2D4E2',
                               fontWeight: 700,
                               fontSize: 11,
                               cursor: 'pointer',
@@ -11464,7 +11464,7 @@ export function ReportePendientesBP({
                             {row.estCount}
                           </span>
                         ) : (
-                          <span style={{ color: '#cbd5e1' }}>—</span>
+                          <span style={{ color: '#C2D4E2' }}>—</span>
                         )}
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'center' }}>
@@ -11489,7 +11489,7 @@ export function ReportePendientesBP({
                             {row.presupCount}
                           </span>
                         ) : (
-                          <span style={{ color: '#cbd5e1' }}>—</span>
+                          <span style={{ color: '#C2D4E2' }}>—</span>
                         )}
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'center' }}>
@@ -11502,9 +11502,9 @@ export function ReportePendientesBP({
                               gap: 4,
                               padding: '2px 8px',
                               borderRadius: 20,
-                              background: '#ecfdf5',
-                              color: '#059669',
-                              border: '1px solid #a7f3d0',
+                              background: '#E5F8F7',
+                              color: '#009994',
+                              border: '1px solid #80DDD9',
                               fontWeight: 700,
                               fontSize: 11,
                               cursor: 'pointer',
@@ -11514,7 +11514,7 @@ export function ReportePendientesBP({
                             {row.planCount}
                           </span>
                         ) : (
-                          <span style={{ color: '#cbd5e1' }}>—</span>
+                          <span style={{ color: '#C2D4E2' }}>—</span>
                         )}
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'center' }}>
@@ -11587,7 +11587,7 @@ export function ReportePendientesBP({
                                     }}
                                     title="Por Reestimar con tiempo lleno → Mover a Por aprobar estimación"
                                   >
-                                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#f97316' }} />
+                                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#FC6246' }} />
                                     {cntReest} Por Reestimar
                                   </span>
                                 )}
@@ -11600,7 +11600,7 @@ export function ReportePendientesBP({
                                       gap: 4,
                                       padding: '1px 7px',
                                       borderRadius: 999,
-                                      background: '#d1fae5',
+                                      background: '#DCF6F5',
                                       border: '1px solid #6ee7b7',
                                       color: '#065f46',
                                       fontSize: 10,
@@ -11610,7 +11610,7 @@ export function ReportePendientesBP({
                                     }}
                                     title="Por Planificar con fechas llenas → Mover a Aprobar planificación"
                                   >
-                                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#10b981' }} />
+                                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#00B8B2' }} />
                                     {cntPlan} Por Planificar
                                   </span>
                                 )}
@@ -11618,7 +11618,7 @@ export function ReportePendientesBP({
                             </div>
                           );
                         })() : (
-                          <span style={{ color: '#cbd5e1' }}>—</span>
+                          <span style={{ color: '#C2D4E2' }}>—</span>
                         )}
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'right' }}>
@@ -11627,7 +11627,7 @@ export function ReportePendientesBP({
                         </span>
                       </td>
                       <td style={{ padding: '10px 12px', textAlign: 'right' }}>
-                        <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#6d28d9', background: '#f5f3ff', padding: '2px 8px', borderRadius: 20 }}>
+                        <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#0B4670', background: '#E8F0F6', padding: '2px 8px', borderRadius: 20 }}>
                           {Math.round((row.totalCount / (allPendingItems.length || 1)) * 100)}%
                         </span>
                       </td>
@@ -11637,9 +11637,9 @@ export function ReportePendientesBP({
                           style={{
                             fontSize: 11,
                             fontWeight: 600,
-                            color: '#6d28d9',
-                            background: '#f5f3ff',
-                            border: '1px solid #ddd6fe',
+                            color: '#0B4670',
+                            background: '#E8F0F6',
+                            border: '1px solid #C2D4E2',
                             borderRadius: 6,
                             padding: '4px 12px',
                             cursor: 'pointer',
@@ -11654,14 +11654,14 @@ export function ReportePendientesBP({
                 )}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 800, color: '#7c3aed' }}>{itemsEstimacion.length}</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 800, color: '#0B4670' }}>{itemsEstimacion.length}</td>
                   <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 800, color: '#0891b2' }}>{itemsPresupuesto.length}</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 800, color: '#059669' }}>{itemsPlanificacion.length}</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 800, color: '#009994' }}>{itemsPlanificacion.length}</td>
                   <td style={{ padding: '10px 12px', textAlign: 'center', fontWeight: 800, color: '#d97706' }}>{itemsMoverEtapa.length}</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 900, fontSize: 14, color: '#5b21b6' }}>{allPendingItems.length}</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#6d28d9' }}>100%</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#0B4670' }}>100%</td>
                   <td />
                 </tr>
               </tfoot>
@@ -11673,19 +11673,19 @@ export function ReportePendientesBP({
       {/* VISTA 2: POR APROBAR ESTIMACIÓN */}
       {activeTab === 'por_aprobar_estimacion' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ background: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: 10, padding: '10px 16px', fontSize: 11.5, color: '#5b21b6', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Clock size={16} style={{ flexShrink: 0, color: '#7c3aed' }} />
+          <div style={{ background: '#E8F0F6', border: '1px solid #C2D4E2', borderRadius: 10, padding: '10px 16px', fontSize: 11.5, color: '#5b21b6', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Clock size={16} style={{ flexShrink: 0, color: '#0B4670' }} />
             <span>
               <strong>Fase Auditada:</strong> Iniciativas en etapa <code>Por aprobar estimacion</code> donde el campo <code>Aprobar Estimación</code> está pendiente (distinto de "SÍ").
             </span>
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas Por Aprobar Estimación por IT BP
             </p>
             {chartDataEstimacion.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay estimaciones pendientes de aprobación.
               </div>
             ) : (
@@ -11693,9 +11693,9 @@ export function ReportePendientesBP({
                 <BarChart data={chartDataEstimacion} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
-                  <Bar dataKey="value" name="Por Aprobar Estimación" fill="#8b5cf6" radius={[0, 4, 4, 0]}>
+                  <Bar dataKey="value" name="Por Aprobar Estimación" fill="#0B4670" radius={[0, 4, 4, 0]}>
                     <LabelList
                       content={(props: any) => {
                         const { x, y, width, height, value } = props;
@@ -11704,7 +11704,7 @@ export function ReportePendientesBP({
                           <text
                             x={x + width + 8}
                             y={y + height / 2}
-                            fill="#6d28d9"
+                            fill="#0B4670"
                             textAnchor="start"
                             dominantBaseline="central"
                             style={{ fontSize: 11, fontWeight: 700 }}
@@ -11723,29 +11723,29 @@ export function ReportePendientesBP({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>IT BP</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Pendientes Estimación</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>IT BP</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Pendientes Estimación</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.estCount > 0).map((row, idx) => (
-                  <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                     <td style={{ padding: '10px 12px' }}>
                       <ClickableCell label={optLabel(row.bp)} onClick={() => openBPModal(row.bp, row.itemsEst, `Por Aprobar Estimación: ${optLabel(row.bp)}`, 'por_aprobar_estimacion')} />
                     </td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#6d28d9', fontSize: 13 }}>{row.estCount}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#0B4670', fontSize: 13 }}>{row.estCount}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right' }}>
-                      <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#6d28d9', background: '#f5f3ff', padding: '2px 8px', borderRadius: 20 }}>
+                      <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#0B4670', background: '#E8F0F6', padding: '2px 8px', borderRadius: 20 }}>
                         {Math.round((row.estCount / (itemsEstimacion.length || 1)) * 100)}%
                       </span>
                     </td>
                     <td style={{ padding: '10px 12px', textAlign: 'center' }}>
                       <button
                         onClick={() => openBPModal(row.bp, row.itemsEst, `Por Aprobar Estimación: ${optLabel(row.bp)}`, 'por_aprobar_estimacion')}
-                        style={{ fontSize: 11, fontWeight: 600, color: '#6d28d9', background: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: 6, padding: '4px 12px', cursor: 'pointer' }}
+                        style={{ fontSize: 11, fontWeight: 600, color: '#0B4670', background: '#E8F0F6', border: '1px solid #C2D4E2', borderRadius: 6, padding: '4px 12px', cursor: 'pointer' }}
                       >
                         Ver Iniciativas
                       </button>
@@ -11754,10 +11754,10 @@ export function ReportePendientesBP({
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#6d28d9' }}>{itemsEstimacion.length}</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#6d28d9' }}>100%</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0B4670' }}>{itemsEstimacion.length}</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#0B4670' }}>100%</td>
                   <td />
                 </tr>
               </tfoot>
@@ -11777,11 +11777,11 @@ export function ReportePendientesBP({
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas Por Habilitar Presupuesto por IT BP
             </p>
             {chartDataPresupuesto.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay iniciativas pendientes de habilitación de presupuesto.
               </div>
             ) : (
@@ -11789,7 +11789,7 @@ export function ReportePendientesBP({
                 <BarChart data={chartDataPresupuesto} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
                   <Bar dataKey="value" name="Por Habilitar Presupuesto" fill="#06b6d4" radius={[0, 4, 4, 0]}>
                     <LabelList
@@ -11819,16 +11819,16 @@ export function ReportePendientesBP({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>IT BP</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Pendientes Presupuesto</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>IT BP</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Pendientes Presupuesto</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.presupCount > 0).map((row, idx) => (
-                  <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                     <td style={{ padding: '10px 12px' }}>
                       <ClickableCell label={optLabel(row.bp)} onClick={() => openBPModal(row.bp, row.itemsPresup, `Por Habilitar Presupuesto: ${optLabel(row.bp)}`, 'por_habilitar_presupuesto')} />
                     </td>
@@ -11850,7 +11850,7 @@ export function ReportePendientesBP({
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#0891b2' }}>{itemsPresupuesto.length}</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#0891b2' }}>100%</td>
@@ -11865,19 +11865,19 @@ export function ReportePendientesBP({
       {/* VISTA 4: APROBAR PLANIFICACIÓN */}
       {activeTab === 'aprobar_planificacion' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 10, padding: '10px 16px', fontSize: 11.5, color: '#065f46', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Clock size={16} style={{ flexShrink: 0, color: '#059669' }} />
+          <div style={{ background: '#E5F8F7', border: '1px solid #80DDD9', borderRadius: 10, padding: '10px 16px', fontSize: 11.5, color: '#065f46', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Clock size={16} style={{ flexShrink: 0, color: '#009994' }} />
             <span>
               <strong>Fase Auditada:</strong> Iniciativas en etapa <code>Aprobar Planificación</code> donde el campo <code>Planificación Aprobada</code> está pendiente (distinto de "SÍ").
             </span>
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas Por Aprobar Planificación por IT BP
             </p>
             {chartDataPlanificacion.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay iniciativas pendientes de aprobación de planificación.
               </div>
             ) : (
@@ -11885,9 +11885,9 @@ export function ReportePendientesBP({
                 <BarChart data={chartDataPlanificacion} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
-                  <Bar dataKey="value" name="Aprobar Planificación" fill="#10b981" radius={[0, 4, 4, 0]}>
+                  <Bar dataKey="value" name="Aprobar Planificación" fill="#00B8B2" radius={[0, 4, 4, 0]}>
                     <LabelList
                       content={(props: any) => {
                         const { x, y, width, height, value } = props;
@@ -11896,7 +11896,7 @@ export function ReportePendientesBP({
                           <text
                             x={x + width + 8}
                             y={y + height / 2}
-                            fill="#047857"
+                            fill="#007E7A"
                             textAnchor="start"
                             dominantBaseline="central"
                             style={{ fontSize: 11, fontWeight: 700 }}
@@ -11915,29 +11915,29 @@ export function ReportePendientesBP({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>IT BP</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Pendientes Planificación</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>IT BP</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Pendientes Planificación</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedSummary.filter(s => s.planCount > 0).map((row, idx) => (
-                  <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                     <td style={{ padding: '10px 12px' }}>
                       <ClickableCell label={optLabel(row.bp)} onClick={() => openBPModal(row.bp, row.itemsPlan, `Aprobar Planificación: ${optLabel(row.bp)}`, 'aprobar_planificacion')} />
                     </td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#059669', fontSize: 13 }}>{row.planCount}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, color: '#009994', fontSize: 13 }}>{row.planCount}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right' }}>
-                      <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#059669', background: '#ecfdf5', padding: '2px 8px', borderRadius: 20 }}>
+                      <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#009994', background: '#E5F8F7', padding: '2px 8px', borderRadius: 20 }}>
                         {Math.round((row.planCount / (itemsPlanificacion.length || 1)) * 100)}%
                       </span>
                     </td>
                     <td style={{ padding: '10px 12px', textAlign: 'center' }}>
                       <button
                         onClick={() => openBPModal(row.bp, row.itemsPlan, `Aprobar Planificación: ${optLabel(row.bp)}`, 'aprobar_planificacion')}
-                        style={{ fontSize: 11, fontWeight: 600, color: '#059669', background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 6, padding: '4px 12px', cursor: 'pointer' }}
+                        style={{ fontSize: 11, fontWeight: 600, color: '#009994', background: '#E5F8F7', border: '1px solid #80DDD9', borderRadius: 6, padding: '4px 12px', cursor: 'pointer' }}
                       >
                         Ver Iniciativas
                       </button>
@@ -11946,10 +11946,10 @@ export function ReportePendientesBP({
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#059669' }}>{itemsPlanificacion.length}</td>
-                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#059669' }}>100%</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#009994' }}>{itemsPlanificacion.length}</td>
+                  <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#009994' }}>100%</td>
                   <td />
                 </tr>
               </tfoot>
@@ -11969,11 +11969,11 @@ export function ReportePendientesBP({
           </div>
 
           <div>
-            <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontSize: 10, color: '#7893A8', marginBottom: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Iniciativas Por Mover de Etapa por IT BP
             </p>
             {chartDataMoverEtapa.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '30px 0', color: '#94a3b8', fontSize: 12 }}>
+              <div style={{ textAlign: 'center', padding: '30px 0', color: '#7893A8', fontSize: 12 }}>
                 🎉 No hay iniciativas pendientes de cambio de etapa.
               </div>
             ) : (
@@ -11981,7 +11981,7 @@ export function ReportePendientesBP({
                 <BarChart data={chartDataMoverEtapa} layout="vertical" margin={{ top: 0, right: 65, left: 10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f4f8" />
                   <XAxis type="number" style={{ fontSize: 10 }} allowDecimals={false} />
-                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#475569' }} />
+                  <YAxis dataKey="name" type="category" width={175} style={{ fontSize: 11 }} tick={{ fill: '#3B5B75' }} />
                   <Tooltip content={<ReportTooltip />} />
                   <Bar dataKey="value" name="Por Mover de Etapa" fill="#f59e0b" radius={[0, 4, 4, 0]}>
                     <LabelList
@@ -12011,11 +12011,11 @@ export function ReportePendientesBP({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#f8fafc' }}>
-                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>IT BP</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Pendientes Mover Etapa</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>% del Total</th>
-                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#64748b', borderBottom: '2px solid #e2e8f0' }}>Acción</th>
+                <tr style={{ background: '#F3F7FA' }}>
+                  <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>IT BP</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Pendientes Mover Etapa</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>% del Total</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 700, fontSize: 11, color: '#7893A8', borderBottom: '2px solid #DCE6EE' }}>Acción</th>
                 </tr>
               </thead>
               <tbody>
@@ -12024,7 +12024,7 @@ export function ReportePendientesBP({
                   const cntReest = row.itemsMover.filter(x => x.etapa_actual === 'por_reestimar').length;
                   const cntPlan = row.itemsMover.filter(x => x.etapa_actual === 'por_planificar').length;
                   return (
-                    <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={row.bp} style={{ background: idx % 2 === 0 ? '#fff' : '#fafafa', borderBottom: '1px solid #F3F7FA' }}>
                       <td style={{ padding: '10px 12px' }}>
                         <ClickableCell label={optLabel(row.bp)} onClick={() => openBPModal(row.bp, row.itemsMover, `Por Mover de Etapa: ${optLabel(row.bp)}`, 'mover_etapa')} />
                       </td>
@@ -12064,16 +12064,16 @@ export function ReportePendientesBP({
                                 onClick={() => openBPModal(row.bp, row.itemsMover.filter(x => x.etapa_actual === 'por_reestimar'), `Por Mover a Aprobar Estimación (Reestimar): ${optLabel(row.bp)}`, 'mover_etapa')}
                                 style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '1px 7px', borderRadius: 999, background: '#ffedd5', border: '1px solid #fdba74', color: '#9a3412', fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
                               >
-                                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#f97316' }} />
+                                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#FC6246' }} />
                                 {cntReest} Por Reestimar
                               </span>
                             )}
                             {cntPlan > 0 && (
                               <span
                                 onClick={() => openBPModal(row.bp, row.itemsMover.filter(x => x.etapa_actual === 'por_planificar'), `Por Mover a Aprobar Planificación: ${optLabel(row.bp)}`, 'mover_etapa')}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '1px 7px', borderRadius: 999, background: '#d1fae5', border: '1px solid #6ee7b7', color: '#065f46', fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '1px 7px', borderRadius: 999, background: '#DCF6F5', border: '1px solid #6ee7b7', color: '#065f46', fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
                               >
-                                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#10b981' }} />
+                                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#00B8B2' }} />
                                 {cntPlan} Por Planificar
                               </span>
                             )}
@@ -12098,7 +12098,7 @@ export function ReportePendientesBP({
                 })}
               </tbody>
               <tfoot>
-                <tr style={{ background: '#f1f5f9', borderTop: '2px solid #e2e8f0' }}>
+                <tr style={{ background: '#F3F7FA', borderTop: '2px solid #DCE6EE' }}>
                   <td style={{ padding: '10px 12px', fontWeight: 700, fontSize: 12, color: '#334155' }}>TOTAL</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 800, fontSize: 13, color: '#d97706' }}>{itemsMoverEtapa.length}</td>
                   <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: '#d97706' }}>100%</td>
@@ -12139,7 +12139,7 @@ export function ReportePendientesBP({
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #DCE6EE',
             }}
             onClick={e => e.stopPropagation()}
           >
@@ -12147,23 +12147,23 @@ export function ReportePendientesBP({
             <div
               style={{
                 padding: '16px 24px',
-                borderBottom: '1px solid #f1f5f9',
+                borderBottom: '1px solid #F3F7FA',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: 'linear-gradient(to right, #f8fafc, #ffffff)',
+                background: 'linear-gradient(to right, #F3F7FA, #ffffff)',
                 flexWrap: 'wrap',
                 gap: 12,
               }}
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <AlertTriangle size={18} style={{ color: '#8b5cf6' }} />
-                  <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', margin: 0 }}>
+                  <AlertTriangle size={18} style={{ color: '#0B4670' }} />
+                  <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0B4670', margin: 0 }}>
                     {selectedModalData.title}
                   </h3>
                 </div>
-                <p style={{ fontSize: 12, color: '#64748b', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: 12, color: '#7893A8', margin: '4px 0 0 0' }}>
                   Pendientes de gestión por IT BP ({filteredModalItems.length === selectedModalData.items.length ? `${selectedModalData.items.length} iniciativas` : `mostrando ${filteredModalItems.length} de ${selectedModalData.items.length} iniciativas`})
                 </p>
               </div>
@@ -12171,7 +12171,7 @@ export function ReportePendientesBP({
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 {/* Search box */}
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <Search size={12} style={{ position: 'absolute', left: 8, color: '#94a3b8', pointerEvents: 'none' }} />
+                  <Search size={12} style={{ position: 'absolute', left: 8, color: '#7893A8', pointerEvents: 'none' }} />
                   <input
                     type="text"
                     placeholder="Buscar en resultados..."
@@ -12181,10 +12181,10 @@ export function ReportePendientesBP({
                       padding: '5px 24px 5px 26px',
                       fontSize: 11,
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #C2D4E2',
                       outline: 'none',
                       width: 180,
-                      color: '#1e293b',
+                      color: '#0B4670',
                       background: '#fff',
                     }}
                   />
@@ -12199,7 +12199,7 @@ export function ReportePendientesBP({
                         border: 'none',
                         cursor: 'pointer',
                         padding: 0,
-                        color: '#94a3b8',
+                        color: '#7893A8',
                         display: 'flex',
                         alignItems: 'center',
                       }}
@@ -12220,10 +12220,10 @@ export function ReportePendientesBP({
                     }}
                     style={{
                       fontSize: 10,
-                      color: '#ef4444',
+                      color: '#FC6246',
                       fontWeight: 700,
-                      background: '#fef2f2',
-                      border: '1px solid #fecaca',
+                      background: '#FFF1EE',
+                      border: '1px solid #FCA897',
                       borderRadius: 6,
                       padding: '4px 8px',
                       cursor: 'pointer',
@@ -12262,8 +12262,8 @@ export function ReportePendientesBP({
                   if (phaseOptions.length === 0) return null;
 
                   return (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '3px 8px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-                      <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Fase:</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#F3F7FA', padding: '3px 8px', borderRadius: 8, border: '1px solid #DCE6EE' }}>
+                      <span style={{ fontSize: 11, color: '#7893A8', fontWeight: 600 }}>Fase:</span>
                       <select
                         value={modalStageFilter}
                         onChange={e => setModalStageFilter(e.target.value as BPModalStageFilter)}
@@ -12271,9 +12271,9 @@ export function ReportePendientesBP({
                           fontSize: 11,
                           padding: '3px 8px',
                           borderRadius: 6,
-                          border: '1px solid #cbd5e1',
+                          border: '1px solid #C2D4E2',
                           background: '#fff',
-                          color: '#1e293b',
+                          color: '#0B4670',
                           cursor: 'pointer',
                         }}
                       >
@@ -12289,8 +12289,8 @@ export function ReportePendientesBP({
                 })()}
 
                 {/* Sort selector toolbar */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '3px 8px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-                  <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600, whiteSpace: 'nowrap' }}>Ordenar por:</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#F3F7FA', padding: '3px 8px', borderRadius: 8, border: '1px solid #DCE6EE' }}>
+                  <span style={{ fontSize: 11, color: '#7893A8', fontWeight: 600, whiteSpace: 'nowrap' }}>Ordenar por:</span>
                   <select
                     value={bpModalSortField}
                     onChange={e => setBpModalSortField(e.target.value as BPModalSortField)}
@@ -12298,9 +12298,9 @@ export function ReportePendientesBP({
                       fontSize: 11,
                       padding: '3px 8px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #C2D4E2',
                       background: '#fff',
-                      color: '#1e293b',
+                      color: '#0B4670',
                       cursor: 'pointer',
                       minWidth: 130,
                     }}
@@ -12325,9 +12325,9 @@ export function ReportePendientesBP({
                       fontWeight: 600,
                       padding: '3px 8px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #C2D4E2',
                       background: '#fff',
-                      color: '#2563eb',
+                      color: '#FC6246',
                       cursor: 'pointer',
                     }}
                     title={bpModalSortDir === 'asc' ? 'Orden Ascendente (clic para cambiar a Descendente)' : 'Orden Descendente (clic para cambiar a Ascendente)'}
@@ -12347,9 +12347,9 @@ export function ReportePendientesBP({
                       gap: 6,
                       fontSize: 11,
                       fontWeight: 600,
-                      color: bpHiddenModalCols.size > 0 ? '#2563eb' : '#475569',
-                      background: bpHiddenModalCols.size > 0 ? '#eff6ff' : '#fff',
-                      border: bpHiddenModalCols.size > 0 ? '1px solid #bfdbfe' : '1px solid #cbd5e1',
+                      color: bpHiddenModalCols.size > 0 ? '#07698E' : '#3B5B75',
+                      background: bpHiddenModalCols.size > 0 ? '#E6F3F7' : '#fff',
+                      border: bpHiddenModalCols.size > 0 ? '1px solid #C2D4E2' : '1px solid #C2D4E2',
                       borderRadius: 6,
                       padding: '4px 10px',
                       cursor: 'pointer',
@@ -12357,7 +12357,7 @@ export function ReportePendientesBP({
                     }}
                     title="Ocultar / Mostrar y reordenar columnas del modal"
                   >
-                    <Columns3 size={13} style={{ color: bpHiddenModalCols.size > 0 ? '#2563eb' : '#64748b' }} />
+                    <Columns3 size={13} style={{ color: bpHiddenModalCols.size > 0 ? '#07698E' : '#7893A8' }} />
                     <span>Columnas ({DEFAULT_BP_MODAL_COLS.length - bpHiddenModalCols.size}/{DEFAULT_BP_MODAL_COLS.length})</span>
                     <ChevronDown size={11} />
                   </button>
@@ -12375,20 +12375,20 @@ export function ReportePendientesBP({
                           marginTop: 4,
                           width: 260,
                           background: '#fff',
-                          border: '1px solid #e2e8f0',
+                          border: '1px solid #DCE6EE',
                           borderRadius: 10,
                           boxShadow: '0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1)',
                           zIndex: 10001,
                           padding: 10,
                         }}
                       >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 6, marginBottom: 6, borderBottom: '1px solid #f1f5f9' }}>
-                          <span style={{ fontSize: 11, fontWeight: 700, color: '#1e293b' }}>Columnas & Orden</span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 6, marginBottom: 6, borderBottom: '1px solid #F3F7FA' }}>
+                          <span style={{ fontSize: 11, fontWeight: 700, color: '#0B4670' }}>Columnas & Orden</span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             <button
                               type="button"
                               onClick={resetBpModalCols}
-                              style={{ fontSize: 10, color: '#64748b', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
+                              style={{ fontSize: 10, color: '#7893A8', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
                               title="Restablecer orden y visibilidad predeterminada"
                             >
                               Restablecer
@@ -12397,7 +12397,7 @@ export function ReportePendientesBP({
                               <button
                                 type="button"
                                 onClick={() => setBpHiddenModalCols(new Set())}
-                                style={{ fontSize: 10, color: '#2563eb', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
+                                style={{ fontSize: 10, color: '#FC6246', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
                               >
                                 Ver todas
                               </button>
@@ -12419,8 +12419,8 @@ export function ReportePendientesBP({
                                   padding: '4px 6px',
                                   borderRadius: 6,
                                   fontSize: 11,
-                                  background: isVis ? '#ffffff' : '#f8fafc',
-                                  border: '1px solid #f1f5f9',
+                                  background: isVis ? '#ffffff' : '#F3F7FA',
+                                  border: '1px solid #F3F7FA',
                                 }}
                               >
                                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', flex: 1, minWidth: 0 }}>
@@ -12428,9 +12428,9 @@ export function ReportePendientesBP({
                                     type="checkbox"
                                     checked={isVis}
                                     onChange={() => toggleBpModalCol(col.id)}
-                                    style={{ cursor: 'pointer', accentColor: '#2563eb' }}
+                                    style={{ cursor: 'pointer', accentColor: '#07698E' }}
                                   />
-                                  <span style={{ color: isVis ? '#1e293b' : '#94a3b8', textDecoration: isVis ? 'none' : 'line-through', fontWeight: isVis ? 500 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  <span style={{ color: isVis ? '#0B4670' : '#7893A8', textDecoration: isVis ? 'none' : 'line-through', fontWeight: isVis ? 500 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {col.label}
                                   </span>
                                 </label>
@@ -12440,14 +12440,14 @@ export function ReportePendientesBP({
                                     disabled={idx === 0}
                                     onClick={() => moveBpModalCol(col.id, 'up')}
                                     style={{
-                                      border: '1px solid #e2e8f0',
-                                      background: idx === 0 ? '#f8fafc' : '#ffffff',
+                                      border: '1px solid #DCE6EE',
+                                      background: idx === 0 ? '#F3F7FA' : '#ffffff',
                                       borderRadius: 4,
                                       cursor: idx === 0 ? 'not-allowed' : 'pointer',
                                       opacity: idx === 0 ? 0.3 : 0.85,
                                       padding: '1px 5px',
                                       fontSize: 9,
-                                      color: '#475569',
+                                      color: '#3B5B75',
                                     }}
                                     title="Mover columna a la izquierda"
                                   >
@@ -12458,14 +12458,14 @@ export function ReportePendientesBP({
                                     disabled={idx === bpModalColOrder.length - 1}
                                     onClick={() => moveBpModalCol(col.id, 'down')}
                                     style={{
-                                      border: '1px solid #e2e8f0',
-                                      background: idx === bpModalColOrder.length - 1 ? '#f8fafc' : '#ffffff',
+                                      border: '1px solid #DCE6EE',
+                                      background: idx === bpModalColOrder.length - 1 ? '#F3F7FA' : '#ffffff',
                                       borderRadius: 4,
                                       cursor: idx === bpModalColOrder.length - 1 ? 'not-allowed' : 'pointer',
                                       opacity: idx === bpModalColOrder.length - 1 ? 0.3 : 0.85,
                                       padding: '1px 5px',
                                       fontSize: 9,
-                                      color: '#475569',
+                                      color: '#3B5B75',
                                     }}
                                     title="Mover columna a la derecha"
                                   >
@@ -12476,12 +12476,12 @@ export function ReportePendientesBP({
                             );
                           })}
                         </div>
-                        <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#94a3b8' }}>
+                        <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px solid #F3F7FA', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7893A8' }}>
                           <span>Tip: También puedes arrastrar encabezados</span>
                           <button
                             type="button"
                             onClick={() => setShowBpModalColPicker(false)}
-                            style={{ fontSize: 10, background: '#f1f5f9', border: 'none', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', color: '#475569', fontWeight: 600 }}
+                            style={{ fontSize: 10, background: '#F3F7FA', border: 'none', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', color: '#3B5B75', fontWeight: 600 }}
                           >
                             Cerrar
                           </button>
@@ -12494,7 +12494,7 @@ export function ReportePendientesBP({
                 <button
                   onClick={() => setSelectedModalData(null)}
                   style={{
-                    background: '#f1f5f9',
+                    background: '#F3F7FA',
                     border: 'none',
                     borderRadius: '50%',
                     width: 32,
@@ -12503,11 +12503,11 @@ export function ReportePendientesBP({
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    color: '#64748b',
+                    color: '#7893A8',
                     transition: 'background-color 0.15s',
                   }}
-                  onMouseOver={e => (e.currentTarget.style.backgroundColor = '#e2e8f0')}
-                  onMouseOut={e => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                  onMouseOver={e => (e.currentTarget.style.backgroundColor = '#DCE6EE')}
+                  onMouseOut={e => (e.currentTarget.style.backgroundColor = '#F3F7FA')}
                 >
                   <X size={16} />
                 </button>
@@ -12517,7 +12517,7 @@ export function ReportePendientesBP({
             {/* Tabla(s) de iniciativas */}
             <div style={{ flex: 1, overflowY: 'auto', padding: '14px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
               {filteredModalItems.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8', fontSize: 13 }}>
+                <div style={{ textAlign: 'center', padding: '40px 20px', color: '#7893A8', fontSize: 13 }}>
                   No se encontraron iniciativas con los filtros aplicados en esta selección.
                 </div>
               ) : (() => {
@@ -12540,8 +12540,8 @@ export function ReportePendientesBP({
                     key: 'other',
                     bannerTitle: moverEstItems.length > 0 || moverPlanItems.length > 0 ? `Aprobaciones y Habilitación de Presupuesto (${otherItems.length})` : undefined,
                     bannerColor: '#5b21b6',
-                    bannerBg: '#f5f3ff',
-                    bannerBorder: '#ddd6fe',
+                    bannerBg: '#E8F0F6',
+                    bannerBorder: '#C2D4E2',
                     mode: 'other',
                     items: otherItems,
                   });
@@ -12562,8 +12562,8 @@ export function ReportePendientesBP({
                     key: 'mover_plan',
                     bannerTitle: `Pendientes de mover a "Aprobar planificación" (${moverPlanItems.length}) — Con fechas planificadas llenas`,
                     bannerColor: '#065f46',
-                    bannerBg: '#ecfdf5',
-                    bannerBorder: '#a7f3d0',
+                    bannerBg: '#E5F8F7',
+                    bannerBorder: '#80DDD9',
                     mode: 'mover_plan',
                     items: moverPlanItems,
                   });
@@ -12582,14 +12582,14 @@ export function ReportePendientesBP({
                           fontSize: 10.5,
                           padding: '3px 9px',
                           borderRadius: 6,
-                          background: isPlan ? '#ecfdf5' : '#fffbeb',
+                          background: isPlan ? '#E5F8F7' : '#fffbeb',
                           color: isPlan ? '#065f46' : '#92400e',
-                          border: `1px solid ${isPlan ? '#a7f3d0' : '#fde68a'}`,
+                          border: `1px solid ${isPlan ? '#80DDD9' : '#fde68a'}`,
                           fontWeight: 700,
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isPlan ? '#10b981' : '#f59e0b', flexShrink: 0 }} />
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isPlan ? '#00B8B2' : '#f59e0b', flexShrink: 0 }} />
                         <span>{moverAction}</span>
                       </span>
                     );
@@ -12598,10 +12598,10 @@ export function ReportePendientesBP({
                     const statusTxt = t.aprobar_estimacion || 'Pendiente';
                     const isNo = statusTxt.toUpperCase() === 'NO';
                     return (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10.5, padding: '3px 9px', borderRadius: 6, background: '#f5f3ff', color: '#5b21b6', border: '1px solid #ddd6fe', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isNo ? '#ef4444' : '#8b5cf6', flexShrink: 0 }} />
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10.5, padding: '3px 9px', borderRadius: 6, background: '#E8F0F6', color: '#5b21b6', border: '1px solid #C2D4E2', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isNo ? '#FC6246' : '#0B4670', flexShrink: 0 }} />
                         <span>Aprobar Estimación</span>
-                        <span style={{ padding: '1px 6px', borderRadius: 999, background: isNo ? '#fee2e2' : '#ede9fe', color: isNo ? '#b91c1c' : '#6d28d9', fontSize: 10 }}>
+                        <span style={{ padding: '1px 6px', borderRadius: 999, background: isNo ? '#FFEAE6' : '#E8F0F6', color: isNo ? '#C93B22' : '#0B4670', fontSize: 10 }}>
                           {statusTxt}
                         </span>
                       </span>
@@ -12612,9 +12612,9 @@ export function ReportePendientesBP({
                     const isNo = statusTxt.toUpperCase() === 'NO';
                     return (
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10.5, padding: '3px 9px', borderRadius: 6, background: '#ecfeff', color: '#155e75', border: '1px solid #a5f3fc', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isNo ? '#ef4444' : '#06b6d4', flexShrink: 0 }} />
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isNo ? '#FC6246' : '#06b6d4', flexShrink: 0 }} />
                         <span>Habilitar Presupuesto</span>
-                        <span style={{ padding: '1px 6px', borderRadius: 999, background: isNo ? '#fee2e2' : '#cffafe', color: isNo ? '#b91c1c' : '#0e7490', fontSize: 10 }}>
+                        <span style={{ padding: '1px 6px', borderRadius: 999, background: isNo ? '#FFEAE6' : '#cffafe', color: isNo ? '#C93B22' : '#0e7490', fontSize: 10 }}>
                           {statusTxt}
                         </span>
                       </span>
@@ -12624,10 +12624,10 @@ export function ReportePendientesBP({
                     const statusTxt = t.planificacion_aprobada || 'Pendiente';
                     const isNo = statusTxt.toUpperCase() === 'NO';
                     return (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10.5, padding: '3px 9px', borderRadius: 6, background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isNo ? '#ef4444' : '#10b981', flexShrink: 0 }} />
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 10.5, padding: '3px 9px', borderRadius: 6, background: '#E5F8F7', color: '#065f46', border: '1px solid #80DDD9', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isNo ? '#FC6246' : '#00B8B2', flexShrink: 0 }} />
                         <span>Aprobar Planificación</span>
-                        <span style={{ padding: '1px 6px', borderRadius: 999, background: isNo ? '#fee2e2' : '#d1fae5', color: isNo ? '#b91c1c' : '#047857', fontSize: 10 }}>
+                        <span style={{ padding: '1px 6px', borderRadius: 999, background: isNo ? '#FFEAE6' : '#DCF6F5', color: isNo ? '#C93B22' : '#007E7A', fontSize: 10 }}>
                           {statusTxt}
                         </span>
                       </span>
@@ -12657,12 +12657,12 @@ export function ReportePendientesBP({
                         <span>{grp.bannerTitle}</span>
                       </div>
                     )}
-                    <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: 8 }}>
+                    <div style={{ overflowX: 'auto', border: '1px solid #DCE6EE', borderRadius: 8 }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
                         <thead>
-                          <tr style={{ textAlign: 'left', color: '#475569', background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
-                            <th style={{ padding: '8px 6px', width: 34, textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #e2e8f0' }} title="Ver detalle">
-                              <Eye size={13} style={{ color: '#94a3b8', margin: '0 auto' }} />
+                          <tr style={{ textAlign: 'left', color: '#3B5B75', background: '#F3F7FA', borderBottom: '2px solid #DCE6EE' }}>
+                            <th style={{ padding: '8px 6px', width: 34, textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #DCE6EE' }} title="Ver detalle">
+                              <Eye size={13} style={{ color: '#7893A8', margin: '0 auto' }} />
                             </th>
                             {bpModalColOrder.map(colId => {
                               if (bpHiddenModalCols.has(colId)) return null;
@@ -12716,9 +12716,9 @@ export function ReportePendientesBP({
                                     userSelect: 'none',
                                     fontSize: 11,
                                     fontWeight: 700,
-                                    color: '#475569',
-                                    backgroundColor: isDragOver ? '#dbeafe' : isDragging ? '#f1f5f9' : '#f8fafc',
-                                    borderRight: isDragOver ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                                    color: '#3B5B75',
+                                    backgroundColor: isDragOver ? '#E6F3F7' : isDragging ? '#F3F7FA' : '#F3F7FA',
+                                    borderRight: isDragOver ? '2px solid #07698E' : '1px solid #DCE6EE',
                                     cursor: 'grab',
                                     opacity: isDragging ? 0.4 : 1,
                                     minWidth: colId === 'titulo' ? 260 : undefined,
@@ -12728,7 +12728,7 @@ export function ReportePendientesBP({
                                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                                     {colMeta.label}
                                     {bpModalSortField === colId && (
-                                      <span style={{ color: '#2563eb', fontSize: 10 }}>{bpModalSortDir === 'asc' ? '↑' : '↓'}</span>
+                                      <span style={{ color: '#FC6246', fontSize: 10 }}>{bpModalSortDir === 'asc' ? '↑' : '↓'}</span>
                                     )}
                                   </span>
                                 </th>
@@ -12738,16 +12738,16 @@ export function ReportePendientesBP({
                                 return (
                                   <React.Fragment key={colId}>
                                     {grp.mode === 'mover_est' && (
-                                      <th style={{ padding: '8px 10px', whiteSpace: 'nowrap', fontSize: 11, fontWeight: 700, color: '#92400e', backgroundColor: '#fffbeb', borderRight: '1px solid #e2e8f0' }}>
+                                      <th style={{ padding: '8px 10px', whiteSpace: 'nowrap', fontSize: 11, fontWeight: 700, color: '#92400e', backgroundColor: '#fffbeb', borderRight: '1px solid #DCE6EE' }}>
                                         Tiempo Est. (meses)
                                       </th>
                                     )}
                                     {grp.mode === 'mover_plan' && (
                                       <>
-                                        <th style={{ padding: '8px 10px', whiteSpace: 'nowrap', fontSize: 11, fontWeight: 700, color: '#065f46', backgroundColor: '#ecfdf5', borderRight: '1px solid #e2e8f0' }}>
+                                        <th style={{ padding: '8px 10px', whiteSpace: 'nowrap', fontSize: 11, fontWeight: 700, color: '#065f46', backgroundColor: '#E5F8F7', borderRight: '1px solid #DCE6EE' }}>
                                           F. Inicio Planif.
                                         </th>
-                                        <th style={{ padding: '8px 10px', whiteSpace: 'nowrap', fontSize: 11, fontWeight: 700, color: '#065f46', backgroundColor: '#ecfdf5', borderRight: '1px solid #e2e8f0' }}>
+                                        <th style={{ padding: '8px 10px', whiteSpace: 'nowrap', fontSize: 11, fontWeight: 700, color: '#065f46', backgroundColor: '#E5F8F7', borderRight: '1px solid #DCE6EE' }}>
                                           F. Fin Planif.
                                         </th>
                                       </>
@@ -12769,17 +12769,17 @@ export function ReportePendientesBP({
                               <tr
                                 key={t.id}
                                 style={{
-                                  borderBottom: '1px solid #f1f5f9',
-                                  backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                                  borderBottom: '1px solid #F3F7FA',
+                                  backgroundColor: idx % 2 === 0 ? '#ffffff' : '#F3F7FA',
                                 }}
                               >
-                                <td style={{ padding: '8px 6px', textAlign: 'center', borderRight: '1px solid #f1f5f9' }}>
+                                <td style={{ padding: '8px 6px', textAlign: 'center', borderRight: '1px solid #F3F7FA' }}>
                                   <button
                                     type="button"
                                     onClick={() => onOpenDetailModal(t)}
                                     style={{
-                                      background: '#eff6ff',
-                                      border: '1px solid #bfdbfe',
+                                      background: '#E6F3F7',
+                                      border: '1px solid #C2D4E2',
                                       borderRadius: 6,
                                       width: 26,
                                       height: 26,
@@ -12787,7 +12787,7 @@ export function ReportePendientesBP({
                                       alignItems: 'center',
                                       justifyContent: 'center',
                                       cursor: 'pointer',
-                                      color: '#2563eb',
+                                      color: '#FC6246',
                                     }}
                                     title="Abrir detalle completo de la iniciativa"
                                   >
@@ -12798,33 +12798,33 @@ export function ReportePendientesBP({
                                   if (bpHiddenModalCols.has(colId)) return null;
                                   if (colId === 'id') {
                                     return (
-                                      <td key={colId} style={{ padding: '8px 10px', fontWeight: 700, color: '#3b82f6', whiteSpace: 'nowrap', borderRight: '1px solid #f1f5f9' }}>
+                                      <td key={colId} style={{ padding: '8px 10px', fontWeight: 700, color: '#FC6246', whiteSpace: 'nowrap', borderRight: '1px solid #F3F7FA' }}>
                                         {idStr}
                                       </td>
                                     );
                                   }
                                   if (colId === 'titulo') {
                                     return (
-                                      <td key={colId} style={{ padding: '8px 10px', fontWeight: 600, color: '#1e293b', minWidth: 260, lineHeight: 1.4, borderRight: '1px solid #f1f5f9' }}>
+                                      <td key={colId} style={{ padding: '8px 10px', fontWeight: 600, color: '#0B4670', minWidth: 260, lineHeight: 1.4, borderRight: '1px solid #F3F7FA' }}>
                                         {t.titulo}
                                       </td>
                                     );
                                   }
                                   if (colId === 'it_bp') {
-                                    return <td key={colId} style={{ padding: '8px 10px', color: '#475569', borderRight: '1px solid #f1f5f9' }}>{t.it_bp || '—'}</td>;
+                                    return <td key={colId} style={{ padding: '8px 10px', color: '#3B5B75', borderRight: '1px solid #F3F7FA' }}>{t.it_bp || '—'}</td>;
                                   }
                                   if (colId === 'vp_solicitante') {
-                                    return <td key={colId} style={{ padding: '8px 10px', color: '#475569', borderRight: '1px solid #f1f5f9' }}>{t.vp_solicitante || '—'}</td>;
+                                    return <td key={colId} style={{ padding: '8px 10px', color: '#3B5B75', borderRight: '1px solid #F3F7FA' }}>{t.vp_solicitante || '—'}</td>;
                                   }
                                   if (colId === 'solicitante') {
-                                    return <td key={colId} style={{ padding: '8px 10px', color: '#475569', borderRight: '1px solid #f1f5f9' }}>{t.usuario_negocio || '—'}</td>;
+                                    return <td key={colId} style={{ padding: '8px 10px', color: '#3B5B75', borderRight: '1px solid #F3F7FA' }}>{t.usuario_negocio || '—'}</td>;
                                   }
                                   if (colId === 'lider_dominio') {
-                                    return <td key={colId} style={{ padding: '8px 10px', color: '#475569', borderRight: '1px solid #f1f5f9' }}>{t.lider_dominio || '—'}</td>;
+                                    return <td key={colId} style={{ padding: '8px 10px', color: '#3B5B75', borderRight: '1px solid #F3F7FA' }}>{t.lider_dominio || '—'}</td>;
                                   }
                                   if (colId === 'etapa_actual') {
                                     return (
-                                      <td key={colId} style={{ padding: '8px 10px', borderRight: '1px solid #f1f5f9' }}>
+                                      <td key={colId} style={{ padding: '8px 10px', borderRight: '1px solid #F3F7FA' }}>
                                         {cfg ? (
                                           <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 20, backgroundColor: cfg.bgColor, color: cfg.textColor, fontWeight: 700, whiteSpace: 'nowrap' }}>
                                             {cfg.label}
@@ -12839,16 +12839,16 @@ export function ReportePendientesBP({
                                     return (
                                       <React.Fragment key={colId}>
                                         {grp.mode === 'mover_est' && (
-                                          <td style={{ padding: '8px 10px', fontWeight: 700, color: '#92400e', backgroundColor: '#fffbeb40', whiteSpace: 'nowrap', borderRight: '1px solid #f1f5f9' }}>
+                                          <td style={{ padding: '8px 10px', fontWeight: 700, color: '#92400e', backgroundColor: '#fffbeb40', whiteSpace: 'nowrap', borderRight: '1px solid #F3F7FA' }}>
                                             {getTiempoEstimadoMover(t)}
                                           </td>
                                         )}
                                         {grp.mode === 'mover_plan' && (
                                           <>
-                                            <td style={{ padding: '8px 10px', fontWeight: 600, color: '#065f46', backgroundColor: '#ecfdf540', whiteSpace: 'nowrap', borderRight: '1px solid #f1f5f9' }}>
+                                            <td style={{ padding: '8px 10px', fontWeight: 600, color: '#065f46', backgroundColor: '#E5F8F740', whiteSpace: 'nowrap', borderRight: '1px solid #F3F7FA' }}>
                                               {fmtDatePopup(t.fecha_inicio_planificada)}
                                             </td>
-                                            <td style={{ padding: '8px 10px', fontWeight: 600, color: '#065f46', backgroundColor: '#ecfdf540', whiteSpace: 'nowrap', borderRight: '1px solid #f1f5f9' }}>
+                                            <td style={{ padding: '8px 10px', fontWeight: 600, color: '#065f46', backgroundColor: '#E5F8F740', whiteSpace: 'nowrap', borderRight: '1px solid #F3F7FA' }}>
                                               {fmtDatePopup(t.fecha_fin_planificada)}
                                             </td>
                                           </>
@@ -12874,16 +12874,16 @@ export function ReportePendientesBP({
             <div
               style={{
                 padding: '12px 22px',
-                borderTop: '1px solid #f1f5f9',
+                borderTop: '1px solid #F3F7FA',
                 display: 'flex',
                 justifyContent: 'flex-end',
-                backgroundColor: '#f8fafc',
+                backgroundColor: '#F3F7FA',
               }}
             >
               <button
                 onClick={() => setSelectedModalData(null)}
                 style={{
-                  backgroundColor: '#8b5cf6',
+                  backgroundColor: '#0B4670',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: 8,
@@ -13683,18 +13683,18 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       title: 'Tablero Ejecutivo KPI por VP (CEO y Directorio)',
       subtitle: '6 gráficos estadísticos KPI, inversión, pilares estratégicos y cumplimiento SOX por VP',
       category: 'Dirección Ejecutiva',
-      icon: <Award size={24} style={{ color: '#1d4ed8' }} />,
-      iconBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-      borderColor: '#93c5fd',
-      hoverBorder: '#1d4ed8',
-      badgeBg: '#eff6ff',
-      badgeText: '#1d4ed8',
-      badgeBorder: '#93c5fd',
+      icon: <Award size={24} style={{ color: '#0B4670' }} />,
+      iconBg: 'linear-gradient(135deg, #E6F3F7 0%, #E6F3F7 100%)',
+      borderColor: '#07698E',
+      hoverBorder: '#0B4670',
+      badgeBg: '#E6F3F7',
+      badgeText: '#0B4670',
+      badgeBorder: '#07698E',
       badgeLabel: 'CEO & Directorio',
       metricValue: `${vpsCount} VPs · 6 Gráficos`,
       metricLabel: `${filtered.length} iniciativas en portafolio`,
       metricHighlight: false,
-      accentColor: '#1d4ed8',
+      accentColor: '#0B4670',
       description: 'Reporte gerencial con 6 gráficos estadísticos interactivos para medir KPIs institucionales por VP, inversión, pilares estratégicos, tendencia y riesgo SOX, con pop-ups filtrables y ordenables.',
     },
     ...(mode === 'demanda' ? [{
@@ -13702,18 +13702,18 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       title: 'Control de Fechas por Líder de Dominio',
       subtitle: 'Estimaciones, Re-estimaciones y Planificaciones fuera de fecha vs HOY',
       category: 'Auditoría de Plazos TI',
-      icon: <AlertTriangle size={24} style={{ color: '#ef4444' }} />,
-      iconBg: 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)',
-      borderColor: '#fecaca',
-      hoverBorder: '#ef4444',
-      badgeBg: '#fef2f2',
-      badgeText: '#ef4444',
-      badgeBorder: '#fecaca',
+      icon: <AlertTriangle size={24} style={{ color: '#FC6246' }} />,
+      iconBg: 'linear-gradient(135deg, #FFF1EE 0%, #FFEAE6 100%)',
+      borderColor: '#FCA897',
+      hoverBorder: '#FC6246',
+      badgeBg: '#FFF1EE',
+      badgeText: '#FC6246',
+      badgeBorder: '#FCA897',
       badgeLabel: 'Auditoría de Fechas',
       metricValue: `${fueraFechaMetrics} iniciativas`,
       metricLabel: 'con desfase a fecha de hoy',
       metricHighlight: fueraFechaMetrics > 0,
-      accentColor: '#ef4444',
+      accentColor: '#FC6246',
       description: 'Detecta y audita plazos vencidos en iniciativas por líder de dominio en etapas de Estimación, Re-estimación y Planificación comparadas directamente contra HOY.',
     },
     {
@@ -13721,18 +13721,18 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       title: 'Control de Pendientes por IT BP',
       subtitle: 'Aprobaciones de estimación, habilitación de presupuesto y aprobación de planificación',
       category: 'Aprobaciones y Gestión BP',
-      icon: <UserCheck size={24} style={{ color: '#8b5cf6' }} />,
-      iconBg: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)',
-      borderColor: '#ddd6fe',
-      hoverBorder: '#8b5cf6',
-      badgeBg: '#f5f3ff',
-      badgeText: '#8b5cf6',
-      badgeBorder: '#ddd6fe',
+      icon: <UserCheck size={24} style={{ color: '#0B4670' }} />,
+      iconBg: 'linear-gradient(135deg, #E8F0F6 0%, #E8F0F6 100%)',
+      borderColor: '#C2D4E2',
+      hoverBorder: '#0B4670',
+      badgeBg: '#E8F0F6',
+      badgeText: '#0B4670',
+      badgeBorder: '#C2D4E2',
       badgeLabel: 'Pendientes BP TI',
       metricValue: `${pendientesBPMetrics} pendientes`,
       metricLabel: 'esperando acción de IT BPs',
       metricHighlight: pendientesBPMetrics > 0,
-      accentColor: '#8b5cf6',
+      accentColor: '#0B4670',
       description: 'Monitorea las iniciativas que requieren aprobación de estimación, habilitación de presupuesto o aprobación final de planificación por parte de los Business Partners TI.',
     }] : []),
     {
@@ -13740,18 +13740,18 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       title: 'Reporte por VP del Área Solicitante',
       subtitle: 'Distribución y volumen por Vicepresidencias y etapas',
       category: 'Estructura Organizacional',
-      icon: <Building2 size={24} style={{ color: '#2563eb' }} />,
-      iconBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-      borderColor: '#bfdbfe',
-      hoverBorder: '#2563eb',
-      badgeBg: '#eff6ff',
-      badgeText: '#2563eb',
-      badgeBorder: '#bfdbfe',
+      icon: <Building2 size={24} style={{ color: '#FC6246' }} />,
+      iconBg: 'linear-gradient(135deg, #E6F3F7 0%, #E6F3F7 100%)',
+      borderColor: '#C2D4E2',
+      hoverBorder: '#07698E',
+      badgeBg: '#E6F3F7',
+      badgeText: '#07698E',
+      badgeBorder: '#C2D4E2',
       badgeLabel: 'Vicepresidencias',
       metricValue: `${vpsCount} VPs`,
       metricLabel: 'solicitantes con iniciativas',
       metricHighlight: false,
-      accentColor: '#2563eb',
+      accentColor: '#07698E',
       description: 'Visualiza la demanda agrupada por Vicepresidencia, permitiendo explorar iniciativas por estado, líderes responsables y áreas solicitantes.',
     },
     {
@@ -13759,18 +13759,18 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       title: 'Reporte por Estado (Etapa Pipeline)',
       subtitle: 'Conteo y porcentaje en cada fase del flujo de demanda',
       category: 'Flujo de Demanda',
-      icon: <Layers size={24} style={{ color: '#7c3aed' }} />,
-      iconBg: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)',
-      borderColor: '#ddd6fe',
-      hoverBorder: '#7c3aed',
-      badgeBg: '#f5f3ff',
-      badgeText: '#7c3aed',
-      badgeBorder: '#ddd6fe',
+      icon: <Layers size={24} style={{ color: '#0B4670' }} />,
+      iconBg: 'linear-gradient(135deg, #E8F0F6 0%, #E8F0F6 100%)',
+      borderColor: '#C2D4E2',
+      hoverBorder: '#0B4670',
+      badgeBg: '#E8F0F6',
+      badgeText: '#0B4670',
+      badgeBorder: '#C2D4E2',
       badgeLabel: 'Pipeline TI',
       metricValue: `${etapasCount} etapas`,
       metricLabel: 'con iniciativas en curso',
       metricHighlight: false,
-      accentColor: '#7c3aed',
+      accentColor: '#0B4670',
       description: 'Gráfico y tabla analítica con el estado actual de todas las iniciativas, porcentajes de avance y distribución a lo largo del pipeline.',
     },
     {
@@ -13778,18 +13778,18 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       title: 'Reporte por IT BP (Business Partner)',
       subtitle: 'Carga de trabajo y balance de iniciativas por IT BP',
       category: 'Gestión TI',
-      icon: <BarChart2 size={24} style={{ color: '#059669' }} />,
-      iconBg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
-      borderColor: '#a7f3d0',
-      hoverBorder: '#059669',
-      badgeBg: '#ecfdf5',
-      badgeText: '#059669',
-      badgeBorder: '#a7f3d0',
+      icon: <BarChart2 size={24} style={{ color: '#009994' }} />,
+      iconBg: 'linear-gradient(135deg, #E5F8F7 0%, #DCF6F5 100%)',
+      borderColor: '#80DDD9',
+      hoverBorder: '#009994',
+      badgeBg: '#E5F8F7',
+      badgeText: '#009994',
+      badgeBorder: '#80DDD9',
       badgeLabel: 'Business Partners',
       metricValue: `${itbpsCount} IT BPs`,
       metricLabel: 'con asignaciones activas',
       metricHighlight: false,
-      accentColor: '#059669',
+      accentColor: '#009994',
       description: 'Analiza la carga de trabajo por IT Business Partner, seguimiento de proyectos SPO y detalle de iniciativas gestionadas.',
     },
   ], [mode, fueraFechaMetrics, pendientesBPMetrics, vpsCount, etapasCount, itbpsCount]);
@@ -14040,7 +14040,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               padding: '12px 18px',
               backgroundColor: '#ffffff',
               borderRadius: 14,
-              border: '1px solid #e2e8f0',
+              border: '1px solid #DCE6EE',
               boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
             }}
           >
@@ -14054,8 +14054,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 gap: 8,
                 padding: '8px 16px',
                 borderRadius: 8,
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#f8fafc',
+                border: '1px solid #C2D4E2',
+                backgroundColor: '#F3F7FA',
                 color: '#334155',
                 fontSize: 12,
                 fontWeight: 700,
@@ -14064,15 +14064,15 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 transition: 'all 0.15s ease',
               }}
               onMouseOver={e => {
-                e.currentTarget.style.backgroundColor = '#f1f5f9';
-                e.currentTarget.style.borderColor = '#94a3b8';
+                e.currentTarget.style.backgroundColor = '#F3F7FA';
+                e.currentTarget.style.borderColor = '#7893A8';
               }}
               onMouseOut={e => {
-                e.currentTarget.style.backgroundColor = '#f8fafc';
-                e.currentTarget.style.borderColor = '#cbd5e1';
+                e.currentTarget.style.backgroundColor = '#F3F7FA';
+                e.currentTarget.style.borderColor = '#C2D4E2';
               }}
             >
-              <ArrowLeft size={15} style={{ color: '#64748b' }} />
+              <ArrowLeft size={15} style={{ color: '#7893A8' }} />
               <span>Volver a opciones de reportes</span>
             </button>
 
@@ -14083,7 +14083,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 gap: 6,
-                background: '#f1f5f9',
+                background: '#F3F7FA',
                 padding: 4,
                 borderRadius: 10,
               }}
@@ -14111,7 +14111,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       fontWeight: isSelected ? 700 : 500,
                       cursor: 'pointer',
                       backgroundColor: isSelected ? '#ffffff' : 'transparent',
-                      color: isSelected ? '#0f172a' : '#64748b',
+                      color: isSelected ? '#0B4670' : '#7893A8',
                       boxShadow: isSelected ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
                       transition: 'all 0.15s',
                     }}
@@ -14137,7 +14137,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               borderRadius: isFilterPanelOpen ? 12 : 10,
               background: '#ffffff',
               boxShadow: '0 6px 22px rgba(0, 0, 0, 0.10)',
-              border: '1px solid #cbd5e1',
+              border: '1px solid #C2D4E2',
               overflow: 'visible',
               marginBottom: 12,
             }}
@@ -14149,19 +14149,19 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '9px 18px',
-                    borderBottom: isFilterPanelOpen ? '1px solid #f1f5f9' : 'none',
-                    background: 'linear-gradient(to right, #f8fafc, #ffffff)',
+                    borderBottom: isFilterPanelOpen ? '1px solid #F3F7FA' : 'none',
+                    background: 'linear-gradient(to right, #F3F7FA, #ffffff)',
                     borderRadius: isFilterPanelOpen ? '12px 12px 0 0' : '10px',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Filter size={14} style={{ color: '#2563eb' }} />
-                    <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>Filtros del Reporte</span>
+                    <Filter size={14} style={{ color: '#FC6246' }} />
+                    <span style={{ fontSize: 12, fontWeight: 700, color: '#0B4670' }}>Filtros del Reporte</span>
                     {totalActive > 0 && (
                       <span style={{
-                        background: '#eff6ff', color: '#1d4ed8',
+                        background: '#E6F3F7', color: '#0B4670',
                         fontSize: 9, fontWeight: 700, padding: '2px 8px', borderRadius: 20,
-                        border: '1px solid #bfdbfe',
+                        border: '1px solid #C2D4E2',
                       }}>
                         {totalActive} activo{totalActive !== 1 ? 's' : ''}
                       </span>
@@ -14178,16 +14178,16 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         gap: 4,
                         padding: '2px 8px',
                         borderRadius: 6,
-                        border: '1px solid #cbd5e1',
-                        background: '#f8fafc',
+                        border: '1px solid #C2D4E2',
+                        background: '#F3F7FA',
                         fontSize: 10,
                         fontWeight: 600,
-                        color: '#475569',
+                        color: '#3B5B75',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                       }}
-                      onMouseOver={e => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
-                      onMouseOut={e => (e.currentTarget.style.backgroundColor = '#f8fafc')}
+                      onMouseOver={e => (e.currentTarget.style.backgroundColor = '#F3F7FA')}
+                      onMouseOut={e => (e.currentTarget.style.backgroundColor = '#F3F7FA')}
                     >
                       <span>{isFilterPanelOpen ? 'Plegar' : 'Desplegar'}</span>
                       <ChevronDown
@@ -14202,8 +14202,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     {/* Resumen de iniciativas */}
-                    <span style={{ fontSize: 11, color: '#64748b' }}>
-                      <strong style={{ color: '#0f172a' }}>{filtered.length}</strong>
+                    <span style={{ fontSize: 11, color: '#7893A8' }}>
+                      <strong style={{ color: '#0B4670' }}>{filtered.length}</strong>
                       <span style={{ opacity: 0.8 }}> / {iniciativas.length}</span>
                       <span style={{ marginLeft: 4 }}>iniciativas</span>
                     </span>
@@ -14222,10 +14222,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       }
                       style={{
                         fontSize: 11,
-                        color: isExportDisabled ? '#94a3b8' : '#ffffff',
+                        color: isExportDisabled ? '#7893A8' : '#ffffff',
                         fontWeight: 700,
-                        background: isExportDisabled ? '#f1f5f9' : '#0284c7',
-                        border: isExportDisabled ? '1px solid #cbd5e1' : 'none',
+                        background: isExportDisabled ? '#F3F7FA' : '#07698E',
+                        border: isExportDisabled ? '1px solid #C2D4E2' : 'none',
                         borderRadius: 7,
                         padding: '5px 12px',
                         cursor: isExportDisabled ? 'not-allowed' : 'pointer',
@@ -14236,10 +14236,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         transition: 'all 0.15s ease',
                       }}
                       onMouseOver={e => {
-                        if (!isExportDisabled) e.currentTarget.style.backgroundColor = '#0369a1';
+                        if (!isExportDisabled) e.currentTarget.style.backgroundColor = '#0B4670';
                       }}
                       onMouseOut={e => {
-                        if (!isExportDisabled) e.currentTarget.style.backgroundColor = '#0284c7';
+                        if (!isExportDisabled) e.currentTarget.style.backgroundColor = '#07698E';
                       }}
                     >
                       <Download size={13} />
@@ -14250,13 +14250,13 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       <button
                         onClick={clearAll}
                         style={{
-                          fontSize: 10, color: '#ef4444', fontWeight: 700,
+                          fontSize: 10, color: '#FC6246', fontWeight: 700,
                           background: '#fff1f2',
-                          border: '1px solid #fecaca',
+                          border: '1px solid #FCA897',
                           borderRadius: 7, padding: '4px 10px', cursor: 'pointer',
                           display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s',
                         }}
-                        onMouseOver={e => (e.currentTarget.style.backgroundColor = '#fee2e2')}
+                        onMouseOver={e => (e.currentTarget.style.backgroundColor = '#FFEAE6')}
                         onMouseOut={e => (e.currentTarget.style.backgroundColor = '#fff1f2')}
                       >
                         <X size={10} /> Limpiar filtros
@@ -14345,7 +14345,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               {(selectedReport === 'vp' || selectedReport === 'ejecutivo_vp') && (
                 <div
                   style={{
-                    borderTop: '1px solid #f1f5f9',
+                    borderTop: '1px solid #F3F7FA',
                     padding: '12px 18px 14px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -14356,19 +14356,19 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <Calendar size={14} style={{ color: '#0284c7' }} />
-                      <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>
+                      <Calendar size={14} style={{ color: '#FC6246' }} />
+                      <span style={{ fontSize: 12, fontWeight: 700, color: '#0B4670' }}>
                         Filtros de Fecha
                       </span>
                       {activeDateFiltersCount > 0 && (
                         <span style={{
                           fontSize: 10.5,
                           fontWeight: 700,
-                          color: '#0284c7',
+                          color: '#FC6246',
                           background: '#e0f2fe',
                           padding: '1px 8px',
                           borderRadius: 10,
-                          border: '1px solid #bae6fd',
+                          border: '1px solid #C2D4E2',
                         }}>
                           {activeDateFiltersCount} activo{activeDateFiltersCount === 1 ? '' : 's'}
                         </span>
@@ -14385,15 +14385,15 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                           padding: '5px 12px',
                           fontSize: 11.5,
                           fontWeight: 600,
-                          color: '#0284c7',
-                          background: '#f0f9ff',
-                          border: '1px solid #bae6fd',
+                          color: '#FC6246',
+                          background: '#F3F7FA',
+                          border: '1px solid #C2D4E2',
                           borderRadius: 7,
                           cursor: 'pointer',
                           transition: 'all 0.15s',
                         }}
                         onMouseOver={e => e.currentTarget.style.background = '#e0f2fe'}
-                        onMouseOut={e => e.currentTarget.style.background = '#f0f9ff'}
+                        onMouseOut={e => e.currentTarget.style.background = '#F3F7FA'}
                       >
                         <Plus size={13} />
                         <span>Agregar filtro de fecha</span>
@@ -14409,14 +14409,14 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             padding: '5px 10px',
                             fontSize: 11.5,
                             fontWeight: 500,
-                            color: '#64748b',
+                            color: '#7893A8',
                             background: 'transparent',
                             border: 'none',
                             borderRadius: 6,
                             cursor: 'pointer',
                           }}
-                          onMouseOver={e => e.currentTarget.style.color = '#ef4444'}
-                          onMouseOut={e => e.currentTarget.style.color = '#64748b'}
+                          onMouseOver={e => e.currentTarget.style.color = '#FC6246'}
+                          onMouseOut={e => e.currentTarget.style.color = '#7893A8'}
                         >
                           <X size={12} />
                           <span>Limpiar fechas</span>
@@ -14471,8 +14471,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                           flexWrap: 'wrap',
                           gap: 8,
                           padding: '8px 12px',
-                          backgroundColor: '#f8fafc',
-                          border: '1px solid #e2e8f0',
+                          backgroundColor: '#F3F7FA',
+                          border: '1px solid #DCE6EE',
                           borderRadius: 8,
                         }}
                       >
@@ -14490,12 +14490,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             padding: '3px 8px',
                             borderRadius: 6,
                             background: isQuickRegNActive ? '#e0f2fe' : '#ffffff',
-                            border: isQuickRegNActive ? '1.5px solid #0284c7' : '1px solid #cbd5e1',
+                            border: isQuickRegNActive ? '1.5px solid #07698E' : '1px solid #C2D4E2',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
                             transition: 'all 0.15s ease',
                           }}
                         >
-                          <span style={{ fontSize: 11, fontWeight: 600, color: isQuickRegNActive ? '#0369a1' : '#475569' }}>
+                          <span style={{ fontSize: 11, fontWeight: 600, color: isQuickRegNActive ? '#0B4670' : '#3B5B75' }}>
                             📥 Registradas últimos
                           </span>
                           <select
@@ -14508,10 +14508,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             style={{
                               fontSize: 11,
                               fontWeight: 700,
-                              color: '#0f172a',
+                              color: '#0B4670',
                               padding: '2px 6px',
                               borderRadius: 4,
-                              border: '1px solid #94a3b8',
+                              border: '1px solid #7893A8',
                               background: '#ffffff',
                               cursor: 'pointer',
                               outline: 'none',
@@ -14525,10 +14525,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             type="button"
                             onClick={() => handleApplyQuickRegMonths(quickRegMonths)}
                             style={{
-                              background: isQuickRegNActive ? '#0284c7' : '#f1f5f9',
+                              background: isQuickRegNActive ? '#07698E' : '#F3F7FA',
                               color: isQuickRegNActive ? '#ffffff' : '#334155',
                               border: '1px solid',
-                              borderColor: isQuickRegNActive ? '#0284c7' : '#cbd5e1',
+                              borderColor: isQuickRegNActive ? '#07698E' : '#C2D4E2',
                               borderRadius: 4,
                               padding: '2px 8px',
                               fontSize: 10.5,
@@ -14552,9 +14552,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             padding: '4px 10px',
                             fontSize: 11,
                             fontWeight: isQuickYear2026Active ? 700 : 600,
-                            color: isQuickYear2026Active ? '#0284c7' : '#334155',
+                            color: isQuickYear2026Active ? '#07698E' : '#334155',
                             background: isQuickYear2026Active ? '#e0f2fe' : '#ffffff',
-                            border: isQuickYear2026Active ? '1.5px solid #0284c7' : '1px solid #cbd5e1',
+                            border: isQuickYear2026Active ? '1.5px solid #07698E' : '1px solid #C2D4E2',
                             borderRadius: 6,
                             cursor: 'pointer',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
@@ -14578,7 +14578,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             fontWeight: isQuickPlanFinMonthActive ? 700 : 600,
                             color: isQuickPlanFinMonthActive ? '#15803d' : '#334155',
                             background: isQuickPlanFinMonthActive ? '#dcfce7' : '#ffffff',
-                            border: isQuickPlanFinMonthActive ? '1.5px solid #16a34a' : '1px solid #cbd5e1',
+                            border: isQuickPlanFinMonthActive ? '1.5px solid #00B8B2' : '1px solid #C2D4E2',
                             borderRadius: 6,
                             cursor: 'pointer',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
@@ -14602,7 +14602,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             fontWeight: isQuickEstFinMonthActive ? 700 : 600,
                             color: isQuickEstFinMonthActive ? '#b45309' : '#334155',
                             background: isQuickEstFinMonthActive ? '#fef3c7' : '#ffffff',
-                            border: isQuickEstFinMonthActive ? '1.5px solid #f59e0b' : '1px solid #cbd5e1',
+                            border: isQuickEstFinMonthActive ? '1.5px solid #f59e0b' : '1px solid #C2D4E2',
                             borderRadius: 6,
                             cursor: 'pointer',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
@@ -14624,9 +14624,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             padding: '4px 10px',
                             fontSize: 11,
                             fontWeight: isQuickPlanIniMonthActive ? 700 : 600,
-                            color: isQuickPlanIniMonthActive ? '#0284c7' : '#334155',
+                            color: isQuickPlanIniMonthActive ? '#07698E' : '#334155',
                             background: isQuickPlanIniMonthActive ? '#e0f2fe' : '#ffffff',
-                            border: isQuickPlanIniMonthActive ? '1.5px solid #0284c7' : '1px solid #cbd5e1',
+                            border: isQuickPlanIniMonthActive ? '1.5px solid #07698E' : '1px solid #C2D4E2',
                             borderRadius: 6,
                             cursor: 'pointer',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.03)',
@@ -14651,17 +14651,17 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             gap: 10,
                             padding: '8px 12px',
                             background: '#ffffff',
-                            border: '1px solid #e2e8f0',
+                            border: '1px solid #DCE6EE',
                             borderRadius: 8,
                             flexWrap: 'wrap',
                             boxShadow: '0 1px 2px rgba(0,0,0,0.02)',
                           }}
                         >
-                          <span style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b', minWidth: 20 }}>
+                          <span style={{ fontSize: 10.5, fontWeight: 700, color: '#7893A8', minWidth: 20 }}>
                             #{idx + 1}
                           </span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: '1 1 220px', minWidth: 200 }}>
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#475569' }}>Campo:</span>
+                            <span style={{ fontSize: 11, fontWeight: 600, color: '#3B5B75' }}>Campo:</span>
                             <select
                               value={df.field}
                               onChange={e => handleUpdateDateFilter(df.id, { field: e.target.value })}
@@ -14669,10 +14669,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                 width: '100%',
                                 fontSize: 11.5,
                                 fontWeight: 600,
-                                color: '#0f172a',
+                                color: '#0B4670',
                                 padding: '4px 8px',
                                 background: '#ffffff',
-                                border: '1px solid #cbd5e1',
+                                border: '1px solid #C2D4E2',
                                 borderRadius: 6,
                                 outline: 'none',
                                 cursor: 'pointer',
@@ -14684,34 +14684,34 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             </select>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#475569' }}>Desde:</span>
+                            <span style={{ fontSize: 11, fontWeight: 600, color: '#3B5B75' }}>Desde:</span>
                             <input
                               type="date"
                               value={df.desde}
                               onChange={e => handleUpdateDateFilter(df.id, { desde: e.target.value })}
                               style={{
                                 fontSize: 11.5,
-                                color: '#0f172a',
+                                color: '#0B4670',
                                 padding: '4px 8px',
                                 background: '#ffffff',
-                                border: '1px solid #cbd5e1',
+                                border: '1px solid #C2D4E2',
                                 borderRadius: 6,
                                 outline: 'none',
                               }}
                             />
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#475569' }}>Hasta:</span>
+                            <span style={{ fontSize: 11, fontWeight: 600, color: '#3B5B75' }}>Hasta:</span>
                             <input
                               type="date"
                               value={df.hasta}
                               onChange={e => handleUpdateDateFilter(df.id, { hasta: e.target.value })}
                               style={{
                                 fontSize: 11.5,
-                                color: '#0f172a',
+                                color: '#0B4670',
                                 padding: '4px 8px',
                                 background: '#ffffff',
-                                border: '1px solid #cbd5e1',
+                                border: '1px solid #C2D4E2',
                                 borderRadius: 6,
                                 outline: 'none',
                               }}
@@ -14728,7 +14728,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               justifyContent: 'center',
                               width: 26,
                               height: 26,
-                              color: '#94a3b8',
+                              color: '#7893A8',
                               background: 'transparent',
                               border: 'none',
                               borderRadius: 4,
@@ -14736,11 +14736,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               transition: 'all 0.15s',
                             }}
                             onMouseOver={e => {
-                              e.currentTarget.style.color = '#ef4444';
-                              e.currentTarget.style.background = '#fee2e2';
+                              e.currentTarget.style.color = '#FC6246';
+                              e.currentTarget.style.background = '#FFEAE6';
                             }}
                             onMouseOut={e => {
-                              e.currentTarget.style.color = '#94a3b8';
+                              e.currentTarget.style.color = '#7893A8';
                               e.currentTarget.style.background = 'transparent';
                             }}
                           >
@@ -14750,7 +14750,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       ))}
                     </div>
                   ) : (
-                    <div style={{ fontSize: 11, color: '#94a3b8', fontStyle: 'italic' }}>
+                    <div style={{ fontSize: 11, color: '#7893A8', fontStyle: 'italic' }}>
                       No hay filtros de fecha aplicados. Haz clic en "Agregar filtro de fecha" para filtrar por inicio/fin planificado, fecha de registro, pase a producción, etc.
                     </div>
                   )}
@@ -14767,14 +14767,14 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
-              <h3 style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', margin: 0 }}>
+              <h3 style={{ fontSize: 16, fontWeight: 800, color: '#0B4670', margin: 0 }}>
                 Catálogo de Reportes y Analítica
               </h3>
-              <p style={{ fontSize: 12, color: '#64748b', margin: '4px 0 0 0' }}>
+              <p style={{ fontSize: 12, color: '#7893A8', margin: '4px 0 0 0' }}>
                 Selecciona una de las opciones a continuación para abrir el reporte completo e interactivo con gráficos, tablas y auditorías.
               </p>
             </div>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#3b82f6', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '4px 10px', borderRadius: 20 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#FC6246', background: '#E6F3F7', border: '1px solid #C2D4E2', padding: '4px 10px', borderRadius: 20 }}>
               {reportCatalog.length} reportes disponibles
             </span>
           </div>
@@ -14854,10 +14854,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                   </div>
 
                   {/* Title & Subtitle */}
-                  <h4 style={{ fontSize: 15, fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
+                  <h4 style={{ fontSize: 15, fontWeight: 800, color: '#0B4670', margin: '0 0 6px 0' }}>
                     {opt.title}
                   </h4>
-                  <p style={{ fontSize: 12, color: '#64748b', margin: 0, lineHeight: 1.45 }}>
+                  <p style={{ fontSize: 12, color: '#7893A8', margin: 0, lineHeight: 1.45 }}>
                     {opt.description}
                   </p>
                 </div>
@@ -14866,7 +14866,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 <div
                   style={{
                     paddingTop: 14,
-                    borderTop: '1px solid #f1f5f9',
+                    borderTop: '1px solid #F3F7FA',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -14876,7 +14876,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     <div style={{ fontSize: 16, fontWeight: 800, color: opt.accentColor }}>
                       {opt.metricValue}
                     </div>
-                    <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 600 }}>
+                    <div style={{ fontSize: 10, color: '#7893A8', fontWeight: 600 }}>
                       {opt.metricLabel}
                     </div>
                   </div>
@@ -14928,7 +14928,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       {selectedReport === 'fuera_fecha' && mode === 'demanda' && (
         <ReportCard
           title="Líderes de Dominio Fuera de Fechas (Planificación, Estimación y Re-estimación)"
-          icon={<AlertTriangle size={18} style={{ color: '#f97316' }} />}
+          icon={<AlertTriangle size={18} style={{ color: '#FC6246' }} />}
           badge={
             <span
               style={{
@@ -14936,9 +14936,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: 20,
-                background: '#fef2f2',
-                color: '#ef4444',
-                border: '1px solid #fecaca',
+                background: '#FFF1EE',
+                color: '#FC6246',
+                border: '1px solid #FCA897',
               }}
             >
               Auditoría de Fechas
@@ -14956,7 +14956,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       {selectedReport === 'pendientes_bp' && mode === 'demanda' && (
         <ReportCard
           title="Control de Pendientes por IT BP (Aprobaciones y Habilitación de Presupuesto)"
-          icon={<UserCheck size={18} style={{ color: '#8b5cf6' }} />}
+          icon={<UserCheck size={18} style={{ color: '#0B4670' }} />}
           badge={
             <span
               style={{
@@ -14964,9 +14964,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: 20,
-                background: '#f5f3ff',
-                color: '#8b5cf6',
-                border: '1px solid #ddd6fe',
+                background: '#E8F0F6',
+                color: '#0B4670',
+                border: '1px solid #C2D4E2',
               }}
             >
               Aprobaciones Pendientes
@@ -15045,7 +15045,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #DCE6EE',
             }}
             onClick={e => e.stopPropagation()}
           >
@@ -15053,11 +15053,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             <div
               style={{
                 padding: '16px 24px',
-                borderBottom: '1px solid #f1f5f9',
+                borderBottom: '1px solid #F3F7FA',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: 'linear-gradient(to right, #f8fafc, #ffffff)',
+                background: 'linear-gradient(to right, #F3F7FA, #ffffff)',
                 flexWrap: 'wrap',
                 gap: 12,
                 flexShrink: 0,
@@ -15065,12 +15065,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <AlertTriangle size={18} style={{ color: '#f97316' }} />
-                  <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', margin: 0 }}>
+                  <AlertTriangle size={18} style={{ color: '#FC6246' }} />
+                  <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0B4670', margin: 0 }}>
                     {popupCustomData.title}
                   </h3>
                 </div>
-                <p style={{ fontSize: 12, color: '#64748b', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: 12, color: '#7893A8', margin: '4px 0 0 0' }}>
                   {popupCustomData.subtitle} ({sortedModalCustomItems.length === popupCustomData.items.length ? `${popupCustomData.items.length} iniciativas` : `mostrando ${sortedModalCustomItems.length} de ${popupCustomData.items.length} iniciativas`})
                 </p>
               </div>
@@ -15078,7 +15078,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 {/* Search box */}
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <Search size={12} style={{ position: 'absolute', left: 8, color: '#94a3b8', pointerEvents: 'none' }} />
+                  <Search size={12} style={{ position: 'absolute', left: 8, color: '#7893A8', pointerEvents: 'none' }} />
                   <input
                     type="text"
                     placeholder="Buscar en resultados..."
@@ -15088,10 +15088,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       padding: '5px 24px 5px 26px',
                       fontSize: 11,
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #C2D4E2',
                       outline: 'none',
                       width: 160,
-                      color: '#1e293b',
+                      color: '#0B4670',
                       background: '#fff',
                     }}
                   />
@@ -15105,7 +15105,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         border: 'none',
                         cursor: 'pointer',
                         padding: 0,
-                        color: '#94a3b8',
+                        color: '#7893A8',
                         display: 'flex',
                         alignItems: 'center',
                       }}
@@ -15129,10 +15129,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     }}
                     style={{
                       fontSize: 10,
-                      color: '#ef4444',
+                      color: '#FC6246',
                       fontWeight: 700,
-                      background: '#fef2f2',
-                      border: '1px solid #fecaca',
+                      background: '#FFF1EE',
+                      border: '1px solid #FCA897',
                       borderRadius: 6,
                       padding: '4px 8px',
                       cursor: 'pointer',
@@ -15144,8 +15144,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 )}
 
                 {/* Sort selector toolbar */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '3px 8px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
-                  <span style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Ordenar por:</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#F3F7FA', padding: '3px 8px', borderRadius: 8, border: '1px solid #DCE6EE' }}>
+                  <span style={{ fontSize: 11, color: '#7893A8', fontWeight: 600 }}>Ordenar por:</span>
                   <select
                     value={modalSortField}
                     onChange={e => setModalSortField(e.target.value as ModalSortField)}
@@ -15153,9 +15153,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       fontSize: 11,
                       padding: '3px 8px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #C2D4E2',
                       background: '#fff',
-                      color: '#1e293b',
+                      color: '#0B4670',
                       cursor: 'pointer',
                     }}
                   >
@@ -15185,9 +15185,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       fontWeight: 600,
                       padding: '3px 8px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #C2D4E2',
                       background: '#fff',
-                      color: '#2563eb',
+                      color: '#FC6246',
                       cursor: 'pointer',
                     }}
                     title={modalSortDir === 'asc' ? 'Orden Ascendente (clic para cambiar a Descendente)' : 'Orden Descendente (clic para cambiar a Ascendente)'}
@@ -15207,9 +15207,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       gap: 6,
                       fontSize: 11,
                       fontWeight: 600,
-                      color: hiddenModalCols.size > 0 ? '#2563eb' : '#475569',
-                      background: hiddenModalCols.size > 0 ? '#eff6ff' : '#fff',
-                      border: hiddenModalCols.size > 0 ? '1px solid #bfdbfe' : '1px solid #cbd5e1',
+                      color: hiddenModalCols.size > 0 ? '#07698E' : '#3B5B75',
+                      background: hiddenModalCols.size > 0 ? '#E6F3F7' : '#fff',
+                      border: hiddenModalCols.size > 0 ? '1px solid #C2D4E2' : '1px solid #C2D4E2',
                       borderRadius: 6,
                       padding: '4px 10px',
                       cursor: 'pointer',
@@ -15217,7 +15217,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     }}
                     title="Ocultar / Mostrar y reordenar columnas del modal"
                   >
-                    <Columns3 size={13} style={{ color: hiddenModalCols.size > 0 ? '#2563eb' : '#64748b' }} />
+                    <Columns3 size={13} style={{ color: hiddenModalCols.size > 0 ? '#07698E' : '#7893A8' }} />
                     <span>Columnas ({DEFAULT_MODAL_COLS.length - hiddenModalCols.size}/{DEFAULT_MODAL_COLS.length})</span>
                     <ChevronDown size={11} />
                   </button>
@@ -15235,20 +15235,20 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                           marginTop: 4,
                           width: 260,
                           background: '#fff',
-                          border: '1px solid #e2e8f0',
+                          border: '1px solid #DCE6EE',
                           borderRadius: 10,
                           boxShadow: '0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1)',
                           zIndex: 10001,
                           padding: 10,
                         }}
                       >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 6, marginBottom: 6, borderBottom: '1px solid #f1f5f9' }}>
-                          <span style={{ fontSize: 11, fontWeight: 700, color: '#1e293b' }}>Columnas & Orden</span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 6, marginBottom: 6, borderBottom: '1px solid #F3F7FA' }}>
+                          <span style={{ fontSize: 11, fontWeight: 700, color: '#0B4670' }}>Columnas & Orden</span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             <button
                               type="button"
                               onClick={resetModalColOrder}
-                              style={{ fontSize: 10, color: '#64748b', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
+                              style={{ fontSize: 10, color: '#7893A8', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
                               title="Restablecer orden predeterminado"
                             >
                               Restablecer
@@ -15257,7 +15257,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               <button
                                 type="button"
                                 onClick={showAllModalCols}
-                                style={{ fontSize: 10, color: '#2563eb', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
+                                style={{ fontSize: 10, color: '#FC6246', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
                               >
                                 Ver todas
                               </button>
@@ -15279,8 +15279,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                   padding: '4px 6px',
                                   borderRadius: 6,
                                   fontSize: 11,
-                                  background: isVis ? '#ffffff' : '#f8fafc',
-                                  border: '1px solid #f1f5f9',
+                                  background: isVis ? '#ffffff' : '#F3F7FA',
+                                  border: '1px solid #F3F7FA',
                                 }}
                               >
                                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', flex: 1, minWidth: 0 }}>
@@ -15288,9 +15288,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                     type="checkbox"
                                     checked={isVis}
                                     onChange={() => toggleModalCol(col.id)}
-                                    style={{ cursor: 'pointer', accentColor: '#2563eb' }}
+                                    style={{ cursor: 'pointer', accentColor: '#07698E' }}
                                   />
-                                  <span style={{ color: isVis ? '#1e293b' : '#94a3b8', textDecoration: isVis ? 'none' : 'line-through', fontWeight: isVis ? 500 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  <span style={{ color: isVis ? '#0B4670' : '#7893A8', textDecoration: isVis ? 'none' : 'line-through', fontWeight: isVis ? 500 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {col.label}
                                   </span>
                                 </label>
@@ -15300,14 +15300,14 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                     disabled={idx === 0}
                                     onClick={() => moveModalCol(col.id, 'up')}
                                     style={{
-                                      border: '1px solid #e2e8f0',
-                                      background: idx === 0 ? '#f8fafc' : '#ffffff',
+                                      border: '1px solid #DCE6EE',
+                                      background: idx === 0 ? '#F3F7FA' : '#ffffff',
                                       borderRadius: 4,
                                       cursor: idx === 0 ? 'not-allowed' : 'pointer',
                                       opacity: idx === 0 ? 0.3 : 0.85,
                                       padding: '1px 5px',
                                       fontSize: 9,
-                                      color: '#475569',
+                                      color: '#3B5B75',
                                     }}
                                     title="Mover columna a la izquierda"
                                   >
@@ -15318,14 +15318,14 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                     disabled={idx === modalColOrder.length - 1}
                                     onClick={() => moveModalCol(col.id, 'down')}
                                     style={{
-                                      border: '1px solid #e2e8f0',
-                                      background: idx === modalColOrder.length - 1 ? '#f8fafc' : '#ffffff',
+                                      border: '1px solid #DCE6EE',
+                                      background: idx === modalColOrder.length - 1 ? '#F3F7FA' : '#ffffff',
                                       borderRadius: 4,
                                       cursor: idx === modalColOrder.length - 1 ? 'not-allowed' : 'pointer',
                                       opacity: idx === modalColOrder.length - 1 ? 0.3 : 0.85,
                                       padding: '1px 5px',
                                       fontSize: 9,
-                                      color: '#475569',
+                                      color: '#3B5B75',
                                     }}
                                     title="Mover columna a la derecha"
                                   >
@@ -15336,12 +15336,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             );
                           })}
                         </div>
-                        <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#94a3b8' }}>
+                        <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px solid #F3F7FA', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: '#7893A8' }}>
                           <span>Tip: También puedes arrastrar encabezados</span>
                           <button
                             type="button"
                             onClick={() => setShowModalColPicker(false)}
-                            style={{ fontSize: 10, background: '#f1f5f9', border: 'none', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', color: '#475569', fontWeight: 600 }}
+                            style={{ fontSize: 10, background: '#F3F7FA', border: 'none', borderRadius: 4, padding: '2px 8px', cursor: 'pointer', color: '#3B5B75', fontWeight: 600 }}
                           >
                             Cerrar
                           </button>
@@ -15354,7 +15354,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                 <button
                   onClick={() => setPopupCustomData(null)}
                   style={{
-                    background: '#f1f5f9',
+                    background: '#F3F7FA',
                     border: 'none',
                     borderRadius: '50%',
                     width: 32,
@@ -15363,11 +15363,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    color: '#64748b',
+                    color: '#7893A8',
                     transition: 'background-color 0.15s',
                   }}
-                  onMouseOver={e => (e.currentTarget.style.backgroundColor = '#e2e8f0')}
-                  onMouseOut={e => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                  onMouseOver={e => (e.currentTarget.style.backgroundColor = '#DCE6EE')}
+                  onMouseOut={e => (e.currentTarget.style.backgroundColor = '#F3F7FA')}
                 >
                   <X size={16} />
                 </button>
@@ -15377,7 +15377,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             {/* Content List */}
             <div style={{ flex: 1, overflowY: 'auto', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
               {sortedModalCustomItems.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
+                <div style={{ textAlign: 'center', padding: '40px 20px', color: '#7893A8' }}>
                   No se encontraron iniciativas con los filtros aplicados en esta selección.
                 </div>
               ) : (() => {
@@ -15397,8 +15397,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         category: 'estimacion',
                         title: 'Por Estimar — Fecha Fin de Estimación vencida respecto a hoy',
                         color: '#991b1b',
-                        bg: '#fef2f2',
-                        border: '#fecaca',
+                        bg: '#FFF1EE',
+                        border: '#FCA897',
                       };
                     }
                     if (r.includes('Fuera de SLA')) {
@@ -15407,7 +15407,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         category: 'estimacion',
                         title: 'Por Estimar — Fuera de SLA (> 5 días de asignado al LD, sin fecha fin)',
                         color: '#9a3412',
-                        bg: '#fff7ed',
+                        bg: '#FFF1EE',
                         border: '#fed7aa',
                       };
                     }
@@ -15417,8 +15417,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         category: 'estimacion',
                         title: 'Por Estimar — En plazo SLA (≤ 5 días desde asignación al LD)',
                         color: '#065f46',
-                        bg: '#ecfdf5',
-                        border: '#a7f3d0',
+                        bg: '#E5F8F7',
+                        border: '#80DDD9',
                       };
                     }
                     return {
@@ -15437,8 +15437,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         category: 'reestimacion',
                         title: 'Por Reestimar — Fecha Fin de Re-estimación vencida respecto a hoy',
                         color: '#991b1b',
-                        bg: '#fef2f2',
-                        border: '#fecaca',
+                        bg: '#FFF1EE',
+                        border: '#FCA897',
                       };
                     }
                     return {
@@ -15456,8 +15456,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       category: 'planificacion',
                       title: r || 'Por Planificar — Sin fechas de planificación',
                       color: '#065f46',
-                      bg: '#ecfdf5',
-                      border: '#a7f3d0',
+                      bg: '#E5F8F7',
+                      border: '#80DDD9',
                     };
                   }
                   return {
@@ -15465,8 +15465,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     category: 'otro',
                     title: r || 'Otros Pendientes',
                     color: '#334155',
-                    bg: '#f1f5f9',
-                    border: '#cbd5e1',
+                    bg: '#F3F7FA',
+                    border: '#C2D4E2',
                   };
                 };
 
@@ -15514,12 +15514,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       <AlertTriangle size={14} />
                       <span>{grp.title} ({grp.items.length} {grp.items.length === 1 ? 'iniciativa' : 'iniciativas'})</span>
                     </div>
-                    <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: 8 }}>
+                    <div style={{ overflowX: 'auto', border: '1px solid #DCE6EE', borderRadius: 8 }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 10.5 }}>
                         <thead>
-                          <tr style={{ textAlign: 'left', color: '#475569', background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
-                            <th style={{ padding: '6px 4px', width: 28, textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #e2e8f0' }} title="Ver detalle">
-                              <Eye size={12} style={{ color: '#94a3b8', margin: '0 auto' }} />
+                          <tr style={{ textAlign: 'left', color: '#3B5B75', background: '#F3F7FA', borderBottom: '2px solid #DCE6EE' }}>
+                            <th style={{ padding: '6px 4px', width: 28, textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #DCE6EE' }} title="Ver detalle">
+                              <Eye size={12} style={{ color: '#7893A8', margin: '0 auto' }} />
                             </th>
                             {modalColOrder.map(colId => {
                               if (hiddenModalCols.has(colId)) return null;
@@ -15534,9 +15534,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             verticalAlign: 'top',
                             fontSize: 10,
                             fontWeight: 600,
-                            color: '#475569',
-                            backgroundColor: isDragOver ? '#dbeafe' : isDragging ? '#f1f5f9' : '#f8fafc',
-                            borderRight: isDragOver ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                            color: '#3B5B75',
+                            backgroundColor: isDragOver ? '#E6F3F7' : isDragging ? '#F3F7FA' : '#F3F7FA',
+                            borderRight: isDragOver ? '2px solid #07698E' : '1px solid #DCE6EE',
                             cursor: 'grab',
                             transition: 'background-color 0.15s',
                             opacity: isDragging ? 0.4 : 1,
@@ -15582,11 +15582,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'id':
                               return (
                                 <th key="id" {...dragHandlers} style={{ ...baseThStyle, width: 46, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('id')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'id' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('id')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'id' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>ID</span>
                                     {modalSortField === 'id' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15596,11 +15596,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'titulo':
                               return (
                                 <th key="titulo" {...dragHandlers} style={{ ...baseThStyle, minWidth: 150, maxWidth: 230, textAlign: 'left' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('titulo')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'titulo' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('titulo')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'titulo' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Título de la Iniciativa</span>
                                     {modalSortField === 'titulo' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15610,11 +15610,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'it_bp':
                               return (
                                 <th key="it_bp" {...dragHandlers} style={{ ...baseThStyle, minWidth: 72, maxWidth: 95, textAlign: 'left' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('it_bp')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'it_bp' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('it_bp')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'it_bp' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>IT BP</span>
                                     {modalSortField === 'it_bp' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15624,11 +15624,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'vp_solicitante':
                               return (
                                 <th key="vp_solicitante" {...dragHandlers} style={{ ...baseThStyle, minWidth: 95, maxWidth: 135, textAlign: 'left' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('vp_solicitante')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'vp_solicitante' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('vp_solicitante')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'vp_solicitante' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>VP Solicitante</span>
                                     {modalSortField === 'vp_solicitante' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15638,11 +15638,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'solicitante':
                               return (
                                 <th key="solicitante" {...dragHandlers} style={{ ...baseThStyle, minWidth: 75, maxWidth: 105, textAlign: 'left' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('solicitante')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'solicitante' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('solicitante')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'solicitante' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Solicitante</span>
                                     {modalSortField === 'solicitante' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15652,11 +15652,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'lider_dominio':
                               return (
                                 <th key="lider_dominio" {...dragHandlers} style={{ ...baseThStyle, minWidth: 75, maxWidth: 100, textAlign: 'left' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('lider_dominio')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'lider_dominio' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('lider_dominio')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'lider_dominio' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Líder Dominio</span>
                                     {modalSortField === 'lider_dominio' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15666,11 +15666,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'etapa_actual':
                               return (
                                 <th key="etapa_actual" {...dragHandlers} style={{ ...baseThStyle, minWidth: 72, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('etapa_actual')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'etapa_actual' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('etapa_actual')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'etapa_actual' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Etapa</span>
                                     {modalSortField === 'etapa_actual' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15681,11 +15681,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               return (
                                 <th key="fecha_asignacion" {...dragHandlers} style={{ ...baseThStyle, minWidth: 74, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
                                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                                    <div onClick={() => toggleModalSort('fecha_asignacion')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'fecha_asignacion' ? '#2563eb' : '#475569' }}>
+                                    <div onClick={() => toggleModalSort('fecha_asignacion')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'fecha_asignacion' ? '#07698E' : '#3B5B75' }}>
                                       {dragHandle}
                                       <span>F. Asig. LD</span>
                                       {modalSortField === 'fecha_asignacion' ? (
-                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                       ) : (
                                         <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                       )}
@@ -15699,9 +15699,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           fontSize: 9,
                                           padding: '1px 2px',
                                           borderRadius: 4,
-                                          border: modalFilterAsigMonth !== 'all' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                                          background: modalFilterAsigMonth !== 'all' ? '#eff6ff' : '#fff',
-                                          color: modalFilterAsigMonth !== 'all' ? '#1d4ed8' : '#64748b',
+                                          border: modalFilterAsigMonth !== 'all' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                                          background: modalFilterAsigMonth !== 'all' ? '#E6F3F7' : '#fff',
+                                          color: modalFilterAsigMonth !== 'all' ? '#0B4670' : '#7893A8',
                                           fontWeight: modalFilterAsigMonth !== 'all' ? 700 : 400,
                                           cursor: 'pointer',
                                           maxWidth: 72,
@@ -15721,7 +15721,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               return (
                                 <th key="fecha_inicio" {...dragHandlers} style={{ ...baseThStyle, minWidth: 74, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
                                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                                    <div onClick={() => toggleModalSort('fecha_inicio')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'fecha_inicio' ? '#2563eb' : '#475569' }}>
+                                    <div onClick={() => toggleModalSort('fecha_inicio')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'fecha_inicio' ? '#07698E' : '#3B5B75' }}>
                                       {dragHandle}
                                       <span>
                                         {grp.category === 'estimacion'
@@ -15733,7 +15733,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           : 'F. Inicio'}
                                       </span>
                                       {modalSortField === 'fecha_inicio' ? (
-                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                       ) : (
                                         <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                       )}
@@ -15747,9 +15747,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           fontSize: 9,
                                           padding: '1px 2px',
                                           borderRadius: 4,
-                                          border: modalFilterInicioMonth !== 'all' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                                          background: modalFilterInicioMonth !== 'all' ? '#eff6ff' : '#fff',
-                                          color: modalFilterInicioMonth !== 'all' ? '#1d4ed8' : '#64748b',
+                                          border: modalFilterInicioMonth !== 'all' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                                          background: modalFilterInicioMonth !== 'all' ? '#E6F3F7' : '#fff',
+                                          color: modalFilterInicioMonth !== 'all' ? '#0B4670' : '#7893A8',
                                           fontWeight: modalFilterInicioMonth !== 'all' ? 700 : 400,
                                           cursor: 'pointer',
                                           maxWidth: 72,
@@ -15769,7 +15769,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               return (
                                 <th key="fecha_fin" {...dragHandlers} style={{ ...baseThStyle, minWidth: 74, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
                                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                                    <div onClick={() => toggleModalSort('fecha_fin')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'fecha_fin' ? '#2563eb' : '#475569' }}>
+                                    <div onClick={() => toggleModalSort('fecha_fin')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'fecha_fin' ? '#07698E' : '#3B5B75' }}>
                                       {dragHandle}
                                       <span>
                                         {grp.category === 'estimacion'
@@ -15781,7 +15781,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           : 'F. Fin'}
                                       </span>
                                       {modalSortField === 'fecha_fin' ? (
-                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                       ) : (
                                         <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                       )}
@@ -15795,9 +15795,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           fontSize: 9,
                                           padding: '1px 2px',
                                           borderRadius: 4,
-                                          border: modalFilterFinMonth !== 'all' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                                          background: modalFilterFinMonth !== 'all' ? '#eff6ff' : '#fff',
-                                          color: modalFilterFinMonth !== 'all' ? '#1d4ed8' : '#64748b',
+                                          border: modalFilterFinMonth !== 'all' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                                          background: modalFilterFinMonth !== 'all' ? '#E6F3F7' : '#fff',
+                                          color: modalFilterFinMonth !== 'all' ? '#0B4670' : '#7893A8',
                                           fontWeight: modalFilterFinMonth !== 'all' ? 700 : 400,
                                           cursor: 'pointer',
                                           maxWidth: 72,
@@ -15816,11 +15816,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'complejidad':
                               return (
                                 <th key="complejidad" {...dragHandlers} style={{ ...baseThStyle, minWidth: 68, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('complejidad')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'complejidad' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('complejidad')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'complejidad' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Complejidad</span>
                                     {modalSortField === 'complejidad' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15830,11 +15830,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'tiempo_estimado':
                               return (
                                 <th key="tiempo_estimado" {...dragHandlers} style={{ ...baseThStyle, minWidth: 68, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('tiempo_estimado')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'tiempo_estimado' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('tiempo_estimado')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'tiempo_estimado' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Tiempo Est.</span>
                                     {modalSortField === 'tiempo_estimado' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15845,11 +15845,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               return (
                                 <th key="motivo" {...dragHandlers} style={{ ...baseThStyle, minWidth: 130, maxWidth: 175, textAlign: 'left' }} title="Arrastra para mover / Clic para ordenar">
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                    <div onClick={() => toggleModalSort('motivo')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'motivo' ? '#2563eb' : '#475569' }}>
+                                    <div onClick={() => toggleModalSort('motivo')} style={{ display: 'inline-flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'motivo' ? '#07698E' : '#3B5B75' }}>
                                       {dragHandle}
                                       <span>Diagnóstico / Motivo</span>
                                       {modalSortField === 'motivo' ? (
-                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                        modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                       ) : (
                                         <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                       )}
@@ -15863,9 +15863,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           fontSize: 9,
                                           padding: '1px 2px',
                                           borderRadius: 4,
-                                          border: modalFilterMotivo !== 'all' ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-                                          background: modalFilterMotivo !== 'all' ? '#eff6ff' : '#fff',
-                                          color: modalFilterMotivo !== 'all' ? '#1d4ed8' : '#64748b',
+                                          border: modalFilterMotivo !== 'all' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                                          background: modalFilterMotivo !== 'all' ? '#E6F3F7' : '#fff',
+                                          color: modalFilterMotivo !== 'all' ? '#0B4670' : '#7893A8',
                                           fontWeight: modalFilterMotivo !== 'all' ? 700 : 400,
                                           cursor: 'pointer',
                                           maxWidth: 115,
@@ -15883,11 +15883,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                             case 'desfase':
                               return (
                                 <th key="desfase" {...dragHandlers} style={{ ...baseThStyle, minWidth: 62, textAlign: 'center' }} title="Arrastra para mover / Clic para ordenar">
-                                  <div onClick={() => toggleModalSort('desfase')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'desfase' ? '#2563eb' : '#475569' }}>
+                                  <div onClick={() => toggleModalSort('desfase')} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 2, cursor: 'pointer', color: modalSortField === 'desfase' ? '#07698E' : '#3B5B75' }}>
                                     {dragHandle}
                                     <span>Desfase</span>
                                     {modalSortField === 'desfase' ? (
-                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#2563eb' }} /> : <ChevronDown size={11} style={{ color: '#2563eb' }} />
+                                      modalSortDir === 'asc' ? <ChevronUp size={11} style={{ color: '#FC6246' }} /> : <ChevronDown size={11} style={{ color: '#FC6246' }} />
                                     ) : (
                                       <ChevronRight size={10} style={{ opacity: 0.3, transform: 'rotate(90deg)' }} />
                                     )}
@@ -15912,27 +15912,27 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                           padding: '5px 5px',
                           fontSize: 10.5,
                           verticalAlign: 'middle',
-                          borderRight: '1px solid #f1f5f9',
+                          borderRight: '1px solid #F3F7FA',
                         };
 
                         return (
                           <tr
                             key={`${t.id}-${item.category}-${idx}`}
                             style={{
-                              borderBottom: '1px solid #f1f5f9',
-                              backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                              borderBottom: '1px solid #F3F7FA',
+                              backgroundColor: idx % 2 === 0 ? '#ffffff' : '#F3F7FA',
                               transition: 'background-color 0.15s',
                             }}
-                            onMouseOver={e => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
-                            onMouseOut={e => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
+                            onMouseOver={e => (e.currentTarget.style.backgroundColor = '#F3F7FA')}
+                            onMouseOut={e => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#F3F7FA')}
                           >
-                            <td style={{ padding: '6px', textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #f1f5f9' }}>
+                            <td style={{ padding: '6px', textAlign: 'center', verticalAlign: 'middle', borderRight: '1px solid #F3F7FA' }}>
                               <button
                                 type="button"
                                 onClick={() => setDetailModalIniciativa(t)}
                                 style={{
-                                  background: '#eff6ff',
-                                  border: '1px solid #bfdbfe',
+                                  background: '#E6F3F7',
+                                  border: '1px solid #C2D4E2',
                                   borderRadius: 6,
                                   width: 26,
                                   height: 26,
@@ -15940,16 +15940,16 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                   cursor: 'pointer',
-                                  color: '#2563eb',
+                                  color: '#FC6246',
                                   transition: 'all 0.15s',
                                 }}
                                 onMouseOver={e => {
-                                  e.currentTarget.style.backgroundColor = '#dbeafe';
-                                  e.currentTarget.style.borderColor = '#93c5fd';
+                                  e.currentTarget.style.backgroundColor = '#E6F3F7';
+                                  e.currentTarget.style.borderColor = '#07698E';
                                 }}
                                 onMouseOut={e => {
-                                  e.currentTarget.style.backgroundColor = '#eff6ff';
-                                  e.currentTarget.style.borderColor = '#bfdbfe';
+                                  e.currentTarget.style.backgroundColor = '#E6F3F7';
+                                  e.currentTarget.style.borderColor = '#C2D4E2';
                                 }}
                                 title="Abrir detalle completo de la iniciativa"
                               >
@@ -15963,37 +15963,37 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               switch (colId) {
                                 case 'id':
                                   return (
-                                    <td key="id" style={{ ...cellBaseStyle, fontWeight: 700, color: '#3b82f6', textAlign: 'center', whiteSpace: 'nowrap' }}>
+                                    <td key="id" style={{ ...cellBaseStyle, fontWeight: 700, color: '#FC6246', textAlign: 'center', whiteSpace: 'nowrap' }}>
                                       {idStr}
                                     </td>
                                   );
                                 case 'titulo':
                                   return (
-                                    <td key="titulo" style={{ ...cellBaseStyle, fontWeight: 600, color: '#1e293b', minWidth: 150, maxWidth: 230, lineHeight: 1.3, wordBreak: 'break-word' }}>
+                                    <td key="titulo" style={{ ...cellBaseStyle, fontWeight: 600, color: '#0B4670', minWidth: 150, maxWidth: 230, lineHeight: 1.3, wordBreak: 'break-word' }}>
                                       {t.titulo}
                                     </td>
                                   );
                                 case 'it_bp':
                                   return (
-                                    <td key="it_bp" style={{ ...cellBaseStyle, color: '#475569', lineHeight: 1.25 }}>
+                                    <td key="it_bp" style={{ ...cellBaseStyle, color: '#3B5B75', lineHeight: 1.25 }}>
                                       {t.it_bp || '—'}
                                     </td>
                                   );
                                 case 'vp_solicitante':
                                   return (
-                                    <td key="vp_solicitante" style={{ ...cellBaseStyle, color: '#475569', minWidth: 95, maxWidth: 135, lineHeight: 1.25 }}>
+                                    <td key="vp_solicitante" style={{ ...cellBaseStyle, color: '#3B5B75', minWidth: 95, maxWidth: 135, lineHeight: 1.25 }}>
                                       {t.vp_solicitante || '—'}
                                     </td>
                                   );
                                 case 'solicitante':
                                   return (
-                                    <td key="solicitante" style={{ ...cellBaseStyle, color: '#475569', lineHeight: 1.25 }}>
+                                    <td key="solicitante" style={{ ...cellBaseStyle, color: '#3B5B75', lineHeight: 1.25 }}>
                                       {t.usuario_negocio || '—'}
                                     </td>
                                   );
                                 case 'lider_dominio':
                                   return (
-                                    <td key="lider_dominio" style={{ ...cellBaseStyle, color: '#0f172a', fontWeight: 600, lineHeight: 1.25 }}>
+                                    <td key="lider_dominio" style={{ ...cellBaseStyle, color: '#0B4670', fontWeight: 600, lineHeight: 1.25 }}>
                                       {t.lider_dominio || '(Sin asignar)'}
                                     </td>
                                   );
@@ -16015,39 +16015,39 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           {cfg.label}
                                         </span>
                                       ) : (
-                                        <span style={{ fontSize: 9.5, color: '#64748b' }}>{t.etapa_actual}</span>
+                                        <span style={{ fontSize: 9.5, color: '#7893A8' }}>{t.etapa_actual}</span>
                                       )}
                                     </td>
                                   );
                                 case 'fecha_asignacion':
                                   return (
-                                    <td key="fecha_asignacion" style={{ ...cellBaseStyle, color: asig ? '#334155' : '#94a3b8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: asig ? 500 : 400, textAlign: 'center' }}>
+                                    <td key="fecha_asignacion" style={{ ...cellBaseStyle, color: asig ? '#334155' : '#7893A8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: asig ? 500 : 400, textAlign: 'center' }}>
                                       {asig ? fmtDateShort(asig) : '—'}
                                     </td>
                                   );
                                 case 'complejidad':
                                   return (
-                                    <td key="complejidad" style={{ ...cellBaseStyle, color: t.complejidad ? '#334155' : '#94a3b8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: t.complejidad ? 600 : 400, textAlign: 'center' }}>
+                                    <td key="complejidad" style={{ ...cellBaseStyle, color: t.complejidad ? '#334155' : '#7893A8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: t.complejidad ? 600 : 400, textAlign: 'center' }}>
                                       {t.complejidad || '—'}
                                     </td>
                                   );
                                 case 'tiempo_estimado': {
                                   const estText = getTiempoEstimadoMover(t);
                                   return (
-                                    <td key="tiempo_estimado" style={{ ...cellBaseStyle, color: estText !== '—' ? '#0f172a' : '#94a3b8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: estText !== '—' ? 600 : 400, textAlign: 'center' }}>
+                                    <td key="tiempo_estimado" style={{ ...cellBaseStyle, color: estText !== '—' ? '#0B4670' : '#7893A8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: estText !== '—' ? 600 : 400, textAlign: 'center' }}>
                                       {estText}
                                     </td>
                                   );
                                 }
                                 case 'fecha_inicio':
                                   return (
-                                    <td key="fecha_inicio" style={{ ...cellBaseStyle, color: inicio ? '#334155' : '#94a3b8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: inicio ? 500 : 400, textAlign: 'center' }}>
+                                    <td key="fecha_inicio" style={{ ...cellBaseStyle, color: inicio ? '#334155' : '#7893A8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: inicio ? 500 : 400, textAlign: 'center' }}>
                                       {inicio ? fmtDateShort(inicio) : '—'}
                                     </td>
                                   );
                                 case 'fecha_fin':
                                   return (
-                                    <td key="fecha_fin" style={{ ...cellBaseStyle, color: fin ? '#0f172a' : '#94a3b8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: fin ? 600 : 400, textAlign: 'center' }}>
+                                    <td key="fecha_fin" style={{ ...cellBaseStyle, color: fin ? '#0B4670' : '#7893A8', fontSize: 11, whiteSpace: 'nowrap', fontWeight: fin ? 600 : 400, textAlign: 'center' }}>
                                       {fin ? fmtDateShort(fin) : '—'}
                                     </td>
                                   );
@@ -16068,9 +16068,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                             fontWeight: 700,
                                             padding: '2px 7px',
                                             borderRadius: 20,
-                                            background: '#fef2f2',
-                                            color: '#ef4444',
-                                            border: '1px solid #fecaca',
+                                            background: '#FFF1EE',
+                                            color: '#FC6246',
+                                            border: '1px solid #FCA897',
                                             whiteSpace: 'nowrap',
                                           }}
                                         >
@@ -16084,16 +16084,16 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                             fontWeight: 700,
                                             padding: '2px 7px',
                                             borderRadius: 20,
-                                            background: '#ecfdf5',
-                                            color: '#059669',
-                                            border: '1px solid #a7f3d0',
+                                            background: '#E5F8F7',
+                                            color: '#009994',
+                                            border: '1px solid #80DDD9',
                                             whiteSpace: 'nowrap',
                                           }}
                                         >
                                           En SLA
                                         </span>
                                       ) : (
-                                        <span style={{ color: '#94a3b8', fontSize: 11 }}>—</span>
+                                        <span style={{ color: '#7893A8', fontSize: 11 }}>—</span>
                                       )}
                                     </td>
                                   );
@@ -16116,16 +16116,16 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             <div
               style={{
                 padding: '14px 24px',
-                borderTop: '1px solid #f1f5f9',
+                borderTop: '1px solid #F3F7FA',
                 display: 'flex',
                 justifyContent: 'flex-end',
-                backgroundColor: '#f8fafc',
+                backgroundColor: '#F3F7FA',
               }}
             >
               <button
                 onClick={() => setPopupCustomData(null)}
                 style={{
-                  backgroundColor: '#3b82f6',
+                  backgroundColor: '#07698E',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: 8,
@@ -16136,8 +16136,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                   boxShadow: '0 2px 4px rgba(59, 130, 246, 0.2)',
                   transition: 'background-color 0.15s',
                 }}
-                onMouseOver={e => (e.currentTarget.style.backgroundColor = '#2563eb')}
-                onMouseOut={e => (e.currentTarget.style.backgroundColor = '#3b82f6')}
+                onMouseOver={e => (e.currentTarget.style.backgroundColor = '#07698E')}
+                onMouseOut={e => (e.currentTarget.style.backgroundColor = '#07698E')}
               >
                 Cerrar
               </button>
@@ -16178,7 +16178,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #DCE6EE',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -16186,21 +16186,21 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             <div
               style={{
                 padding: '16px 24px',
-                borderBottom: '1px solid #f1f5f9',
+                borderBottom: '1px solid #F3F7FA',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: 'linear-gradient(to right, #f8fafc, #ffffff)',
+                background: 'linear-gradient(to right, #F3F7FA, #ffffff)',
                 flexWrap: 'wrap',
                 gap: 12,
                 flexShrink: 0,
               }}
             >
               <div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', margin: 0 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0B4670', margin: 0 }}>
                   {popupDrilldown ? popupDrilldown.title : 'Detalle de Iniciativas'}
                 </h3>
-                <p style={{ fontSize: 12, color: '#64748b', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: 12, color: '#7893A8', margin: '4px 0 0 0' }}>
                   {popupDrilldown ? `${popupDrilldown.subtitle} · ` : ''}
                   Mostrando <strong>{stdPopupSortedItems.length}</strong> de <strong>{stdPopupBaseItems.length}</strong> iniciativas
                 </p>
@@ -16213,7 +16213,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     setPopupDrilldown(null);
                   }}
                   style={{
-                    background: '#f1f5f9',
+                    background: '#F3F7FA',
                     border: 'none',
                     borderRadius: '50%',
                     width: 32,
@@ -16222,11 +16222,11 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    color: '#64748b',
+                    color: '#7893A8',
                     transition: 'background-color 0.15s',
                   }}
-                  onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#e2e8f0')}
-                  onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                  onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#DCE6EE')}
+                  onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#F3F7FA')}
                 >
                   <X size={16} />
                 </button>
@@ -16237,8 +16237,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             <div
               style={{
                 padding: '12px 24px',
-                background: '#f8fafc',
-                borderBottom: '1px solid #e2e8f0',
+                background: '#F3F7FA',
+                borderBottom: '1px solid #DCE6EE',
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
@@ -16247,7 +16247,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
               }}
             >
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Search size={13} style={{ position: 'absolute', left: 9, color: '#94a3b8', pointerEvents: 'none' }} />
+                <Search size={13} style={{ position: 'absolute', left: 9, color: '#7893A8', pointerEvents: 'none' }} />
                 <input
                   type="text"
                   placeholder="Buscar ID, título, VP, BP..."
@@ -16257,10 +16257,10 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     padding: '6px 26px 6px 28px',
                     fontSize: 11.5,
                     borderRadius: 7,
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #C2D4E2',
                     outline: 'none',
                     width: 210,
-                    color: '#0f172a',
+                    color: '#0B4670',
                     background: '#ffffff',
                   }}
                 />
@@ -16268,7 +16268,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                   <button
                     type="button"
                     onClick={() => setStdSearchQuery('')}
-                    style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', display: 'flex' }}
+                    style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', color: '#7893A8', display: 'flex' }}
                   >
                     <X size={12} />
                   </button>
@@ -16333,9 +16333,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                     padding: '5px 10px',
                     fontSize: 11,
                     fontWeight: 700,
-                    color: '#ef4444',
+                    color: '#FC6246',
                     background: '#fff1f2',
-                    border: '1px solid #fecaca',
+                    border: '1px solid #FCA897',
                     borderRadius: 7,
                     cursor: 'pointer',
                   }}
@@ -16348,7 +16348,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             {/* Content list: separado en bloques por Estado */}
             <div style={{ flex: '1 1 0%', minHeight: 0, overflowY: 'auto', padding: '16px 24px' }}>
               {stdPopupSortedItems.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
+                <div style={{ textAlign: 'center', padding: '40px 20px', color: '#7893A8' }}>
                   No se encontraron iniciativas con los filtros aplicados.
                 </div>
               ) : (
@@ -16365,7 +16365,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       <div
                         key={etapaKey}
                         style={{
-                          border: `1px solid ${config ? `${config.color}44` : '#e2e8f0'}`,
+                          border: `1px solid ${config ? `${config.color}44` : '#DCE6EE'}`,
                           borderRadius: 12,
                           overflow: 'hidden',
                           backgroundColor: '#ffffff',
@@ -16385,8 +16385,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         }}
                         style={{
                           padding: '10px 16px',
-                          backgroundColor: config ? config.bgColor : '#f8fafc',
-                          borderBottom: isCollapsed ? 'none' : `1px solid ${config ? `${config.color}33` : '#e2e8f0'}`,
+                          backgroundColor: config ? config.bgColor : '#F3F7FA',
+                          borderBottom: isCollapsed ? 'none' : `1px solid ${config ? `${config.color}33` : '#DCE6EE'}`,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
@@ -16396,15 +16396,15 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                           {isCollapsed ? (
-                            <ChevronRight size={15} style={{ color: config?.textColor || '#475569' }} />
+                            <ChevronRight size={15} style={{ color: config?.textColor || '#3B5B75' }} />
                           ) : (
-                            <ChevronDown size={15} style={{ color: config?.textColor || '#475569' }} />
+                            <ChevronDown size={15} style={{ color: config?.textColor || '#3B5B75' }} />
                           )}
                           <span
                             style={{
                               fontSize: 12.5,
                               fontWeight: 800,
-                              color: config?.textColor || '#0f172a',
+                              color: config?.textColor || '#0B4670',
                             }}
                           >
                             {config ? config.label : etapaKey.replace(/_/g, ' ')}
@@ -16417,7 +16417,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                               borderRadius: 20,
                               backgroundColor: '#ffffff',
                               color: config?.textColor || '#334155',
-                              border: `1px solid ${config ? `${config.color}44` : '#cbd5e1'}`,
+                              border: `1px solid ${config ? `${config.color}44` : '#C2D4E2'}`,
                             }}
                           >
                             {blockItems.length} iniciativa{blockItems.length === 1 ? '' : 's'}
@@ -16435,9 +16435,9 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                         <div style={{ overflowX: 'auto' }}>
                           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                             <thead>
-                              <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569', background: '#f8fafc' }}>
+                              <tr style={{ borderBottom: '2px solid #DCE6EE', textAlign: 'left', color: '#3B5B75', background: '#F3F7FA' }}>
                                 <th style={{ padding: '9px 8px', width: 36, textAlign: 'center' }} title="Ver detalle completo en modal">
-                                  <Eye size={13} style={{ color: '#94a3b8', margin: '0 auto' }} />
+                                  <Eye size={13} style={{ color: '#7893A8', margin: '0 auto' }} />
                                 </th>
                                 {[
                                   { key: 'id' as const, label: 'ID' },
@@ -16463,7 +16463,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                         textAlign: col.align || 'left',
                                         cursor: 'pointer',
                                         userSelect: 'none',
-                                        color: isActive ? '#1d4ed8' : '#475569',
+                                        color: isActive ? '#0B4670' : '#3B5B75',
                                       }}
                                       title={`Ordenar por ${col.label}`}
                                     >
@@ -16487,20 +16487,20 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                   <tr
                                     key={t.id}
                                     style={{
-                                      borderBottom: '1px solid #f1f5f9',
-                                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                                      borderBottom: '1px solid #F3F7FA',
+                                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#F3F7FA',
                                       transition: 'background-color 0.15s',
                                     }}
-                                    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#eff6ff')}
-                                    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#f8fafc')}
+                                    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#E6F3F7')}
+                                    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = idx % 2 === 0 ? '#ffffff' : '#F3F7FA')}
                                   >
                                     <td style={{ padding: '9px 8px', textAlign: 'center' }}>
                                       <button
                                         type="button"
                                         onClick={() => setDetailModalIniciativa(t)}
                                         style={{
-                                          background: '#eff6ff',
-                                          border: '1px solid #bfdbfe',
+                                          background: '#E6F3F7',
+                                          border: '1px solid #C2D4E2',
                                           borderRadius: 6,
                                           width: 28,
                                           height: 28,
@@ -16508,47 +16508,47 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                                           alignItems: 'center',
                                           justifyContent: 'center',
                                           cursor: 'pointer',
-                                          color: '#2563eb',
+                                          color: '#FC6246',
                                           transition: 'all 0.15s',
                                         }}
                                         onMouseOver={e => {
-                                          e.currentTarget.style.backgroundColor = '#dbeafe';
-                                          e.currentTarget.style.borderColor = '#93c5fd';
+                                          e.currentTarget.style.backgroundColor = '#E6F3F7';
+                                          e.currentTarget.style.borderColor = '#07698E';
                                         }}
                                         onMouseOut={e => {
-                                          e.currentTarget.style.backgroundColor = '#eff6ff';
-                                          e.currentTarget.style.borderColor = '#bfdbfe';
+                                          e.currentTarget.style.backgroundColor = '#E6F3F7';
+                                          e.currentTarget.style.borderColor = '#C2D4E2';
                                         }}
                                         title="Abrir detalle completo de la iniciativa"
                                       >
                                         <Eye size={14} />
                                       </button>
                                     </td>
-                                    <td style={{ padding: '9px 10px', fontWeight: 700, color: '#3b82f6', whiteSpace: 'nowrap' }}>
+                                    <td style={{ padding: '9px 10px', fontWeight: 700, color: '#FC6246', whiteSpace: 'nowrap' }}>
                                       {idStr}
                                     </td>
-                                    <td style={{ padding: '9px 10px', fontWeight: 600, color: '#1e293b', minWidth: 240, lineHeight: 1.4, wordBreak: 'break-word' }}>
+                                    <td style={{ padding: '9px 10px', fontWeight: 600, color: '#0B4670', minWidth: 240, lineHeight: 1.4, wordBreak: 'break-word' }}>
                                       {t.titulo}
                                     </td>
-                                    <td style={{ padding: '9px 10px', color: '#475569' }}>
+                                    <td style={{ padding: '9px 10px', color: '#3B5B75' }}>
                                       {t.institucion || '—'}
                                     </td>
-                                    <td style={{ padding: '9px 10px', color: '#475569', fontWeight: 600 }}>
+                                    <td style={{ padding: '9px 10px', color: '#3B5B75', fontWeight: 600 }}>
                                       {t.vp_solicitante || '—'}
                                     </td>
-                                    <td style={{ padding: '9px 10px', color: '#475569' }}>
+                                    <td style={{ padding: '9px 10px', color: '#3B5B75' }}>
                                       {t.it_bp || '—'}
                                     </td>
-                                    <td style={{ padding: '9px 10px', color: '#475569' }}>
+                                    <td style={{ padding: '9px 10px', color: '#3B5B75' }}>
                                       {t.usuario_negocio || '—'}
                                     </td>
-                                    <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: 600, color: '#0f172a', whiteSpace: 'nowrap' }}>
+                                    <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: 600, color: '#0B4670', whiteSpace: 'nowrap' }}>
                                       {t.costo_soles != null ? `S/ ${Math.round(t.costo_soles).toLocaleString('es-PE')}` : '—'}
                                     </td>
-                                    <td style={{ padding: '9px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
+                                    <td style={{ padding: '9px 10px', color: '#7893A8', whiteSpace: 'nowrap' }}>
                                       {isPlan ? fmtDatePopup(t.fecha_inicio_planificada) : fmtDatePopup(t.fecha_entrega_requerida)}
                                     </td>
-                                    <td style={{ padding: '9px 10px', color: '#64748b', whiteSpace: 'nowrap' }}>
+                                    <td style={{ padding: '9px 10px', color: '#7893A8', whiteSpace: 'nowrap' }}>
                                       {isPlan ? fmtDatePopup(t.fecha_fin_planificada) : fmtDatePopup(t.fecha_registro)}
                                     </td>
                                   </tr>
@@ -16569,15 +16569,15 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
             <div
               style={{
                 padding: '14px 24px',
-                borderTop: '1px solid #f1f5f9',
+                borderTop: '1px solid #F3F7FA',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                backgroundColor: '#f8fafc',
+                backgroundColor: '#F3F7FA',
                 flexShrink: 0,
               }}
             >
-              <span style={{ fontSize: 11.5, color: '#64748b' }}>
+              <span style={{ fontSize: 11.5, color: '#7893A8' }}>
                 Haz clic en los encabezados de columna para ordenar ascendente/descendente.
               </span>
               <button
@@ -16586,7 +16586,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                   setPopupDrilldown(null);
                 }}
                 style={{
-                  backgroundColor: '#3b82f6',
+                  backgroundColor: '#07698E',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: 8,
@@ -16597,8 +16597,8 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                   boxShadow: '0 2px 4px rgba(59, 130, 246, 0.2)',
                   transition: 'background-color 0.15s',
                 }}
-                onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#2563eb')}
-                onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#3b82f6')}
+                onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#07698E')}
+                onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#07698E')}
               >
                 Cerrar
               </button>

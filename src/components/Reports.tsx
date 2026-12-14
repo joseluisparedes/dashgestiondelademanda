@@ -5925,24 +5925,22 @@ function exportReportToHTML(
   <title>${escapeHtml(reportTitle)} - ${escapeHtml(vpFiltrosTexto)}</title>
   <style>
     :root {
-      --primary: #07698E;
+      --primary: #FC6246;
       --primary-dark: #0B4670;
       --bg: #F3F7FA;
       --border: #DCE6EE;
       --border-dark: #C2D4E2;
       --text: #0B4670;
       --text-muted: #7893A8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --orange: #EB5F46;
-      --navy: #0D436C;
-      --blue-mid: #007FB1;
+      --orange: #FC6246;
+      --navy: #0B4670;
+      --blue-mid: #07698E;
       --teal: #00B8B2;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f7f8fc;
+      background: #F3F7FA;
       color: var(--text);
       line-height: 1.5;
       padding: 0;
@@ -5950,19 +5948,19 @@ function exportReportToHTML(
     .sticky-header {
       position: sticky; top: 0; z-index: 100;
       background: linear-gradient(135deg, var(--orange) 0%, var(--navy) 100%);
-      box-shadow: 0 4px 20px rgba(13,67,108,.25);
+      box-shadow: 0 4px 20px rgba(11,70,112,.22);
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 36px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; }
     .h-divider { height: 4px; background: linear-gradient(90deg, var(--orange) 0%, var(--blue-mid) 50%, var(--teal) 100%); }
     .page-footer {
       margin-top: 36px; padding: 18px 24px; background: #fff;
-      border: 1px solid #D7D9E8; border-radius: 12px;
+      border: 1px solid #DCE6EE; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; flex-wrap: wrap; box-shadow: 0 2px 16px rgba(13,67,108,.10);
+      gap: 16px; flex-wrap: wrap; box-shadow: 0 2px 16px rgba(11,70,112,.08);
     }
     .footer-text { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
     .footer-mail { font-size: 11px; font-weight: 700; color: var(--navy); }
-    .main-content { padding: 12px 24px 32px; width: 100%; max-width: 1400px; margin: 0 auto; }
+    .main-content { padding: 16px 28px 36px; width: 100%; max-width: 100%; margin: 0 auto; }
     .group-section-header {
       background: #f0fdfa;
       cursor: pointer;
@@ -6580,14 +6578,16 @@ function exportReportToHTML(
       min-width: 100%;
       cursor: grab;
       user-select: auto;
+      border-radius: 8px;
     }
     .timeline-body.is-dragging {
       cursor: grabbing;
       user-select: none;
     }
     .timeline-table {
+      --gantt-width: 1050px;
       width: 100%;
-      min-width: 1380px;
+      min-width: calc(635px + var(--gantt-width));
       border-collapse: collapse;
       font-size: 11px;
     }
@@ -6605,14 +6605,36 @@ function exportReportToHTML(
       border-bottom: 1px solid #F3F7FA;
       vertical-align: middle;
     }
+    .timeline-table th.col-sticky-id,
+    .timeline-table td.col-sticky-id {
+      position: sticky;
+      left: 0;
+      z-index: 25;
+      background: #ffffff;
+    }
+    .timeline-table th.col-sticky-id { background: #F3F7FA; z-index: 30; }
+    .timeline-table th.col-sticky-title,
+    .timeline-table td.col-sticky-title {
+      position: sticky;
+      left: 55px;
+      z-index: 25;
+      background: #ffffff;
+      box-shadow: 3px 0 6px -3px rgba(11, 70, 112, 0.12);
+    }
+    .timeline-table th.col-sticky-title { background: #F3F7FA; z-index: 30; }
     .timeline-table tr:hover td {
+      background: #F3F7FA;
+    }
+    .timeline-table tr:hover td.col-sticky-id,
+    .timeline-table tr:hover td.col-sticky-title {
       background: #F3F7FA;
     }
     .gantt-cell {
       position: relative;
       height: 36px;
-      min-width: 850px;
-      background: #fafafa;
+      min-width: var(--gantt-width);
+      width: var(--gantt-width);
+      background: #F3F7FA;
       overflow: visible;
     }
     .gantt-bar {
@@ -7058,7 +7080,7 @@ function exportReportToHTML(
     <div class="section-header">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span>📊 PIPELINE ESTADÍSTICO DE INICIATIVAS</span>
-        <span style="font-size: 10.5px; font-weight: 700; color: #07698E; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+        <span style="font-size: 10.5px; font-weight: 700; color: #FC6246; background: #FFF1EE; padding: 2px 8px; border-radius: 12px;">
           ${dataFiltered.length} iniciativas
         </span>
       </div>
@@ -7073,7 +7095,7 @@ function exportReportToHTML(
       <div class="timeline-header">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span>Cronograma de Iniciativas (Timeline Gantt)</span>
-          <span id="timeline-count-badge" style="font-size: 11px; font-weight: 700; color: #07698E; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+          <span id="timeline-count-badge" style="font-size: 11px; font-weight: 700; color: #FC6246; background: #FFF1EE; padding: 2px 8px; border-radius: 12px;">
             ${dataFiltered.length} iniciativas
           </span>
           <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: #3B5B75; background: #F3F7FA; padding: 2px 8px; border-radius: 12px; border: 1px solid #C2D4E2;">✋ Clic y arrastra para moverte</span>
@@ -7105,7 +7127,7 @@ function exportReportToHTML(
 
       <div class="filter-banner" id="active-filter-banner" style="display: none;">
         <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: #07698E; color: white;">Filtro Activo</span>
+          <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: #FC6246; color: white;">Filtro Activo</span>
           <span style="font-size: 12px; font-weight: 700; color: #0B4670;" id="filter-banner-text"></span>
         </div>
         <button style="background: white; border: 1px solid #C2D4E2; color: #3B5B75; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Ver todas las fases</button>
@@ -7115,12 +7137,12 @@ function exportReportToHTML(
         <table class="timeline-table">
           <thead>
             <tr>
-              <th style="width: 55px;">ID</th>
-              <th style="width: 280px;">Iniciativa</th>
-              <th style="width: 140px;">Fase / Etapa</th>
-              <th style="width: 80px;">Inicio</th>
-              <th style="width: 80px;">Fin</th>
-              <th id="gantt-header-th" style="padding: 0; min-width: 850px; position: relative; height: 74px; overflow: visible;">
+              <th class="col-sticky-id" style="width: 55px; min-width: 55px;">ID</th>
+              <th class="col-sticky-title" style="width: 280px; min-width: 280px;">Iniciativa</th>
+              <th style="width: 140px; min-width: 140px;">Fase / Etapa</th>
+              <th style="width: 80px; min-width: 80px;">Inicio</th>
+              <th style="width: 80px; min-width: 80px;">Fin</th>
+              <th id="gantt-header-th" style="padding: 0; min-width: var(--gantt-width); width: var(--gantt-width); position: relative; height: 74px; overflow: visible;">
                 <div id="gantt-month-headers" style="position: relative; width: 100%; height: 74px;"></div>
               </th>
             </tr>
@@ -7159,8 +7181,8 @@ function exportReportToHTML(
   <footer class="page-footer">
     <div style="display:flex;align-items:center;gap:12px;">
       <svg aria-hidden="true" fill="none" height="20" viewbox="0 0 22 28" width="16">
-        <path d="M11 0 C11 0 0 6 0 16 C0 22.6 4.8 27.4 11 28 C11 28 11 15.5 20.5 9 C20.5 9 17.5 0 11 0Z" fill="#EB5F46"></path>
-        <path d="M11 28 C11 28 11 15 3.5 10" opacity="0.5" stroke="#EB5F46" stroke-linecap="round" stroke-width="1.4"></path>
+        <path d="M11 0 C11 0 0 6 0 16 C0 22.6 4.8 27.4 11 28 C11 28 11 15.5 20.5 9 C20.5 9 17.5 0 11 0Z" fill="#FC6246"></path>
+        <path d="M11 28 C11 28 11 15 3.5 10" opacity="0.5" stroke="#FC6246" stroke-linecap="round" stroke-width="1.4"></path>
       </svg>
       <div class="footer-text">Para consultas o escalar algún pendiente, contacte al equipo de Business Partner.<br/><strong>Dirección de Proyectos VP TTD</strong></div>
     </div>
@@ -9362,6 +9384,11 @@ function exportReportToHTML(
         });
 
         const currentYear = now.getFullYear();
+        const ganttMinWidthPx = Math.max(1050, months.length * 88);
+        const tlTable = document.querySelector('.timeline-table');
+        if (tlTable) {
+          tlTable.style.setProperty('--gantt-width', ganttMinWidthPx + 'px');
+        }
 
         monthHeaderContainer.innerHTML = \`
           <div style="position: relative; width: 100%; height: 74px; display: flex; flex-direction: column; overflow: hidden;">
@@ -9510,25 +9537,25 @@ function exportReportToHTML(
 
         return \`
           <tr>
-            <td style="font-weight: 800; color: #3B5B75; text-align: center;">
+            <td class="col-sticky-id" style="font-weight: 800; color: #3B5B75; text-align: center;">
               <span class="id-link" onclick="if(window._tlHasMoved) return; openDetailModal('\${i.id}')" title="Clic para ver detalle completo">
                 #\${i.id}
               </span>
             </td>
-            <td>
+            <td class="col-sticky-title">
               <div style="font-weight: 700; color: #0B4670; max-width: 280px; word-break: break-word; cursor: pointer;" onclick="if(window._tlHasMoved) return; openDetailModal('\${i.id}')" title="Clic para ver detalle completo">
                 \${i.titulo || 'Sin Título'}
               </div>
               \${isElim ? \`
                 <div style="margin-top: 2px;">
-                  <span style="font-size: 9.5px; font-weight: 700; color: #991b1b; background: #FFEAE6; border: 1px solid #fca5a5; padding: 1px 5px; border-radius: 4px;">
+                  <span style="font-size: 9.5px; font-weight: 700; color: #C93B22; background: #FFF1EE; border: 1px solid #FC624666; padding: 1px 5px; border-radius: 4px;">
                     ✕ Eliminada: \${fmtDate(i.fecha_eliminacion)}
                   </span>
                 </div>
               \` : ''}
             </td>
             <td>
-              <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #F3F7FA; color: #334155;">
+              <span style="display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 700; background: #FFF1EE; color: #C93B22; border: 1px solid #FC624644;">
                 \${getEtapaLabel(i.etapa_actual)}
               </span>
             </td>

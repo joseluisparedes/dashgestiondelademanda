@@ -126,7 +126,7 @@ function buildHtmlShell(opts: {
       padding: 14px 28px; gap: 16px; flex-wrap: wrap;
     }
     .h-divider { height: 4px; background: linear-gradient(90deg, var(--orange) 0%, var(--blue-mid) 50%, var(--teal) 100%); }
-    .main-content { padding: 20px 24px 36px; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .main-content { padding: 20px 32px 36px; width: 100%; max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     .card {
       background: #ffffff;
       border: 1px solid #DCE6EE;

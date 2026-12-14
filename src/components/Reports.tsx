@@ -3787,13 +3787,12 @@ function TimelineIniciativasVP({
   const [filterAM, setFilterAM] = useState<string[]>([]);
   const [tipoIniciativaFilter, setTipoIniciativaFilter] = useState<string>('ALL');
   const [spoFilter, setSpoFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
-  const [periodFilter, setPeriodFilter] = useState<'all' | 'focused' | 'current_year' | 'next_year'>('all');
+  const [budgetFilter, setBudgetFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
   const [onlyWithDates, setOnlyWithDates] = useState<boolean>(false);
-  const [sortOrder, setSortOrder] = useState<'recent' | 'oldest' | 'id' | 'title'>('recent');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [collapsedSubgroups, setCollapsedSubgroups] = useState<Record<string, boolean>>({});
   const [displayLimits, setDisplayLimits] = useState<Record<string, number>>({});
-  const [showAllRows, setShowAllRows] = useState<boolean>(false);
+  const showAllRows = false;
 
   // Tooltip flotante
   const [tooltipData, setTooltipData] = useState<{
@@ -3984,6 +3983,13 @@ function TimelineIniciativasVP({
         if (spoFilter === 'SI' && !isSpo) return false;
         if (spoFilter === 'NO' && isSpo) return false;
       }
+      if (budgetFilter !== 'ALL') {
+        const hasBudget =
+          (row.iniciativa.costo_soles != null && row.iniciativa.costo_soles > 0) ||
+          (row.iniciativa.costo_usd != null && row.iniciativa.costo_usd > 0);
+        if (budgetFilter === 'SI' && !hasBudget) return false;
+        if (budgetFilter === 'NO' && hasBudget) return false;
+      }
       if (onlyWithDates && !row.hasDates) return false;
 
       if (searchTerm.trim()) {
@@ -3997,34 +4003,19 @@ function TimelineIniciativasVP({
 
       return true;
     });
-  }, [allRows, effectivePhases, selectedVP, filterAM, tipoIniciativaFilter, spoFilter, onlyWithDates, searchTerm]);
+  }, [allRows, effectivePhases, selectedVP, filterAM, tipoIniciativaFilter, spoFilter, budgetFilter, onlyWithDates, searchTerm]);
 
-  // Ordenar iniciativas
+  // Ordenar iniciativas por fecha más reciente
   const sortedRows = useMemo(() => {
     const list = [...filteredRows];
     list.sort((a, b) => {
-      if (sortOrder === 'recent') {
-        const timeA = a.latestDate ? a.latestDate.getTime() : 0;
-        const timeB = b.latestDate ? b.latestDate.getTime() : 0;
-        if (timeA !== timeB) return timeB - timeA;
-        return b.iniciativa.id - a.iniciativa.id;
-      }
-      if (sortOrder === 'oldest') {
-        const timeA = a.earliestDate ? a.earliestDate.getTime() : Infinity;
-        const timeB = b.earliestDate ? b.earliestDate.getTime() : Infinity;
-        if (timeA !== timeB) return timeA - timeB;
-        return a.iniciativa.id - b.iniciativa.id;
-      }
-      if (sortOrder === 'id') {
-        return a.iniciativa.id - b.iniciativa.id;
-      }
-      if (sortOrder === 'title') {
-        return (a.iniciativa.titulo || '').localeCompare(b.iniciativa.titulo || '', 'es');
-      }
-      return 0;
+      const timeA = a.latestDate ? a.latestDate.getTime() : 0;
+      const timeB = b.latestDate ? b.latestDate.getTime() : 0;
+      if (timeA !== timeB) return timeB - timeA;
+      return b.iniciativa.id - a.iniciativa.id;
     });
     return list;
-  }, [filteredRows, sortOrder]);
+  }, [filteredRows]);
 
   // Agrupación dinámica y fiel por Columna AM (respetando texto exacto del campo y orden por frecuencia)
   const groupedData = useMemo(() => {
@@ -4094,25 +4085,8 @@ function TimelineIniciativasVP({
       });
     });
 
-    let minTs = Math.min(...timestamps);
-    let maxTs = Math.max(...timestamps);
-
-    if (periodFilter === 'focused') {
-      const focusedMin = new Date(today.getFullYear(), today.getMonth() - 5, 1).getTime();
-      const focusedMax = new Date(today.getFullYear(), today.getMonth() + 6, 0, 23, 59, 59).getTime();
-      minTs = Math.max(minTs, focusedMin);
-      maxTs = Math.min(maxTs, focusedMax);
-      if (minTs >= maxTs) {
-        minTs = focusedMin;
-        maxTs = focusedMax;
-      }
-    } else if (periodFilter === 'current_year') {
-      minTs = new Date(today.getFullYear(), 0, 1).getTime();
-      maxTs = new Date(today.getFullYear(), 11, 31, 23, 59, 59).getTime();
-    } else if (periodFilter === 'next_year') {
-      minTs = new Date(today.getFullYear() + 1, 0, 1).getTime();
-      maxTs = new Date(today.getFullYear() + 1, 11, 31, 23, 59, 59).getTime();
-    }
+    const minTs = Math.min(...timestamps);
+    const maxTs = Math.max(...timestamps);
 
     // Buffer de 10 días para asegurar que la primera barrita tenga espacio a su izquierda para su badge ID
     const padStart = new Date(minTs);
@@ -4127,7 +4101,7 @@ function TimelineIniciativasVP({
     const tPct = Math.min(100, Math.max(0, ((todayMs - minD.getTime()) / dur) * 100));
 
     return { minDate: minD, maxDate: maxD, totalDuration: dur, todayPct: tPct };
-  }, [filteredRows, todayMs, periodFilter, today]);
+  }, [filteredRows, todayMs]);
 
   // Estructura de lunes (hitos semanales) por mes
   interface TimelineMondayTick {
@@ -4561,6 +4535,29 @@ function TimelineIniciativasVP({
             </select>
           </div>
 
+          {/* Selector de Requiere Presupuesto */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Requiere presupuesto:</span>
+            <select
+              value={budgetFilter}
+              onChange={e => setBudgetFilter(e.target.value as 'ALL' | 'SI' | 'NO')}
+              style={{
+                padding: '4px 8px',
+                fontSize: 11,
+                borderRadius: 8,
+                border: budgetFilter !== 'ALL' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                backgroundColor: budgetFilter !== 'ALL' ? '#FFF1EE' : '#ffffff',
+                color: '#0B4670',
+                fontWeight: budgetFilter !== 'ALL' ? 600 : 400,
+                cursor: 'pointer',
+              }}
+            >
+              <option value="ALL">Todos</option>
+              <option value="SI">Sí (con estimación S/ o $)</option>
+              <option value="NO">No (sin estimación)</option>
+            </select>
+          </div>
+
           {/* Selector de VP */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>VP:</span>
@@ -4586,50 +4583,6 @@ function TimelineIniciativasVP({
             </select>
           </div>
 
-          {/* Selector de Orden */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Orden:</span>
-            <select
-              value={sortOrder}
-              onChange={e => setSortOrder(e.target.value as any)}
-              style={{
-                padding: '4px 8px',
-                fontSize: 11,
-                borderRadius: 8,
-                border: '1px solid #C2D4E2',
-                backgroundColor: '#ffffff',
-                color: '#0B4670',
-              }}
-            >
-              <option value="recent">Fecha más reciente</option>
-              <option value="oldest">Fecha más antigua</option>
-              <option value="id">Por ID</option>
-              <option value="title">Por Título</option>
-            </select>
-          </div>
-
-          {/* Selector de Período / Ventana Temporal */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Período:</span>
-            <select
-              value={periodFilter}
-              onChange={e => setPeriodFilter(e.target.value as any)}
-              style={{
-                padding: '4px 8px',
-                fontSize: 11,
-                borderRadius: 8,
-                border: '1px solid #C2D4E2',
-                backgroundColor: '#ffffff',
-                color: '#0B4670',
-              }}
-            >
-              <option value="all">Todo el período</option>
-              <option value="focused">Ventana activa (±6 meses)</option>
-              <option value="current_year">Año {today.getFullYear()}</option>
-              <option value="next_year">Año {today.getFullYear() + 1}</option>
-            </select>
-          </div>
-
           {/* Toggle Solo con fechas */}
           <label
             style={{
@@ -4646,85 +4599,10 @@ function TimelineIniciativasVP({
               type="checkbox"
               checked={onlyWithDates}
               onChange={e => setOnlyWithDates(e.target.checked)}
-              style={{ cursor: 'pointer', accentColor: '#07698E' }}
+              style={{ cursor: 'pointer', accentColor: '#FC6246' }}
             />
             Solo con fechas
           </label>
-
-          {/* Indicador de arrastre con el ratón */}
-          <span
-            style={{
-              fontSize: 10.5,
-              fontWeight: 600,
-              color: '#7893A8',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 4,
-              backgroundColor: '#F3F7FA',
-              border: '1px solid #DCE6EE',
-              padding: '3px 8px',
-              borderRadius: 6,
-              userSelect: 'none',
-            }}
-            title="Haz clic izquierdo y arrastra horizontalmente para moverte entre meses sin necesidad de usar la barra de desplazamiento"
-          >
-            <span>✋</span> Clic y arrastra para moverte
-          </span>
-        </div>
-
-        {/* Acciones de Acordeón y Modo Paginado */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <button
-            type="button"
-            onClick={() => setShowAllRows(v => !v)}
-            style={{
-              padding: '4px 8px',
-              fontSize: 10,
-              fontWeight: 600,
-              borderRadius: 6,
-              border: showAllRows ? '1px solid #FC6246' : '1px solid #C2D4E2',
-              backgroundColor: showAllRows ? '#E6F3F7' : '#ffffff',
-              color: showAllRows ? '#0B4670' : '#3B5B75',
-              cursor: 'pointer',
-            }}
-            title="Alternar entre ver las primeras 40 filas o todas las filas de cada grupo"
-          >
-            {showAllRows ? 'Modo paginado (40/grupo)' : `Ver todas (${filteredRows.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={expandAll}
-            style={{
-              padding: '4px 8px',
-              fontSize: 10,
-              fontWeight: 600,
-              borderRadius: 6,
-              border: '1px solid #C2D4E2',
-              backgroundColor: '#ffffff',
-              color: '#3B5B75',
-              cursor: 'pointer',
-            }}
-            title="Expandir todos los grupos"
-          >
-            Expandir todos
-          </button>
-          <button
-            type="button"
-            onClick={collapseAll}
-            style={{
-              padding: '4px 8px',
-              fontSize: 10,
-              fontWeight: 600,
-              borderRadius: 6,
-              border: '1px solid #C2D4E2',
-              backgroundColor: '#ffffff',
-              color: '#3B5B75',
-              cursor: 'pointer',
-            }}
-            title="Colapsar todos los grupos"
-          >
-            Colapsar todos
-          </button>
         </div>
       </div>
 

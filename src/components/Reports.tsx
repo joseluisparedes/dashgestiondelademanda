@@ -3782,7 +3782,6 @@ function TimelineIniciativasVP({
   onClearPhaseFilter?: () => void;
 }) {
   const [isReady, setIsReady] = useState<boolean>(false);
-  const [selectedVP, setSelectedVP] = useState<string>('TODAS');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [filterAM, setFilterAM] = useState<string[]>([]);
   const [tipoIniciativaFilter, setTipoIniciativaFilter] = useState<string>('ALL');
@@ -3879,16 +3878,6 @@ function TimelineIniciativasVP({
     return hasEmpty ? [...canonical, ...extras, '__EMPTY__'] : [...canonical, ...extras];
   }, [iniciativas]);
 
-  // Opciones de VP para el filtro
-  const vpOptions = useMemo(() => {
-    const set = new Set<string>();
-    iniciativas.forEach(i => {
-      const vp = normalize(i.vp_solicitante);
-      if (vp) set.add(vp);
-    });
-    return Array.from(set).sort((a, b) => optLabel(a).localeCompare(optLabel(b), 'es'));
-  }, [iniciativas]);
-
   // Procesar todas las iniciativas con sus fechas, clasificación AM y segmentos
   const allRows = useMemo<TimelineRowItem[]>(() => {
     return iniciativas.map(i => {
@@ -3963,10 +3952,6 @@ function TimelineIniciativasVP({
         }
       }
 
-      if (selectedVP !== 'TODAS') {
-        const vp = normalize(row.iniciativa.vp_solicitante);
-        if (vp !== selectedVP) return false;
-      }
       if (filterAM.length > 0 && !filterAM.includes(row.grupoAM)) {
         return false;
       }
@@ -4003,7 +3988,7 @@ function TimelineIniciativasVP({
 
       return true;
     });
-  }, [allRows, effectivePhases, selectedVP, filterAM, tipoIniciativaFilter, spoFilter, budgetFilter, onlyWithDates, searchTerm]);
+  }, [allRows, effectivePhases, filterAM, tipoIniciativaFilter, spoFilter, budgetFilter, onlyWithDates, searchTerm]);
 
   // Ordenar iniciativas por fecha más reciente
   const sortedRows = useMemo(() => {
@@ -4555,31 +4540,6 @@ function TimelineIniciativasVP({
               <option value="ALL">Todos</option>
               <option value="SI">Sí (con estimación S/ o $)</option>
               <option value="NO">No (sin estimación)</option>
-            </select>
-          </div>
-
-          {/* Selector de VP */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>VP:</span>
-            <select
-              value={selectedVP}
-              onChange={e => setSelectedVP(e.target.value)}
-              style={{
-                padding: '4px 8px',
-                fontSize: 11,
-                borderRadius: 8,
-                border: '1px solid #C2D4E2',
-                backgroundColor: '#ffffff',
-                color: '#0B4670',
-                maxWidth: 190,
-              }}
-            >
-              <option value="TODAS">Todas las VPs ({iniciativas.length})</option>
-              {vpOptions.map(vp => (
-                <option key={vp} value={vp}>
-                  {optLabel(vp)}
-                </option>
-              ))}
             </select>
           </div>
 
@@ -6990,12 +6950,20 @@ function exportReportToHTML(
               <option value="Otro">Otro</option>
             </select>
           </div>
-          <div style="display: inline-flex; align-items: center; gap: 5px;">
-            <span style="font-size: 11px; font-weight: 600; color: #7893A8;">SPO:</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>SPO:</span>
             <select id="filter-spo" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
               <option value="ALL">Todos</option>
               <option value="SI">Sí</option>
               <option value="NO">No</option>
+            </select>
+          </div>
+          <div style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="font-size: 11px; font-weight: 600; color: #7893A8;">Requiere presupuesto:</span>
+            <select id="filter-budget" class="tl-select-filter" onchange="onTimelineFlagFilterChange()">
+              <option value="ALL">Todos</option>
+              <option value="SI">Sí (con estimación S/ o $)</option>
+              <option value="NO">No (sin estimación)</option>
             </select>
           </div>
           <input type="text" id="filter-search" placeholder="🔍 Buscar ID, título..." style="font-size: 11px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; width: 180px;">
@@ -8581,6 +8549,7 @@ function exportReportToHTML(
     let amSearchQuery = '';
     let selectedTipoIniciativaFilter = 'ALL';
     let selectedSpoFilter = 'ALL';
+    let selectedBudgetFilter = 'ALL';
 
     function populateTipoIniciativaSelect() {
       const selEl = document.getElementById('filter-tipo-iniciativa');
@@ -8610,10 +8579,13 @@ function exportReportToHTML(
     function onTimelineFlagFilterChange() {
       const tipoEl = document.getElementById('filter-tipo-iniciativa');
       const spoEl = document.getElementById('filter-spo');
+      const budgetEl = document.getElementById('filter-budget');
       selectedTipoIniciativaFilter = tipoEl ? tipoEl.value : 'ALL';
       selectedSpoFilter = spoEl ? spoEl.value : 'ALL';
+      selectedBudgetFilter = budgetEl ? budgetEl.value : 'ALL';
       if (tipoEl) tipoEl.classList.toggle('active', selectedTipoIniciativaFilter !== 'ALL');
       if (spoEl) spoEl.classList.toggle('active', selectedSpoFilter !== 'ALL');
+      if (budgetEl) budgetEl.classList.toggle('active', selectedBudgetFilter !== 'ALL');
       renderTimeline();
     }
 
@@ -9064,10 +9036,13 @@ function exportReportToHTML(
       amDropdownOpen = false;
       selectedTipoIniciativaFilter = 'ALL';
       selectedSpoFilter = 'ALL';
+      selectedBudgetFilter = 'ALL';
       const tipoEl = document.getElementById('filter-tipo-iniciativa');
       if (tipoEl) { tipoEl.value = 'ALL'; tipoEl.classList.remove('active'); }
       const spoEl = document.getElementById('filter-spo');
       if (spoEl) { spoEl.value = 'ALL'; spoEl.classList.remove('active'); }
+      const budgetEl = document.getElementById('filter-budget');
+      if (budgetEl) { budgetEl.value = 'ALL'; budgetEl.classList.remove('active'); }
 
       // Re-seleccionar todos los checkboxes
       document.querySelectorAll('.ms-dropdown input[type="checkbox"]').forEach(i => { i.checked = true; });
@@ -9106,6 +9081,13 @@ function exportReportToHTML(
         });
       }
 
+      if (selectedBudgetFilter !== 'ALL') {
+        filtered = filtered.filter(i => {
+          const hasBudget = (i.costo_soles != null && i.costo_soles > 0) || (i.costo_usd != null && i.costo_usd > 0);
+          return selectedBudgetFilter === 'SI' ? hasBudget : !hasBudget;
+        });
+      }
+
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         filtered = filtered.filter(i =>
@@ -9122,7 +9104,7 @@ function exportReportToHTML(
       countBadge.innerText = \`\${filtered.length} iniciativa\${filtered.length === 1 ? '' : 's'}\`;
 
       const activePhases = getActivePhases();
-      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedTipoIniciativaFilter !== 'ALL' || selectedSpoFilter !== 'ALL') {
+      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedTipoIniciativaFilter !== 'ALL' || selectedSpoFilter !== 'ALL' || selectedBudgetFilter !== 'ALL') {
         banner.style.display = 'flex';
         clearBtn.style.display = 'inline-block';
         let txt = '';
@@ -9146,6 +9128,9 @@ function exportReportToHTML(
         }
         if (selectedSpoFilter !== 'ALL') {
           txt += (txt ? ' • ' : '') + \`SPO: \${selectedSpoFilter === 'SI' ? 'Sí' : 'No'}\`;
+        }
+        if (selectedBudgetFilter !== 'ALL') {
+          txt += (txt ? ' • ' : '') + \`Requiere presupuesto: \${selectedBudgetFilter === 'SI' ? 'Sí' : 'No'}\`;
         }
         if (searchQuery.trim()) txt += (txt ? ' • ' : '') + \`Búsqueda: "\${searchQuery}"\`;
         bannerText.innerText = \`Mostrando \${filtered.length} iniciativas: \${txt}\`;

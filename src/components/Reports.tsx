@@ -5523,7 +5523,6 @@ function TimelineIniciativasVP({
               <span style={{ color: grp.headerText, fontWeight: 600 }}>{grp.title}</span>: <strong>{grp.rows.length}</strong>
             </span>
           ))}
-          {selectedVP !== 'TODAS' && ` (filtradas por VP: ${optLabel(selectedVP)})`}
         </div>
 
         <div style={{ fontSize: 10, color: '#7893A8' }}>

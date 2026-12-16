@@ -84,6 +84,7 @@ export const INITIAL_FILTERS: FilterState = {
   complejidades:    [],
   it_bps:           [],
   vp_solicitantes:  [],
+  direcciones_solicitantes: [],
   lideres_dominio:  [],
   tipos_recurso:    [],
   prioridades_brm:  [],

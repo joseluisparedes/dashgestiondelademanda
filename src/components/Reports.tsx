@@ -117,6 +117,7 @@ interface MacroFilters {
   proyecto_spo: string[];
   it_bps: string[];
   vp_solicitantes: string[];
+  direcciones_solicitantes: string[];
   etapas: string[];
   lideres_dominio: string[];
 }
@@ -3787,6 +3788,7 @@ function TimelineIniciativasVP({
   const [tipoIniciativaFilter, setTipoIniciativaFilter] = useState<string>('ALL');
   const [spoFilter, setSpoFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
   const [budgetFilter, setBudgetFilter] = useState<'ALL' | 'SI' | 'NO'>('ALL');
+  const [direccionFilter, setDireccionFilter] = useState<string>('ALL');
   const [onlyWithDates, setOnlyWithDates] = useState<boolean>(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [collapsedSubgroups, setCollapsedSubgroups] = useState<Record<string, boolean>>({});
@@ -3876,6 +3878,19 @@ function TimelineIniciativasVP({
     });
     extras.sort((a, b) => a.localeCompare(b, 'es'));
     return hasEmpty ? [...canonical, ...extras, '__EMPTY__'] : [...canonical, ...extras];
+  }, [iniciativas]);
+
+  // Opciones de Dirección del área solicitante (Col AB) para el filtro
+  const direccionOptions = useMemo(() => {
+    const set = new Set<string>();
+    let hasEmpty = false;
+    iniciativas.forEach(i => {
+      const val = String(i.direccion_solicitante || '').trim();
+      if (!val) hasEmpty = true;
+      else set.add(val);
+    });
+    const sorted = Array.from(set).sort((a, b) => a.localeCompare(b, 'es'));
+    return hasEmpty ? [...sorted, '__EMPTY__'] : sorted;
   }, [iniciativas]);
 
   // Procesar todas las iniciativas con sus fechas, clasificación AM y segmentos
@@ -3975,6 +3990,14 @@ function TimelineIniciativasVP({
         if (budgetFilter === 'SI' && !hasBudget) return false;
         if (budgetFilter === 'NO' && hasBudget) return false;
       }
+      if (direccionFilter !== 'ALL') {
+        const dirVal = String(row.iniciativa.direccion_solicitante || '').trim();
+        if (direccionFilter === '__EMPTY__') {
+          if (dirVal !== '') return false;
+        } else if (dirVal.toLowerCase() !== direccionFilter.toLowerCase()) {
+          return false;
+        }
+      }
       if (onlyWithDates && !row.hasDates) return false;
 
       if (searchTerm.trim()) {
@@ -3982,13 +4005,14 @@ function TimelineIniciativasVP({
         const idMatch = String(row.iniciativa.id).includes(term);
         const titleMatch = (row.iniciativa.titulo || '').toLowerCase().includes(term);
         const vpMatch = (row.iniciativa.vp_solicitante || '').toLowerCase().includes(term);
+        const dirMatch = (row.iniciativa.direccion_solicitante || '').toLowerCase().includes(term);
         const liderMatch = (row.iniciativa.lider_dominio || '').toLowerCase().includes(term);
-        if (!idMatch && !titleMatch && !vpMatch && !liderMatch) return false;
+        if (!idMatch && !titleMatch && !vpMatch && !dirMatch && !liderMatch) return false;
       }
 
       return true;
     });
-  }, [allRows, effectivePhases, filterAM, tipoIniciativaFilter, spoFilter, budgetFilter, onlyWithDates, searchTerm]);
+  }, [allRows, effectivePhases, filterAM, tipoIniciativaFilter, spoFilter, budgetFilter, direccionFilter, onlyWithDates, searchTerm]);
 
   // Ordenar iniciativas por fecha más reciente
   const sortedRows = useMemo(() => {
@@ -4540,6 +4564,33 @@ function TimelineIniciativasVP({
               <option value="ALL">Todos</option>
               <option value="SI">Sí (con estimación S/ o $)</option>
               <option value="NO">No (sin estimación)</option>
+            </select>
+          </div>
+
+          {/* Selector de Dirección del área solicitante */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#7893A8' }}>Dirección solicitante:</span>
+            <select
+              value={direccionFilter}
+              onChange={e => setDireccionFilter(e.target.value)}
+              style={{
+                padding: '4px 8px',
+                fontSize: 11,
+                borderRadius: 8,
+                border: direccionFilter !== 'ALL' ? '1px solid #FC6246' : '1px solid #C2D4E2',
+                backgroundColor: direccionFilter !== 'ALL' ? '#FFF1EE' : '#ffffff',
+                color: '#0B4670',
+                fontWeight: direccionFilter !== 'ALL' ? 600 : 400,
+                maxWidth: 210,
+                cursor: 'pointer',
+              }}
+            >
+              <option value="ALL">Todas</option>
+              {direccionOptions.map(opt => (
+                <option key={opt} value={opt}>
+                  {opt === '__EMPTY__' ? '(Sin asignar)' : opt}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -6820,6 +6871,15 @@ function exportReportToHTML(
         </div>
         <div class="ms-dropdown" id="ms-drop-vp"></div>
       </div>
+      <!-- Dirección del Área Solicitante (Col AB) -->
+      <div class="filter-box" id="fbox-direccion">
+        <div class="filter-box-label">Dirección Solicitante</div>
+        <div class="ms-btn" onclick="toggleMsDropdown('direccion')">
+          <span class="ms-btn-text" id="ms-text-direccion">Todas</span>
+          <span style="font-size: 9px; color: #7893A8;">▼</span>
+        </div>
+        <div class="ms-dropdown" id="ms-drop-direccion"></div>
+      </div>
       <!-- Institución -->
       <div class="filter-box" id="fbox-institucion">
         <div class="filter-box-label">Institución</div>
@@ -7099,6 +7159,7 @@ function exportReportToHTML(
 
     // Filtros superiores multiselector (Conjuntos de valores seleccionados)
     let selectedVPs = new Set();
+    let selectedDirecciones = new Set();
     let selectedInstituciones = new Set();
     let selectedITBPs = new Set();
     let selectedEstados = new Set();
@@ -8180,6 +8241,7 @@ function exportReportToHTML(
     // Poblar las opciones de los multiselectores
     function initFilterOptions() {
       const vps = new Set(Array.isArray(ALL_VPS) && ALL_VPS.length > 0 ? ALL_VPS : []);
+      const direcciones = new Set();
       const insts = new Set();
       const bps = new Set();
       const estados = new Set();
@@ -8187,6 +8249,7 @@ function exportReportToHTML(
 
       RAW_DATA.forEach(i => {
         vps.add((i.vp_solicitante || '').trim());
+        direcciones.add((i.direccion_solicitante || '').trim());
         insts.add((i.institucion || '').trim());
         bps.add((i.it_bp || i.it_business_partner || '').trim());
         estados.add((i.etapa_actual || '').trim());
@@ -8224,6 +8287,7 @@ function exportReportToHTML(
       };
 
       buildDropdown('vp', vps);
+      buildDropdown('direccion', direcciones);
       buildDropdown('institucion', insts);
       buildDropdown('itbp', bps);
       buildDropdown('estado', estados, true);
@@ -8231,6 +8295,7 @@ function exportReportToHTML(
 
       // Iniciar todos como seleccionados
       selectedVPs = new Set(vps);
+      selectedDirecciones = new Set(direcciones);
       selectedInstituciones = new Set(insts);
       selectedITBPs = new Set(bps);
       selectedEstados = new Set(estados);
@@ -8253,6 +8318,7 @@ function exportReportToHTML(
       const checkedVals = new Set(Array.from(drop.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.value));
 
       if (key === 'vp') selectedVPs = checkedVals;
+      else if (key === 'direccion') selectedDirecciones = checkedVals;
       else if (key === 'institucion') selectedInstituciones = checkedVals;
       else if (key === 'itbp') selectedITBPs = checkedVals;
       else if (key === 'estado') selectedEstados = checkedVals;
@@ -8288,6 +8354,7 @@ function exportReportToHTML(
       };
 
       setLabel('vp', selectedVPs, countTotal('vp'));
+      setLabel('direccion', selectedDirecciones, countTotal('direccion'));
       setLabel('institucion', selectedInstituciones, countTotal('institucion'));
       setLabel('itbp', selectedITBPs, countTotal('itbp'));
       setLabel('estado', selectedEstados, countTotal('estado'), true);
@@ -8514,6 +8581,9 @@ function exportReportToHTML(
         const vp = (i.vp_solicitante || '').trim();
         if (selectedVPs.size > 0 && !selectedVPs.has(vp)) return false;
 
+        const dir = (i.direccion_solicitante || '').trim();
+        if (selectedDirecciones.size > 0 && !selectedDirecciones.has(dir)) return false;
+
         const inst = (i.institucion || '').trim();
         if (selectedInstituciones.size > 0 && !selectedInstituciones.has(inst)) return false;
 
@@ -8736,6 +8806,9 @@ function exportReportToHTML(
       return RAW_DATA.filter(i => {
         const vp = (i.vp_solicitante || '').trim();
         if (selectedVPs.size > 0 && !selectedVPs.has(vp)) return false;
+
+        const dir = (i.direccion_solicitante || '').trim();
+        if (selectedDirecciones.size > 0 && !selectedDirecciones.has(dir)) return false;
 
         const inst = (i.institucion || '').trim();
         if (selectedInstituciones.size > 0 && !selectedInstituciones.has(inst)) return false;
@@ -12801,6 +12874,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   const [macroSPO,           setMacroSPO]           = useState<string[]>([]);
   const [macroITBPs,         setMacroITBPs]         = useState<string[]>([]);
   const [macroVPs,           setMacroVPs]           = useState<string[]>([]);
+  const [macroDirecciones,   setMacroDirecciones]   = useState<string[]>([]);
   const [macroEtapas,        setMacroEtapas]        = useState<string[]>([]);
   const [macroLideres,       setMacroLideres]       = useState<string[]>([]);
   const [macroMotivos,       setMacroMotivos]       = useState<string[]>([]);
@@ -13387,13 +13461,14 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   // ---- Helper para evaluar correspondencia de filtros macro excluyendo un campo específico ----
   const matchesMacroExcept = (
     i: Iniciativa,
-    excludeField?: 'institucion' | 'it_bp' | 'vp' | 'etapa' | 'lider' | 'motivo' | 'spo',
+    excludeField?: 'institucion' | 'it_bp' | 'vp' | 'direccion' | 'etapa' | 'lider' | 'motivo' | 'spo',
     refDate: Date = new Date()
   ) => {
     if (excludeField !== 'institucion' && macroInstituciones.length && !macroInstituciones.includes(normalize(i.institucion))) return false;
     if (excludeField !== 'spo' && macroSPO.length && !macroSPO.includes(normalize(i.proyecto_spo))) return false;
     if (excludeField !== 'it_bp' && macroITBPs.length && !macroITBPs.includes(normalize(i.it_bp))) return false;
     if (excludeField !== 'vp' && macroVPs.length && !macroVPs.includes(normalize(i.vp_solicitante))) return false;
+    if (excludeField !== 'direccion' && macroDirecciones.length && !macroDirecciones.includes(normalize(i.direccion_solicitante))) return false;
     if (excludeField !== 'etapa' && macroEtapas.length && !macroEtapas.includes(i.etapa_actual)) return false;
     if (excludeField !== 'lider' && macroLideres.length && !macroLideres.includes(normalize(i.lider_dominio))) return false;
     if (excludeField !== 'motivo' && macroMotivos.length) {
@@ -13415,7 +13490,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   // ---- Opciones FACETADAS (solo muestran valores con iniciativas según los demás filtros) ----
   const opts = useMemo(() => {
     const ref = new Date();
-    const from = (field: 'institucion' | 'it_bp' | 'vp' | 'etapa' | 'lider' | 'motivo' | 'spo') =>
+    const from = (field: 'institucion' | 'it_bp' | 'vp' | 'direccion' | 'etapa' | 'lider' | 'motivo' | 'spo') =>
       iniciativas.filter(i => matchesMacroExcept(i, field, ref));
 
     const fromMotivo = from('motivo');
@@ -13436,6 +13511,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       instituciones: buildMacroOptions(from('institucion'), i => i.institucion),
       itBPs:         buildMacroOptions(from('it_bp'), i => i.it_bp),
       vps:           buildMacroOptions(from('vp'), i => i.vp_solicitante),
+      direcciones:   buildMacroOptions(from('direccion'), i => i.direccion_solicitante),
       etapas:        Array.from(new Set(from('etapa').map(i => i.etapa_actual).filter(Boolean))),
       lideres:       buildMacroOptions(from('lider'), i => i.lider_dominio),
       motivos:       motivosFacetados,
@@ -13446,6 +13522,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     macroSPO,
     macroITBPs,
     macroVPs,
+    macroDirecciones,
     macroEtapas,
     macroLideres,
     macroMotivos,
@@ -13483,6 +13560,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       if (macroSPO.length           && !macroSPO.includes(normalize(i.proyecto_spo)))          return false;
       if (macroITBPs.length         && !macroITBPs.includes(normalize(i.it_bp)))               return false;
       if (macroVPs.length           && !macroVPs.includes(normalize(i.vp_solicitante)))         return false;
+      if (macroDirecciones.length   && !macroDirecciones.includes(normalize(i.direccion_solicitante))) return false;
       if (macroEtapas.length        && !macroEtapas.includes(i.etapa_actual))                  return false;
       if (macroLideres.length       && !macroLideres.includes(normalize(i.lider_dominio)))      return false;
       if (macroMotivos.length) {
@@ -13500,7 +13578,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       if (!matchesDateFilters(i)) return false;
       return true;
     });
-  }, [iniciativas, selectedReport, macroInstituciones, macroSPO, macroITBPs, macroVPs, macroEtapas, macroLideres, macroMotivos, dateFilters]);
+  }, [iniciativas, selectedReport, macroInstituciones, macroSPO, macroITBPs, macroVPs, macroDirecciones, macroEtapas, macroLideres, macroMotivos, dateFilters]);
 
   // Data filtrada por todos los criterios EXCEPTO etapa (para que el Pipeline Estadístico siempre muestre los totales reales de cada fase)
   const filteredSinEtapas = useMemo(() => {
@@ -13513,6 +13591,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       if (macroSPO.length           && !macroSPO.includes(normalize(i.proyecto_spo)))          return false;
       if (macroITBPs.length         && !macroITBPs.includes(normalize(i.it_bp)))               return false;
       if (macroVPs.length           && !macroVPs.includes(normalize(i.vp_solicitante)))         return false;
+      if (macroDirecciones.length   && !macroDirecciones.includes(normalize(i.direccion_solicitante))) return false;
       if (macroLideres.length       && !macroLideres.includes(normalize(i.lider_dominio)))      return false;
       if (macroMotivos.length) {
         const resEst = checkFueraFechaEstimacion(i, ref);
@@ -13529,7 +13608,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       if (!matchesDateFilters(i)) return false;
       return true;
     });
-  }, [iniciativas, selectedReport, macroInstituciones, macroSPO, macroITBPs, macroVPs, macroLideres, macroMotivos, dateFilters]);
+  }, [iniciativas, selectedReport, macroInstituciones, macroSPO, macroITBPs, macroVPs, macroDirecciones, macroLideres, macroMotivos, dateFilters]);
 
   // ---- Métricas para las tarjetas del catálogo ----
   const fueraFechaMetrics = useMemo(() => {
@@ -13819,6 +13898,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     proyecto_spo:    macroSPO,
     it_bps:          macroITBPs,
     vp_solicitantes: macroVPs,
+    direcciones_solicitantes: macroDirecciones,
     etapas:          macroEtapas,
     lideres_dominio: macroLideres,
   };
@@ -13826,7 +13906,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
   const activeDateFiltersCount = dateFilters.filter(df => df.desde || df.hasta).length;
   const totalActive =
     macroInstituciones.length + macroSPO.length +
-    macroITBPs.length + macroVPs.length +
+    macroITBPs.length + macroVPs.length + macroDirecciones.length +
     macroEtapas.length + macroLideres.length +
     macroMotivos.length +
     ((selectedReport === 'vp' || selectedReport === 'ejecutivo_vp') ? activeDateFiltersCount : 0);
@@ -13836,6 +13916,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     setMacroSPO([]);
     setMacroITBPs([]);
     setMacroVPs([]);
+    setMacroDirecciones([]);
     setMacroEtapas([]);
     setMacroLideres([]);
     setMacroMotivos([]);
@@ -13849,11 +13930,12 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
       if (macroSPO.length           && !macroSPO.includes(normalize(i.proyecto_spo)))          return false;
       if (macroITBPs.length         && !macroITBPs.includes(normalize(i.it_bp)))               return false;
       if (macroVPs.length           && !macroVPs.includes(normalize(i.vp_solicitante)))         return false;
+      if (macroDirecciones.length   && !macroDirecciones.includes(normalize(i.direccion_solicitante))) return false;
       if (macroEtapas.length        && !macroEtapas.includes(i.etapa_actual))                  return false;
       if (macroLideres.length       && !macroLideres.includes(normalize(i.lider_dominio)))      return false;
       return true;
     });
-  }, [iniciativas, selectedReport, filtered, macroInstituciones, macroSPO, macroITBPs, macroVPs, macroEtapas, macroLideres]);
+  }, [iniciativas, selectedReport, filtered, macroInstituciones, macroSPO, macroITBPs, macroVPs, macroDirecciones, macroEtapas, macroLideres]);
 
   const isExportDisabled = selectedReport === 'vp'
     ? macroVPs.length === 0
@@ -13864,6 +13946,7 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
     if (macroInstituciones.length) filterParts.push(`Institución: ${macroInstituciones.map(optLabel).join(', ')}`);
     if (macroITBPs.length) filterParts.push(`IT BP: ${macroITBPs.map(optLabel).join(', ')}`);
     if (macroVPs.length) filterParts.push(`VP: ${macroVPs.map(optLabel).join(', ')}`);
+    if (macroDirecciones.length) filterParts.push(`Dirección Solicitante: ${macroDirecciones.map(optLabel).join(', ')}`);
     if (macroEtapas.length) filterParts.push(`Estado: ${macroEtapas.join(', ')}`);
     if (macroLideres.length) filterParts.push(`Líder: ${macroLideres.map(optLabel).join(', ')}`);
     if (macroMotivos.length) filterParts.push(`Motivo: ${macroMotivos.join(', ')}`);
@@ -14193,6 +14276,15 @@ export function Reports({ iniciativas, onNavigate, mode = 'demanda' }: ReportsPr
                   placeholder={selectedReport === 'vp' ? 'Selecciona VP...' : 'Todos'}
                   isOpen={isVpDropdownOpen}
                   onOpenChange={setIsVpDropdownOpen}
+                />
+
+                {/* Dirección del Área Solicitante (Col AB) */}
+                <MacroMultiSelect
+                  label="Dirección Solicitante"
+                  options={opts.direcciones}
+                  selected={macroDirecciones}
+                  onChange={setMacroDirecciones}
+                  icon={<Building2 size={10} />}
                 />
 
                 {/* Estado (Etapa) */}

@@ -153,6 +153,7 @@ function matchesOtherFilters(
     check('complejidades', t.complejidad) &&
     check('it_bps', t.it_bp) &&
     check('vp_solicitantes', t.vp_solicitante) &&
+    check('direcciones_solicitantes', t.direccion_solicitante) &&
     check('lideres_dominio', t.lider_dominio) &&
     check('tipos_recurso', t.tipo_recurso) &&
     check('prioridades_brm', t.prioridad_brm) &&
@@ -485,6 +486,7 @@ export default function App() {
       complejidades: buildOptions(from('complejidades'), t => t.complejidad),
       it_bps:        buildOptions(from('it_bps'),        t => t.it_bp),
       vp_solicitantes: buildOptions(from('vp_solicitantes'), t => t.vp_solicitante),
+      direcciones_solicitantes: buildOptions(from('direcciones_solicitantes'), t => t.direccion_solicitante),
       lideres:       buildOptions(from('lideres_dominio'), t => t.lider_dominio),
       recursos:      buildOptions(from('tipos_recurso'), t => t.tipo_recurso),
       prioridades:   buildOptions(from('prioridades_brm'), t => t.prioridad_brm),

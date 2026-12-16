@@ -19,6 +19,7 @@ interface FilterOptions {
   complejidades: string[];
   it_bps: string[];
   vp_solicitantes: string[];
+  direcciones_solicitantes: string[];
   lideres: string[];
   recursos: string[];
   prioridades: string[];
@@ -788,6 +789,7 @@ export function Filters({ filters, setFilters, options, onPendientesBPs, mode = 
   const countOrg = 
     (filters.instituciones?.length || 0) +
     (filters.vp_solicitantes?.length || 0) +
+    (filters.direcciones_solicitantes?.length || 0) +
     (filters.it_bps?.length || 0) +
     (filters.lideres_dominio?.length || 0);
 
@@ -944,7 +946,7 @@ export function Filters({ filters, setFilters, options, onPendientesBPs, mode = 
 
         {openSections.sec1 && (
           <div className="p-3.5 pt-2 border-t border-slate-100 animate-in fade-in-50 duration-150">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <MultiSelect
                 label="Institución"
                 field="instituciones"
@@ -957,6 +959,14 @@ export function Filters({ filters, setFilters, options, onPendientesBPs, mode = 
                 label="VP Área Solicitante"
                 field="vp_solicitantes"
                 options={options.vp_solicitantes}
+                filters={filters}
+                setFilters={setFilters}
+                mode={mode}
+              />
+              <MultiSelect
+                label="Dirección Área Solicitante"
+                field="direcciones_solicitantes"
+                options={options.direcciones_solicitantes}
                 filters={filters}
                 setFilters={setFilters}
                 mode={mode}

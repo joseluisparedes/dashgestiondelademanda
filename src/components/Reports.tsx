@@ -7025,6 +7025,12 @@ function exportReportToHTML(
               <option value="NO">No (sin estimación)</option>
             </select>
           </div>
+          <div style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="font-size: 11px; font-weight: 600; color: #7893A8;">Dirección solicitante:</span>
+            <select id="filter-direccion" class="tl-select-filter" onchange="onTimelineFlagFilterChange()" style="max-width: 210px;">
+              <option value="ALL">Todas</option>
+            </select>
+          </div>
           <input type="text" id="filter-search" placeholder="🔍 Buscar ID, título..." style="font-size: 11px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; width: 180px;">
           <button id="btn-clear-filters" style="display: none; background: #F3F7FA; border: 1px solid var(--border); color: #3B5B75; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer;" onclick="clearAllFilters()">✕ Restablecer</button>
         </div>
@@ -8619,6 +8625,26 @@ function exportReportToHTML(
     let selectedTipoIniciativaFilter = 'ALL';
     let selectedSpoFilter = 'ALL';
     let selectedBudgetFilter = 'ALL';
+    let selectedDireccionFilter = 'ALL';
+
+    function populateDireccionSelect() {
+      const selEl = document.getElementById('filter-direccion');
+      if (!selEl) return;
+      const set = new Set();
+      let hasEmpty = false;
+      RAW_DATA.forEach(i => {
+        const val = String(i.direccion_solicitante || '').trim();
+        if (!val) hasEmpty = true;
+        else set.add(val);
+      });
+      const sorted = Array.from(set).sort((a, b) => a.localeCompare(b, 'es'));
+      const opts = hasEmpty ? [...sorted, '__EMPTY__'] : sorted;
+      selEl.innerHTML = '<option value="ALL">Todas</option>' + opts.map(opt => {
+        const label = opt === '__EMPTY__' ? '(Sin asignar)' : opt;
+        return \`<option value="\${dmEsc(opt)}">\${dmEsc(label)}</option>\`;
+      }).join('');
+      selEl.value = selectedDireccionFilter;
+    }
 
     function populateTipoIniciativaSelect() {
       const selEl = document.getElementById('filter-tipo-iniciativa');
@@ -8649,12 +8675,15 @@ function exportReportToHTML(
       const tipoEl = document.getElementById('filter-tipo-iniciativa');
       const spoEl = document.getElementById('filter-spo');
       const budgetEl = document.getElementById('filter-budget');
+      const dirEl = document.getElementById('filter-direccion');
       selectedTipoIniciativaFilter = tipoEl ? tipoEl.value : 'ALL';
       selectedSpoFilter = spoEl ? spoEl.value : 'ALL';
       selectedBudgetFilter = budgetEl ? budgetEl.value : 'ALL';
+      selectedDireccionFilter = dirEl ? dirEl.value : 'ALL';
       if (tipoEl) tipoEl.classList.toggle('active', selectedTipoIniciativaFilter !== 'ALL');
       if (spoEl) spoEl.classList.toggle('active', selectedSpoFilter !== 'ALL');
       if (budgetEl) budgetEl.classList.toggle('active', selectedBudgetFilter !== 'ALL');
+      if (dirEl) dirEl.classList.toggle('active', selectedDireccionFilter !== 'ALL');
       renderTimeline();
     }
 
@@ -9109,12 +9138,15 @@ function exportReportToHTML(
       selectedTipoIniciativaFilter = 'ALL';
       selectedSpoFilter = 'ALL';
       selectedBudgetFilter = 'ALL';
+      selectedDireccionFilter = 'ALL';
       const tipoEl = document.getElementById('filter-tipo-iniciativa');
       if (tipoEl) { tipoEl.value = 'ALL'; tipoEl.classList.remove('active'); }
       const spoEl = document.getElementById('filter-spo');
       if (spoEl) { spoEl.value = 'ALL'; spoEl.classList.remove('active'); }
       const budgetEl = document.getElementById('filter-budget');
       if (budgetEl) { budgetEl.value = 'ALL'; budgetEl.classList.remove('active'); }
+      const dirEl = document.getElementById('filter-direccion');
+      if (dirEl) { dirEl.value = 'ALL'; dirEl.classList.remove('active'); }
 
       // Re-seleccionar todos los checkboxes
       document.querySelectorAll('.ms-dropdown input[type="checkbox"]').forEach(i => { i.checked = true; });
@@ -9160,11 +9192,20 @@ function exportReportToHTML(
         });
       }
 
+      if (selectedDireccionFilter !== 'ALL') {
+        filtered = filtered.filter(i => {
+          const val = String(i.direccion_solicitante || '').trim();
+          if (selectedDireccionFilter === '__EMPTY__') return val === '';
+          return val.toLowerCase() === selectedDireccionFilter.toLowerCase();
+        });
+      }
+
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         filtered = filtered.filter(i =>
           String(i.id).includes(q) ||
           (i.titulo || '').toLowerCase().includes(q) ||
+          (i.direccion_solicitante || '').toLowerCase().includes(q) ||
           (i.lider_dominio || '').toLowerCase().includes(q)
         );
       }
@@ -9176,7 +9217,7 @@ function exportReportToHTML(
       countBadge.innerText = \`\${filtered.length} iniciativa\${filtered.length === 1 ? '' : 's'}\`;
 
       const activePhases = getActivePhases();
-      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedTipoIniciativaFilter !== 'ALL' || selectedSpoFilter !== 'ALL' || selectedBudgetFilter !== 'ALL') {
+      if (activePhases.length > 0 || searchQuery.trim() || selectedAMGroups.size > 0 || selectedTipoIniciativaFilter !== 'ALL' || selectedSpoFilter !== 'ALL' || selectedBudgetFilter !== 'ALL' || selectedDireccionFilter !== 'ALL') {
         banner.style.display = 'flex';
         clearBtn.style.display = 'inline-block';
         let txt = '';
@@ -9203,6 +9244,10 @@ function exportReportToHTML(
         }
         if (selectedBudgetFilter !== 'ALL') {
           txt += (txt ? ' • ' : '') + \`Requiere presupuesto: \${selectedBudgetFilter === 'SI' ? 'Sí' : 'No'}\`;
+        }
+        if (selectedDireccionFilter !== 'ALL') {
+          const dirLabel = selectedDireccionFilter === '__EMPTY__' ? '(Sin asignar)' : selectedDireccionFilter;
+          txt += (txt ? ' • ' : '') + \`Dirección solicitante: \${dirLabel}\`;
         }
         if (searchQuery.trim()) txt += (txt ? ' • ' : '') + \`Búsqueda: "\${searchQuery}"\`;
         bannerText.innerText = \`Mostrando \${filtered.length} iniciativas: \${txt}\`;
@@ -9659,6 +9704,7 @@ function exportReportToHTML(
     // Inicialización completa
     initFilterOptions();
     populateTipoIniciativaSelect();
+    populateDireccionSelect();
     renderAMFilterUI();
     renderDateFilterRows();
     renderPhaseCards();

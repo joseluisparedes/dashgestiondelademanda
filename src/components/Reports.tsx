@@ -4219,6 +4219,24 @@ function TimelineIniciativasVP({
 
   const totalTableWidth = 530 + trackMinWidth;
 
+  // Centrar horizontalmente el diagrama en la línea de "HOY" al iniciar y al filtrar
+  useEffect(() => {
+    if (!isReady || sortedRows.length === 0) return;
+    const frameId = requestAnimationFrame(() => {
+      const container = scrollContainerRef.current;
+      if (!container) return;
+      const stickyWidth = 530;
+      const trackWidth = Math.max(trackMinWidth, container.scrollWidth - stickyWidth);
+      const todayX = stickyWidth + (todayPct / 100) * trackWidth;
+      const visibleTrackWidth = Math.max(0, container.clientWidth - stickyWidth);
+      const visibleCenter = stickyWidth + visibleTrackWidth / 2;
+      const targetScroll = todayX - visibleCenter;
+      const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+      container.scrollLeft = Math.max(0, Math.min(maxScroll, targetScroll));
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [isReady, filteredRows, todayPct, trackMinWidth, sortedRows.length]);
+
   if (!isReady) {
     return (
       <div
@@ -7220,7 +7238,7 @@ function exportReportToHTML(
 
     function toggleGroupCollapse(key) {
       collapsedGroups[key] = !collapsedGroups[key];
-      renderTimeline();
+      renderTimeline(false);
     }
 
     function getPhase(etapa) {
@@ -9162,8 +9180,28 @@ function exportReportToHTML(
       renderTimeline();
     }
 
+    // Centrar horizontalmente el diagrama en la línea de "HOY"
+    function centerTimelineOnToday(todayLeftPct) {
+      requestAnimationFrame(() => {
+        const container = document.querySelector('.timeline-body');
+        const headerTh = document.getElementById('gantt-header-th');
+        if (!container || !headerTh) return;
+        const stickyTitle = document.querySelector('.timeline-table th.col-sticky-title');
+        const stickyWidth = stickyTitle ? (stickyTitle.offsetLeft + stickyTitle.offsetWidth) : 335;
+        const trackLeft = headerTh.offsetLeft;
+        const trackWidth = headerTh.offsetWidth;
+        if (!trackWidth) return;
+        const todayX = trackLeft + (todayLeftPct / 100) * trackWidth;
+        const visibleTrackWidth = Math.max(0, container.clientWidth - stickyWidth);
+        const visibleCenter = stickyWidth + visibleTrackWidth / 2;
+        const targetScroll = todayX - visibleCenter;
+        const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+        container.scrollLeft = Math.max(0, Math.min(maxScroll, targetScroll));
+      });
+    }
+
     // Render Timeline Gantt con cabecera de meses y línea de HOY
-    function renderTimeline() {
+    function renderTimeline(centerToday = true) {
       let filtered = getActiveDataset();
 
       if (selectedAMGroups.size > 0) {
@@ -9415,6 +9453,7 @@ function exportReportToHTML(
       const tbody = document.getElementById('timeline-tbody');
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 24px; color: #7893A8;">No hay iniciativas que coincidan con los filtros seleccionados.</td></tr>';
+        if (centerToday) centerTimelineOnToday(todayLeftPct);
         return;
       }
 
@@ -9589,6 +9628,10 @@ function exportReportToHTML(
         if (isCol) return headerRow;
         return headerRow + grp.items.map(renderInitiativeRow).join('');
       }).join('');
+
+      if (centerToday) {
+        centerTimelineOnToday(todayLeftPct);
+      }
     }
 
     function escapeJs(str) {
